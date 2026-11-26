@@ -2,7 +2,7 @@
 
 Central index, cross-skill pipeline recipes, and one-click installers for **Antigravity**, **Claude Code**, and **OpenAI Codex**.
 
-All **13 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, and enforce a **Mandatory Self-Audit Gate** before delivery.
+All **14 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, and enforce a **Mandatory Self-Audit Gate** before delivery.
 
 ---
 
@@ -26,7 +26,7 @@ bash install.sh --target claude --skills all   # targets: antigravity | claude |
 
 ---
 
-## 13 Flagship Skills Catalog
+## 14 Flagship Skills Catalog
 
 | Skill | Domain | Core Capabilities | Required Tools / MCP |
 | :--- | :--- | :--- | :--- |
@@ -40,6 +40,7 @@ bash install.sh --target claude --skills all   # targets: antigravity | claude |
 | **[`FORGE`](https://github.com/triwahyu45/FORGE)** | 3D CAD & FEM | FreeCAD 1.1 parametric modeling, headless Python scripting, FEM analysis, STEP/STL exports | FreeCAD 1.1, `uvx`, `freecad-mcp` |
 | **[`TITAN`](https://github.com/triwahyu45/TITAN)** | Robotics & CV | ROS2/NUC, YOLOv8/OpenCV FPS tuning, ESP32/STM32 PlatformIO, omni/swerve, FreeCAD->MuJoCo | PlatformIO, Python CV/MuJoCo, ROS2 |
 | **[`XRAY`](https://github.com/triwahyu45/XRAY)** | Reverse Eng | Evidence-first APK (`jadx`/`apktool`), Frida unpinning, BLE L1 packets, `.bin` watchface RE | JADX, apktool, Frida, ADB, `rea` MCP |
+| **[`NOVA`](https://github.com/triwahyu45/NOVA)** | Cloud GPU | Google Colab GPU/TPU offload (`colab-mcp`, `google-colab-cli` via WSL2/Linux, REST API) | `uvx`, `colab-mcp`, WSL2 (Win) |
 | **[`PILOT`](https://github.com/triwahyu45/PILOT)** | Workspace Ops | Zero root clutter, cross-session handoff continuity, & `sync_skills.py` one-click skill audit | Python 3.10+, `gh` CLI (optional) |
 | **[`WARP`](https://github.com/triwahyu45/WARP)** | Low-Latency Stream | 60 FPS GPU Windows RDP over Tailscale & Moonlight + Sunshine/VibeShine host/Wi-Fi tuning | Windows 10/11, Tailscale, Sunshine |
 | **[`STACK`](https://github.com/triwahyu45/STACK)** | OSS Alternatives | Curated free open-source GitHub replacements for paid SaaS (Cap, VoiceStudio, Cal.diy, etc.) | Varies per OSS stack |
@@ -56,5 +57,6 @@ bash install.sh --target claude --skills all   # targets: antigravity | claude |
 
 1. **Viral Video Factory**: `SCRIBE` *(hooks & script)* → `DIRECTOR` *(11-block timeline & `scene_spec.json`)* → `SAMURAI` or `STUDIO` *(render + `-14 LUFS` QA)* → `KITSUNE` *(IG Reels & DM funnel)*.
 2. **3D Virtual Character Pipeline**: `KAGAMI` *(Protobuf/UV edits)* + `NINGYO` *(38-tool live VRoid MCP & headless `.vrm` export)* → `STUDIO` / `SAMURAI` *(Three.js WebGL cinematography)*.
-3. **Hardware & Robotics Loop**: `FORGE` *(FreeCAD parametric CAD)* → `TITAN` *(MuJoCo sim, ROS2/NUC CV, ESP32/STM32 firmware)* + `XRAY` *(APK/BLE/firmware reverse engineering)*.
+3. **Hardware & Robotics Loop**: `FORGE` *(FreeCAD parametric CAD)* → `NOVA` *(Colab GPU YOLOv8/MuJoCo RL training)* → `TITAN` *(ROS2/NUC CV, ESP32/STM32 firmware)* + `XRAY` *(APK/BLE/firmware reverse engineering)*.
 4. **High-Craft Web Delivery**: `PRISM` *(Taste 9 rules, 52 SVG diagrams, GSAP 3, `reanimate`)* → Chrome DevTools / Playwright live desktop+mobile visual QA.
+5. **Heavy Media Offload**: `STUDIO` / `STACK` → `NOVA` *(Whisper `large-v3`, Wan 2.1, ComfyUI+FLUX, VoiceStudio on free Colab T4/L4)*.

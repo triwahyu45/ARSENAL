@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"
 
 $AllSkills = @(
     "DIRECTOR", "SAMURAI", "STUDIO", "SCRIBE", "KITSUNE",
-    "PRISM", "KAGAMI", "FORGE", "TITAN", "XRAY",
+    "PRISM", "KAGAMI", "FORGE", "TITAN", "XRAY", "NOVA",
     "PILOT", "WARP", "STACK"
 )
 
