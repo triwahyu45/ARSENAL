@@ -2,7 +2,7 @@
 
 Central index, cross-skill pipeline recipes, and one-click installers for **Antigravity**, **Claude Code**, and **OpenAI Codex**.
 
-All **18 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, and enforce a **Mandatory Self-Audit Gate** before delivery.
+All **19 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, and enforce a **Mandatory Self-Audit Gate** before delivery.
 
 ---
 
@@ -10,7 +10,7 @@ All **18 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prior
 
 ### Windows (PowerShell)
 ```powershell
-# Install all 18 flagship skills for Antigravity, Claude Code, or Codex:
+# Install all 19 flagship skills for Antigravity, Claude Code, or Codex:
 irm https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/install.ps1 | iex
 # Or run with options after cloning:
 .\install.ps1 -Target claude -Skills all
@@ -26,7 +26,7 @@ bash install.sh --target claude --skills all   # targets: antigravity | claude |
 
 ---
 
-## 18 Flagship Skills Catalog
+## 19 Flagship Skills Catalog
 
 | Skill | Domain | Core Capabilities | Required Tools / MCP |
 | :--- | :--- | :--- | :--- |
@@ -45,7 +45,8 @@ bash install.sh --target claude --skills all   # targets: antigravity | claude |
 | **[`TITAN`](https://github.com/triwahyu45/TITAN)** | Robotics & CV | ROS2/NUC, YOLOv8/OpenCV FPS tuning, ESP32/STM32 PlatformIO, omni/swerve, FreeCAD->MuJoCo | PlatformIO, Python CV/MuJoCo, ROS2 |
 | **[`XRAY`](https://github.com/triwahyu45/XRAY)** | Reverse Eng | Evidence-first APK (`jadx`/`apktool`), Frida unpinning, BLE L1 packets, `.bin` watchface RE | JADX, apktool, Frida, ADB, `rea` MCP |
 | **[`NOVA`](https://github.com/triwahyu45/NOVA)** | Cloud GPU | Google Colab GPU/TPU offload (`colab-mcp`, `google-colab-cli` via WSL2/Linux, REST API) | `uvx`, `colab-mcp`, WSL2 (Win) |
-| **[`PILOT`](https://github.com/triwahyu45/PILOT)** | Workspace Ops | Zero root clutter, cross-session handoff continuity, & `sync_skills.py` 18-skill audit | Python 3.10+, `gh` CLI (optional) |
+| **[`PILOT`](https://github.com/triwahyu45/PILOT)** | Workspace Ops | Zero root clutter, cross-session handoff continuity, & `sync_skills.py` 19-skill audit | Python 3.10+, `gh` CLI (optional) |
+| **[`RAZOR`](https://github.com/triwahyu45/RAZOR)** | Token Diet | 4-axis token saver: terse prose (`lite`/`full`/`ultra`), thinking-budget discipline, YAGNI code ladder, & CLI log compressor | Python 3.10+ (stdlib) |
 | **[`WARP`](https://github.com/triwahyu45/WARP)** | Low-Latency Stream | 60 FPS GPU Windows RDP over Tailscale & Moonlight + Sunshine/VibeShine host/Wi-Fi tuning | Windows 10/11, Tailscale, Sunshine |
 | **[`STACK`](https://github.com/triwahyu45/STACK)** | OSS Alternatives | Curated free open-source SaaS replacements + 5 Agent MCP connectors (Playwright, Crawl4AI, PostHog, SearXNG, n8n) | Varies per OSS stack |
 

@@ -10,7 +10,7 @@ $ErrorActionPreference = "Stop"
 $AllSkills = @(
     "DIRECTOR", "SAMURAI", "STUDIO", "SONIC", "ATELIER", "KURA",
     "SCRIBE", "SIGNAL", "KITSUNE", "PRISM", "KAGAMI", "FORGE",
-    "TITAN", "XRAY", "NOVA", "PILOT", "WARP", "STACK"
+    "TITAN", "XRAY", "NOVA", "PILOT", "RAZOR", "WARP", "STACK"
 )
 
 $DestRoot = switch ($Target) {
