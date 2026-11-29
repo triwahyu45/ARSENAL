@@ -2,7 +2,7 @@
 
 Central index, cross-skill pipeline recipes, and one-click installers for **Antigravity**, **Claude Code**, and **OpenAI Codex**.
 
-All **19 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, and enforce a **Mandatory Self-Audit Gate** before delivery.
+All **20 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, and enforce a **Mandatory Self-Audit Gate** before delivery.
 
 ---
 
@@ -10,7 +10,7 @@ All **19 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prior
 
 ### Windows (PowerShell)
 ```powershell
-# Install all 19 flagship skills for Antigravity, Claude Code, or Codex:
+# Install all 20 flagship skills for Antigravity, Claude Code, or Codex:
 irm https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/install.ps1 | iex
 # Or run with options after cloning:
 .\install.ps1 -Target claude -Skills all
@@ -26,14 +26,15 @@ bash install.sh --target claude --skills all   # targets: antigravity | claude |
 
 ---
 
-## 19 Flagship Skills Catalog
+## 20 Flagship Skills Catalog
 
 | Skill | Domain | Core Capabilities | Required Tools / MCP |
 | :--- | :--- | :--- | :--- |
 | **[`DIRECTOR`](https://github.com/triwahyu45/DIRECTOR)** | Video Direction | Treatment, 11-block shot blueprint, `timeline.json`, `scene_spec.json`, & critic fix cards | Sibling [`SAMURAI`](https://github.com/triwahyu45/SAMURAI) CLI |
 | **[`SAMURAI`](https://github.com/triwahyu45/SAMURAI)** | Motion Engine | Deterministic Canvas2D + Three.js WebGL renderer, procedural SFX, SSIM & `-14 LUFS` QA | Python 3.10+, FFmpeg, Playwright |
 | **[`STUDIO`](https://github.com/triwahyu45/STUDIO)** | Video Studio | Talking-head auto-editor, 24+ 2D/2.5D mograph, 19+ 3D styles, Remotion shorts, `rea-video` (`VIDEO.md`) shot forensics | Python 3.10+, FFmpeg, Node 18+, `rea-video` |
-| **[`SONIC`](https://github.com/triwahyu45/SONIC)** | Audio & TTS | Multi-provider TTS (`edge-tts-mcp`, Gemini, Fish, GPT-SoVITS), `earshot` / Openverse SFX, ducking, `-14 LUFS` | Python 3.10+, FFmpeg, `earshot` / `edge-tts-mcp` |
+| **[`SONIC`](https://github.com/triwahyu45/SONIC)** | Audio & TTS | Multi-provider TTS (`edge-tts-mcp`, Gemini, Fish, GPT-SoVITS), Real SFX spotting, `earshot` / Openverse SFX, ducking, `-14 LUFS` | Python 3.10+, FFmpeg, `earshot` / `edge-tts-mcp` |
+| **[`ECHO`](https://github.com/triwahyu45/ECHO)** | Royalty-Free Music | Zero-key non-copyright audio vault CLI: YouTube Audio Library (`yt-dlp`), Openverse (5.2M+), Internet Archive PD/CC0, Wikimedia + `CREDITS.txt` | Python 3.10+ (stdlib), optional `yt-dlp`/FFmpeg |
 | **[`ATELIER`](https://github.com/triwahyu45/ATELIER)** | Blender 3D Studio | Headless Blender 4.5+ `bpy` PBR sets, CAD-to-Blender cutaways, 60fps NumPy trajectories | Blender 4.5+, Python/NumPy |
 | **[`KURA`](https://github.com/triwahyu45/KURA)** | 3D Asset Vault | Zero-bloat pure-text Three.js ESM builders (~1–3 KB) + 10-tool MCP for 8 free repos (~148.5k assets) | Python 3.10+, `mcp` (`FastMCP`) |
 | **[`SCRIBE`](https://github.com/triwahyu45/SCRIBE)** | Content & Growth | 30-day trend/CRO research, viral hooks, storytelling, Dumbify, Anti-AI v4, Voice DNA | Prompt/workflow only |
@@ -45,10 +46,10 @@ bash install.sh --target claude --skills all   # targets: antigravity | claude |
 | **[`TITAN`](https://github.com/triwahyu45/TITAN)** | Robotics & CV | ROS2/NUC, YOLOv8/OpenCV FPS tuning, ESP32/STM32 PlatformIO, omni/swerve, FreeCAD->MuJoCo | PlatformIO, Python CV/MuJoCo, ROS2 |
 | **[`XRAY`](https://github.com/triwahyu45/XRAY)** | Reverse Eng | Evidence-first APK (`jadx`/`apktool`), Frida unpinning, BLE L1 packets, `.bin` watchface RE | JADX, apktool, Frida, ADB, `rea` MCP |
 | **[`NOVA`](https://github.com/triwahyu45/NOVA)** | Cloud GPU | Google Colab GPU/TPU offload (`colab-mcp`, `google-colab-cli` via WSL2/Linux, REST API) | `uvx`, `colab-mcp`, WSL2 (Win) |
-| **[`PILOT`](https://github.com/triwahyu45/PILOT)** | Workspace Ops | Zero root clutter, cross-session handoff continuity, & `sync_skills.py` 19-skill audit | Python 3.10+, `gh` CLI (optional) |
-| **[`RAZOR`](https://github.com/triwahyu45/RAZOR)** | Token Diet | 4-axis token saver: terse prose (`lite`/`full`/`ultra`), thinking-budget discipline, YAGNI code ladder, & CLI log compressor | Python 3.10+ (stdlib) |
+| **[`PILOT`](https://github.com/triwahyu45/PILOT)** | Workspace Ops | Zero root clutter, cross-session handoff, Pre-Install SkillSpector gate, & `sync_skills.py` 20-skill audit | Python 3.10+, `gh` CLI (optional) |
+| **[`RAZOR`](https://github.com/triwahyu45/RAZOR)** | Token Diet | 4-axis token saver: terse prose, on-demand plugin/MCP switcher (`razor_profile.py`), prompt-cache hygiene, & CLI log compressor | Python 3.10+ (stdlib) |
 | **[`WARP`](https://github.com/triwahyu45/WARP)** | Low-Latency Stream | 60 FPS GPU Windows RDP over Tailscale & Moonlight + Sunshine/VibeShine host/Wi-Fi tuning | Windows 10/11, Tailscale, Sunshine |
-| **[`STACK`](https://github.com/triwahyu45/STACK)** | OSS Alternatives | Curated free open-source SaaS replacements + 5 Agent MCP connectors (Playwright, Crawl4AI, PostHog, SearXNG, n8n) | Varies per OSS stack |
+| **[`STACK`](https://github.com/triwahyu45/STACK)** | OSS Alternatives | Free open-source SaaS replacements, 5 Agent MCP connectors, & No-MCP `CLI-Anything` / `CLI-Hub` harnesses | Varies per OSS stack |
 
 ---
 
