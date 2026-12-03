@@ -10,7 +10,7 @@
     "samurai": {
       "repo": "https://github.com/triwahyu45/SAMURAI.git",
       "tag": "v1.0.0",
-      "commit": "98c0ffe3946b7dd03f3ec1ac22cae6f9aa98ac08"
+      "commit": "1990da02e46dd181184951c38acd46d0961629ee"
     },
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
@@ -85,7 +85,7 @@
     "pilot": {
       "repo": "https://github.com/triwahyu45/PILOT.git",
       "tag": "v1.0.0",
-      "commit": "5e91e3ae4736b5bd30167a51a481321e9a123e70"
+      "commit": "247e7ea4adb0ab91e6fc90f1e6195f0f22d82be1"
     },
     "warp": {
       "repo": "https://github.com/triwahyu45/WARP.git",
@@ -101,6 +101,11 @@
       "repo": "https://github.com/triwahyu45/RAZOR.git",
       "tag": "v1.0.0",
       "commit": "d3eabd4231397d71fdb38e4fcb2952311afb5fc4"
+    },
+    "aegis": {
+      "repo": "https://github.com/triwahyu45/AEGIS.git",
+      "tag": "v1.0.0",
+      "commit": "4650957869e01e00ad72e33436dd40fdd565de0c"
     }
   }
 }
