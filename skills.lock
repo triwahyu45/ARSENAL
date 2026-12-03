@@ -15,7 +15,7 @@
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
       "tag": "v1.0.0",
-      "commit": "43fb27957dac9545120624ad687c03bab5e593c2"
+      "commit": "c8b13542ff44019086c1a1df84cc1b066a63a882"
     },
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
@@ -60,7 +60,7 @@
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
       "tag": "v1.0.0",
-      "commit": "8ba84ec03c46950d94ab02a2f5e3b68533e2306d"
+      "commit": "151a2cb4c281c6d82bf1b9cd94f8f6c6f1eb6ca9"
     },
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
