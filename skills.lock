@@ -15,7 +15,7 @@
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
       "tag": "v1.0.0",
-      "commit": "c8b13542ff44019086c1a1df84cc1b066a63a882"
+      "commit": "02fc81d6b49c04fc1a75a1258a4d0dc77d0be693"
     },
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
@@ -30,7 +30,7 @@
     "scribe": {
       "repo": "https://github.com/triwahyu45/SCRIBE.git",
       "tag": "v1.0.0",
-      "commit": "641ae9249d33588b439df2a91d899f2006fec150"
+      "commit": "de9318a4cce275b7a9a2785daa2c664e7342a1d3"
     },
     "kitsune": {
       "repo": "https://github.com/triwahyu45/KITSUNE.git",
