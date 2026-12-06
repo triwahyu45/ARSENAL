@@ -1,4 +1,4 @@
-{
+﻿{
   "schema_version": 1,
   "spec": "https://agentskills.io/specification",
   "skills": {
@@ -15,7 +15,7 @@
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
       "tag": "v1.0.0",
-      "commit": "02fc81d6b49c04fc1a75a1258a4d0dc77d0be693"
+      "commit": "0b913c4bd1e828d8a40c331bb3c8bb3027542748"
     },
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
