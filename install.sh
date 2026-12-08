@@ -16,12 +16,13 @@ done
 
 case "$TARGET" in
   antigravity) DEST_ROOT="$HOME/.gemini/config/skills" ;;
+  opencode)    DEST_ROOT="$HOME/.config/opencode/skills" ;;
   claude)      DEST_ROOT="$HOME/.claude/skills" ;;
   codex)       DEST_ROOT="$HOME/.codex/skills" ;;
-  *) echo "Invalid --target: $TARGET (use antigravity|claude|codex)" >&2; exit 1 ;;
+  *) echo "Invalid --target: $TARGET (use antigravity|opencode|claude|codex)" >&2; exit 1 ;;
 esac
 
-ALL_SKILLS=(DIRECTOR SAMURAI STUDIO SONIC ECHO ATELIER KURA SCRIBE SIGNAL KITSUNE PRISM KAGAMI FORGE TITAN XRAY NOVA PILOT RAZOR WARP STACK)
+ALL_SKILLS=(DIRECTOR SAMURAI STUDIO SONIC ECHO ATELIER KURA SCRIBE SIGNAL KITSUNE PRISM KAGAMI FORGE TITAN XRAY NOVA PILOT RAZOR WARP STACK AEGIS)
 if [[ "$SKILLS_ARG" == "all" ]]; then
   CHOSEN=("${ALL_SKILLS[@]}")
 else
@@ -37,8 +38,8 @@ for sk in "${CHOSEN[@]}"; do
   if [[ -d "$dest/.git" ]]; then
     echo "  [UPDATE] $sk"
     git -C "$dest" pull --ff-only
-  elif [[ -d "$dest" ]]; then
-    echo "  [SKIP]   $sk (non-git folder exists)"
+  elif [[ -e "$dest" ]]; then
+    echo "  [SKIP]   $sk (existing path at $dest)"
   else
     echo "  [CLONE]  $sk"
     git clone --depth 1 "$url" "$dest"
