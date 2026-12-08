@@ -15,7 +15,7 @@
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
       "tag": "v1.0.0",
-      "commit": "305698d2e4e546eda6ebb6079f4c4777490194b5"
+      "commit": "58b4ecd4199a40ca3cecebe751f0e7fcc2acc3b7"
     },
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
