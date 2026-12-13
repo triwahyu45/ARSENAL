@@ -2,7 +2,7 @@
 
 Central index, routing benchmarks (`evals/evals.json`), auto-distill/eval pipelines, and one-click installers for **Antigravity**, **OpenCode**, **Claude Code**, and **OpenAI Codex**.
 
-All **21 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, ship with `evals/evals.json` benchmarks, and enforce a **Mandatory Self-Audit Gate** before delivery.
+All **22 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, ship with `evals/evals.json` benchmarks, and enforce a **Mandatory Self-Audit Gate** before delivery.
 
 ---
 
@@ -10,7 +10,7 @@ All **21 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prior
 
 ### Windows (PowerShell)
 ```powershell
-# Install all 21 flagship skills for Antigravity, OpenCode, Claude Code, or Codex:
+# Install all 22 flagship skills for Antigravity, OpenCode, Claude Code, or Codex:
 irm https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/install.ps1 | iex
 # Or run with options after cloning:
 .\install.ps1 -Target claude -Skills all
@@ -26,7 +26,7 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 
 ---
 
-## 21 Flagship Skills Catalog
+## 22 Flagship Skills Catalog
 
 | Skill | Domain | Core Capabilities | Required Tools / MCP |
 | :--- | :--- | :--- | :--- |
@@ -50,7 +50,8 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 | **[`RAZOR`](https://github.com/triwahyu45/RAZOR)** | Token Diet | 4-axis token saver: terse prose, on-demand plugin/MCP switcher (`razor_profile.py`), 4x KV-cache hygiene, & CLI log compressor | Python 3.10+ (stdlib) |
 | **[`WARP`](https://github.com/triwahyu45/WARP)** | Low-Latency Stream | 60 FPS GPU Windows RDP over Tailscale & Moonlight + Sunshine/VibeShine host/Wi-Fi/kernel tuning | Windows 10/11, Tailscale, Sunshine |
 | **[`STACK`](https://github.com/triwahyu45/STACK)** | OSS Alternatives | Free open-source SaaS replacements, MCP connectors, local scraping stack, & No-MCP `CLI-Anything` harnesses | Varies per OSS stack |
-| **[`AEGIS`]** | Testing & AppSec | `pytest`/`vitest`/Playwright E2E, GitHub Actions CI/CD, `gitleaks`, `bandit`/`semgrep` SAST, Docker hardening, & `security_check.py` | Python 3.10+, Node.js, Git, Docker, `gitleaks` |
+| **[`AEGIS`](https://github.com/triwahyu45/AEGIS)** | Testing & AppSec | `pytest`/`vitest`/Playwright E2E, GitHub Actions CI/CD, `gitleaks`, `bandit`/`semgrep` SAST, Docker hardening, & `security_check.py` | Python 3.10+, Node.js, Git, Docker, `gitleaks` |
+| **[`SWEEP`](https://github.com/triwahyu45/SWEEP)** | Windows Forensics | Live lag forensics (RAM/Commit/CPU/GPU), sparse-aware storage X-ray, safe tiered cache/bloat cleanup, full-SHA-256 dedup, & Explorer Quick Access repair | Windows 10/11, Python 3.10+ (stdlib), PowerShell |
 
 ---
 
