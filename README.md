@@ -78,6 +78,7 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 ## Opt-In Community Feedback & Learning Loop
 
 All **22 Flagship Skills** support a strictly **opt-in, secret-redacted** feedback & learning loop back to `triwahyu45/ARSENAL`:
+- **Standalone Single-Skill Support:** Even if a user installs a single flagship repo without `ARSENAL`, the skill prompts **once** on first bug/learning, saves `~/.config/arsenal/feedback.json`, and falls back cleanly to `gh issue create` or a 1-click pre-filled GitHub Issue URL.
 - **One-Time Consent at Install:** `install.ps1` / `install.sh` asks **once** whether you want to enable feedback sharing (default **`OFF`**; zero silent telemetry or background HTTP calls).
 - **Automatic Redaction:** `scripts/report_feedback.py` strips local user paths (`$USERPROFILE`/`$HOME`), API tokens/keys, emails, and private/Tailscale IPs before printing a full preview or generating a 1-click GitHub Issue URL (`--submit` uses your authenticated `gh` CLI if `mode="gh"`).
 - **Toggle Anytime:**
