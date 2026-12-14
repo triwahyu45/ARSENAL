@@ -22,6 +22,26 @@ Rendered 100% locally in code (HTML/CSS/SVG/Three.js + Playwright + FFmpeg NVENC
 
 ---
 
+
+<details>
+<summary><b>Browse All 20 Other Flagship Visual Cards (DIRECTOR, SAMURAI, SONIC, ECHO, ATELIER, KURA, SCRIBE, SIGNAL, KITSUNE, PRISM, FORGE, TITAN, XRAY, NOVA, PILOT, RAZOR, WARP, STACK, AEGIS, SWEEP)</b></summary>
+
+| Showcase | Showcase |
+| :---: | :---: |
+| ![DIRECTOR](assets/showcase/showcase_director.jpg) | ![SAMURAI](assets/showcase/showcase_samurai.jpg) |
+| ![SONIC](assets/showcase/showcase_sonic.jpg) | ![ECHO](assets/showcase/showcase_echo.jpg) |
+| ![ATELIER](assets/showcase/showcase_atelier.jpg) | ![KURA](assets/showcase/showcase_kura.jpg) |
+| ![SCRIBE](assets/showcase/showcase_scribe.jpg) | ![SIGNAL](assets/showcase/showcase_signal.jpg) |
+| ![KITSUNE](assets/showcase/showcase_kitsune.jpg) | ![PRISM](assets/showcase/showcase_prism.jpg) |
+| ![FORGE](assets/showcase/showcase_forge.jpg) | ![TITAN](assets/showcase/showcase_titan.jpg) |
+| ![XRAY](assets/showcase/showcase_xray.jpg) | ![NOVA](assets/showcase/showcase_nova.jpg) |
+| ![PILOT](assets/showcase/showcase_pilot.jpg) | ![RAZOR](assets/showcase/showcase_razor.jpg) |
+| ![WARP](assets/showcase/showcase_warp.jpg) | ![STACK](assets/showcase/showcase_stack.jpg) |
+| ![AEGIS](assets/showcase/showcase_aegis.jpg) | ![SWEEP](assets/showcase/showcase_sweep.jpg) |
+</details>
+
+---
+
 ## Quick Install
 
 ### Windows (PowerShell)
