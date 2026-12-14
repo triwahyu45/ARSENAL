@@ -6,25 +6,26 @@ All **23 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prior
 
 ---
 
-## Real Showcase (100% Built Locally with ARSENAL Skills)
+## Real Showcase (Engineering, Robotics, CAD, Video & 3D — 100% Built Locally)
 
-### 1. Beyond 2D-to-Live2D: Full 3D VRoid / VRM Character Generation & Export (`NINGYO` + `KAGAMI`)
-While everyone is turning 2D art into Live2D, **[`NINGYO`](https://github.com/triwahyu45/NINGYO) (38-tool VRoid Studio MCP)** + **[`KAGAMI`](https://github.com/triwahyu45/KAGAMI)** automates full **3D anime character customization, expressions, physics, and headless `.vrm` export** straight from AI agents (rendered showcase of **Aina Venara** — screenshots only):
+| Robotics & Edge CV (`TITAN` — Swerve Drive + KRTMI) | 3D Parametric CAD & FEM (`FORGE` — Inventor / FreeCAD) |
+| :---: | :---: |
+| [![TITAN Robotics Showcase](assets/showcase/showcase_titan.jpg)](https://github.com/triwahyu45/TITAN) | [![FORGE CAD Showcase](assets/showcase/showcase_forge.jpg)](https://github.com/triwahyu45/FORGE) |
 
-![Aina Venara 3D VRoid Turnaround & Expressions Showcase](assets/showcase/showcase_aina_vroid.jpg)
+| Code-to-MP4 60fps Video (`STUDIO` — Arduino `delay()` vs `millis()`) | Code-to-MP4 60fps Video (`STUDIO` — *LKS 2026 Fase C1*) |
+| :---: | :---: |
+| [![STUDIO Arduino Explainer](assets/showcase/showcase_delay_millis.jpg)](https://github.com/triwahyu45/STUDIO) | [![STUDIO LKS C1 Explainer](assets/showcase/showcase_lks_c1.jpg)](https://github.com/triwahyu45/STUDIO) |
 
-### 2. Code-Driven 60fps Video Production (`STUDIO` + `SONIC`)
-Rendered 100% locally in code (HTML/CSS/SVG/Three.js + Playwright + FFmpeg NVENC, `$0` After Effects):
+| Web UI & Hardware Simulators (`PRISM`) | Windows Lag Forensics & Safe Cleaner (`SWEEP`) |
+| :---: | :---: |
+| [![PRISM Web UI Showcase](assets/showcase/showcase_prism.jpg)](https://github.com/triwahyu45/PRISM) | [![SWEEP Windows Forensics Showcase](assets/showcase/showcase_sweep.jpg)](https://github.com/triwahyu45/SWEEP) |
 
-| *The Cure* — 3D Curved OLED VS Code Typography MV (60fps) | *Arduino `delay()` vs `millis()`* — 9:16 Tech Explainer | *LKS 2026 Fase C1* — 60fps Engineering Explainer |
-| :---: | :---: | :---: |
-| ![The Cure VS Code OLED MV](assets/showcase/showcase_the_cure.jpg) | ![Arduino Delay vs Millis Explainer](assets/showcase/showcase_delay_millis.jpg) | ![LKS 2026 Fase C1 Explainer](assets/showcase/showcase_lks_c1.jpg) |
-
----
-
+| 3D VRoid / VRM Studio MCP (`NINGYO` + `KAGAMI`) | Security Gate & Triage Inbox (`PILOT` + `AEGIS`) |
+| :---: | :---: |
+| [![NINGYO + KAGAMI 3D VRoid Showcase](assets/showcase/showcase_aina_vroid.jpg)](https://github.com/triwahyu45/NINGYO) | [![PILOT Security Gate Showcase](assets/showcase/showcase_pilot.jpg)](https://github.com/triwahyu45/PILOT) |
 
 <details>
-<summary><b>Browse All 20 Other Flagship Visual Cards (DIRECTOR, SAMURAI, SONIC, ECHO, ATELIER, KURA, SCRIBE, SIGNAL, KITSUNE, PRISM, FORGE, TITAN, XRAY, NOVA, PILOT, RAZOR, WARP, STACK, AEGIS, SWEEP)</b></summary>
+<summary><b>Browse All 22 Flagship Skill Visual Cards (Full Catalog)</b></summary>
 
 | Showcase | Showcase |
 | :---: | :---: |
