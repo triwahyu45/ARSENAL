@@ -1,8 +1,24 @@
-# ARSENAL ? Personal AI Agent Skills & MCP Hub
+# ARSENAL — Personal AI Agent Skills & MCP Hub
 
 Central index, routing benchmarks (`evals/evals.json`), auto-distill/eval pipelines, and one-click installers for **Antigravity**, **OpenCode**, **Claude Code**, and **OpenAI Codex**.
 
 All **22 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, ship with `evals/evals.json` benchmarks, and enforce a **Mandatory Self-Audit Gate** before delivery.
+
+---
+
+## Real Showcase (100% Built Locally with ARSENAL Skills)
+
+### 1. Beyond 2D-to-Live2D: Full 3D VRoid / VRM Character Generation & Export (`NINGYO` + `KAGAMI`)
+While everyone is turning 2D art into Live2D, **[`NINGYO`](https://github.com/triwahyu45/NINGYO) (38-tool VRoid Studio MCP)** + **[`KAGAMI`](https://github.com/triwahyu45/KAGAMI)** automates full **3D anime character customization, expressions, physics, and headless `.vrm` export** straight from AI agents (rendered showcase of **Aina Venara** — screenshots only):
+
+![Aina Venara 3D VRoid Turnaround & Expressions Showcase](assets/showcase/showcase_aina_vroid.jpg)
+
+### 2. Code-Driven 60fps Video Production (`STUDIO` + `SONIC`)
+Rendered 100% locally in code (HTML/CSS/SVG/Three.js + Playwright + FFmpeg NVENC, `$0` After Effects):
+
+| *The Cure* — 3D Curved OLED VS Code Typography MV (60fps) | *Arduino `delay()` vs `millis()`* — 9:16 Tech Explainer | *LKS 2026 Fase C1* — 60fps Engineering Explainer |
+| :---: | :---: | :---: |
+| ![The Cure VS Code OLED MV](assets/showcase/showcase_the_cure.jpg) | ![Arduino Delay vs Millis Explainer](assets/showcase/showcase_delay_millis.jpg) | ![LKS 2026 Fase C1 Explainer](assets/showcase/showcase_lks_c1.jpg) |
 
 ---
 
