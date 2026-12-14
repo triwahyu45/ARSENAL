@@ -65,7 +65,7 @@
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
       "tag": "v1.0.0",
-      "commit": "888c8c204a3abf682d1e9a188dc036d8ff69a6f8"
+      "commit": "3fc68394e327523e400434e84876e01b48b59914"
     },
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
