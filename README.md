@@ -2,7 +2,7 @@
 
 Central index, routing benchmarks (`evals/evals.json`), auto-distill/eval pipelines, and one-click installers for **Antigravity**, **OpenCode**, **Claude Code**, and **OpenAI Codex**.
 
-All **22 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, ship with `evals/evals.json` benchmarks, and enforce a **Mandatory Self-Audit Gate** before delivery.
+All **23 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, ship with `evals/evals.json` benchmarks, and enforce a **Mandatory Self-Audit Gate** before delivery.
 
 ---
 
@@ -46,7 +46,7 @@ Rendered 100% locally in code (HTML/CSS/SVG/Three.js + Playwright + FFmpeg NVENC
 
 ### Windows (PowerShell)
 ```powershell
-# Install all 22 flagship skills for Antigravity, OpenCode, Claude Code, or Codex:
+# Install all 23 flagship skills for Antigravity, OpenCode, Claude Code, or Codex:
 irm https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/install.ps1 | iex
 # Or run with options after cloning:
 .\install.ps1 -Target claude -Skills all
@@ -62,13 +62,14 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 
 ---
 
-## 22 Flagship Skills Catalog
+## 23 Flagship Skills Catalog
 
 | Skill | Domain | Core Capabilities | Required Tools / MCP |
 | :--- | :--- | :--- | :--- |
 | **[`DIRECTOR`](https://github.com/triwahyu45/DIRECTOR)** | Video Direction | Treatment, 11-block shot blueprint, `timeline.json`, `scene_spec.json`, & 3-pass critic `fix_card.json` | Sibling [`SAMURAI`](https://github.com/triwahyu45/SAMURAI) CLI |
 | **[`SAMURAI`](https://github.com/triwahyu45/SAMURAI)** | Motion Engine | Deterministic Canvas2D + Three.js WebGL renderer, audio muxing, & numeric post-render QA | Python 3.10+, Node 18+, Playwright, FFmpeg |
 | **[`STUDIO`](https://github.com/triwahyu45/STUDIO)** | Video Studio | Talking-head auto-editor, 24+ 2D/2.5D mograph, 19+ 3D styles, pure-web Mobile OS MV replication kit, Remotion shorts, `rea-video` (`VIDEO.md`) shot forensics | Python 3.10+, FFmpeg, Node 18+, Playwright, `rea-video` |
+| **[`LENS`](https://github.com/triwahyu45/LENS)** | Hybrid AI Cinema | 0-drop frame/STFT audio forensics, credit-saving Dual-Engine prompting (Google Flow & Updream CLI), deterministic FFmpeg micro-FX, infinite snooze loops, & 3D dataset harvest | Python 3.10+, FFmpeg, `yt-dlp`, Pillow, NumPy |
 | **[`SONIC`](https://github.com/triwahyu45/SONIC)** | Audio & TTS | Multi-provider TTS (`edge-tts-mcp`, Gemini, Fish, GPT-SoVITS), Real SFX spotting, `earshot` / Openverse SFX, ducking, `-14 LUFS` | Python 3.10+, FFmpeg, `earshot` / `edge-tts-mcp` |
 | **[`ECHO`](https://github.com/triwahyu45/ECHO)** | Royalty-Free Music | Zero-key non-copyright audio vault CLI: YouTube Audio Library (`yt-dlp`), Openverse (5.2M+), Internet Archive PD/CC0, Wikimedia + `CREDITS.txt` | Python 3.10+ (stdlib), optional `yt-dlp`/FFmpeg |
 | **[`ATELIER`](https://github.com/triwahyu45/ATELIER)** | Blender 3D Studio | Headless Blender 4.5+/5.x `bpy` PBR sets, CAD-to-Blender cutaways, 60fps NumPy trajectories | Blender 4.5+/5.x, Python/NumPy |
@@ -113,7 +114,7 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 
 ## Opt-In Community Feedback & Learning Loop
 
-All **22 Flagship Skills** support a strictly **opt-in, secret-redacted** feedback & learning loop back to `triwahyu45/ARSENAL`:
+All **23 Flagship Skills** support a strictly **opt-in, secret-redacted** feedback & learning loop back to `triwahyu45/ARSENAL`:
 - **Standalone Single-Skill Support:** Even if a user installs a single flagship repo without `ARSENAL`, the skill prompts **once** on first bug/learning, saves `~/.config/arsenal/feedback.json`, and falls back cleanly to `gh issue create` or a 1-click pre-filled GitHub Issue URL.
 - **One-Time Consent at Install:** `install.ps1` / `install.sh` asks **once** whether you want to enable feedback sharing (default **`OFF`**; zero silent telemetry or background HTTP calls).
 - **Automatic Redaction:** `scripts/report_feedback.py` strips local user paths (`$USERPROFILE`/`$HOME`), API tokens/keys, emails, and private/Tailscale IPs before printing a full preview or generating a 1-click GitHub Issue URL (`--submit` uses your authenticated `gh` CLI if `mode="gh"`).

@@ -17,6 +17,11 @@
       "tag": "v1.0.0",
       "commit": "fdb14c8da21b0f47d90acb54feeadbb6e2c378ba"
     },
+    "lens": {
+      "repo": "https://github.com/triwahyu45/LENS.git",
+      "tag": "v1.0.0",
+      "commit": "4fddfc77c8b71543c0da2c5c96b47a1c27955c4f"
+    },
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
       "tag": "v1.0.0",
