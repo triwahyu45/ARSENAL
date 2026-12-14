@@ -35,7 +35,7 @@
     "scribe": {
       "repo": "https://github.com/triwahyu45/SCRIBE.git",
       "tag": "v1.0.0",
-      "commit": "a7cc2d2c4bf9fb039d91f512800cfe98dcd08ede"
+      "commit": "9fbe7ba15578585ef2d4886715137e78df64cc2d"
     },
     "kitsune": {
       "repo": "https://github.com/triwahyu45/KITSUNE.git",
