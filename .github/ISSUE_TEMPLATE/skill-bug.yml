@@ -1,0 +1,56 @@
+name: Skill Bug / Gap Report
+description: Report a broken command, pitfall, or missing capability in one of the 22 ARSENAL flagship skills (auto-redacted, opt-in).
+title: "[SKILL] "
+labels: ["feedback", "bug"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Flagship Skill
+      options:
+        - DIRECTOR
+        - SAMURAI
+        - STUDIO
+        - SONIC
+        - ECHO
+        - ATELIER
+        - KURA
+        - SCRIBE
+        - SIGNAL
+        - KITSUNE
+        - PRISM
+        - KAGAMI
+        - FORGE
+        - TITAN
+        - XRAY
+        - NOVA
+        - PILOT
+        - RAZOR
+        - WARP
+        - STACK
+        - AEGIS
+        - SWEEP
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 10/11
+        - Linux / WSL2
+        - macOS
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error / Pitfall / Missing Capability
+      description: Paste only generic logs (ensure secrets, tokens, and personal paths are redacted).
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested Fix / Workaround (Optional)

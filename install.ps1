@@ -2,7 +2,10 @@ param(
     [ValidateSet("antigravity", "opencode", "claude", "codex")]
     [string]$Target = "antigravity",
     [string[]]$Skills = @("all"),
-    [string]$Owner = "triwahyu45"
+    [string]$Owner = "triwahyu45",
+    [ValidateSet("ask", "on", "off")]
+    [string]$Feedback = "ask",
+    [switch]$NoPrompt
 )
 
 $ErrorActionPreference = "Stop"
@@ -37,6 +40,49 @@ foreach ($sk in $Chosen) {
         Write-Host "  [CLONE]  $sk" -ForegroundColor Green
         git clone --depth 1 $url $dest
     }
+}
+
+$ArsenalCfgDir = Join-Path $HOME ".config\arsenal"
+if (!(Test-Path $ArsenalCfgDir)) { New-Item -ItemType Directory -Path $ArsenalCfgDir -Force | Out-Null }
+$ReporterDst = Join-Path $ArsenalCfgDir "report_feedback.py"
+$LocalReporter = if ($PSScriptRoot) { Join-Path $PSScriptRoot "scripts\report_feedback.py" } else { "" }
+if ($LocalReporter -and (Test-Path $LocalReporter)) {
+    Copy-Item -Force $LocalReporter $ReporterDst
+} else {
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/$Owner/ARSENAL/main/scripts/report_feedback.py" -OutFile $ReporterDst
+    } catch {
+        Write-Host "  [WARN] Could not download report_feedback.py: $($_.Exception.Message)" -ForegroundColor DarkYellow
+    }
+}
+
+$FeedbackCfg = Join-Path $ArsenalCfgDir "feedback.json"
+if (!(Test-Path $FeedbackCfg) -or ($Feedback -ne "ask")) {
+    $enabled = $false
+    if ($Feedback -eq "on") {
+        $enabled = $true
+    } elseif ($Feedback -eq "off") {
+        $enabled = $false
+    } elseif (-not $NoPrompt -and [Environment]::UserInteractive) {
+        $ans = Read-Host "[Optional] Enable opt-in feedback & learning sharing to $Owner/ARSENAL? (Secrets/paths are auto-redacted; uses your gh CLI or browser link. Disable anytime) [y/N]"
+        if ($ans -match '^(y|yes)$') { $enabled = $true }
+    }
+
+    $mode = "url"
+    if ($enabled -and (Get-Command gh -ErrorAction SilentlyContinue)) {
+        gh auth status 2>$null | Out-Null
+        if ($LASTEXITCODE -eq 0) { $mode = "gh" }
+    }
+
+    $payload = [ordered]@{
+        enabled    = $enabled
+        mode       = $mode
+        repo       = "$Owner/ARSENAL"
+        updated_at = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+    } | ConvertTo-Json
+    [System.IO.File]::WriteAllText($FeedbackCfg, ($payload + "`n"), [System.Text.UTF8Encoding]::new($false))
+    $stateLabel = if ($enabled) { "ENABLED ($mode)" } else { "DISABLED (default)" }
+    Write-Host "  [FEEDBACK] Opt-in telemetry: $stateLabel -> $FeedbackCfg" -ForegroundColor Cyan
 }
 
 Write-Host "`nDone. Companion VRoid MCP available at: https://github.com/$Owner/NINGYO" -ForegroundColor Cyan

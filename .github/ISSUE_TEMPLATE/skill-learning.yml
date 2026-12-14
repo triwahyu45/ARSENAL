@@ -1,0 +1,47 @@
+name: Skill Learning / Capability Absorption
+description: Share a verified fix ([Failed Attempt] -> [Root Cause] -> [Verified Fix]) or a generalizable skill pattern from your session.
+title: "[SKILL] Learning: "
+labels: ["feedback", "learning"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Target Flagship Skill
+      options:
+        - DIRECTOR
+        - SAMURAI
+        - STUDIO
+        - SONIC
+        - ECHO
+        - ATELIER
+        - KURA
+        - SCRIBE
+        - SIGNAL
+        - KITSUNE
+        - PRISM
+        - KAGAMI
+        - FORGE
+        - TITAN
+        - XRAY
+        - NOVA
+        - PILOT
+        - RAZOR
+        - WARP
+        - STACK
+        - AEGIS
+        - SWEEP
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: learning
+    attributes:
+      label: Verified Fix / Generalizable Learning / Requested Capability
+      description: Format as [Failed Attempt] -> [Root Cause] -> [Verified Fix], or describe a requested capability.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Source / Context (Strictly User-Approved & Redacted)
+      description: Never include private, proprietary, or sensitive code/secrets.

@@ -72,3 +72,16 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 3. **Hardware & Robotics Loop**: `FORGE` *(CAD & STEP/FEM)* -> `NOVA` *(Colab/Kaggle GPU training)* -> `TITAN` *(ROS 2/NUC CV, ESP32/STM32 firmware, sim physics)* + `XRAY` *(APK/BLE/firmware reverse engineering)*.
 4. **High-Craft Web Delivery**: `PRISM` *(GSAP 3, 52 SVG diagrams, `reanimate`, Karpathy diffs)* -> Playwright / Chrome DevTools desktop+mobile visual QA & `AEGIS` *(tests, SAST, CI/CD)*.
 5. **Heavy Media Offload**: `STUDIO` / `ATELIER` / `STACK` -> `NOVA` *(Whisper, Wan 2.2, RL/CV batch inference on cloud GPU/Kaggle)*.
+
+---
+
+## Opt-In Community Feedback & Learning Loop
+
+All **22 Flagship Skills** support a strictly **opt-in, secret-redacted** feedback & learning loop back to `triwahyu45/ARSENAL`:
+- **One-Time Consent at Install:** `install.ps1` / `install.sh` asks **once** whether you want to enable feedback sharing (default **`OFF`**; zero silent telemetry or background HTTP calls).
+- **Automatic Redaction:** `scripts/report_feedback.py` strips local user paths (`$USERPROFILE`/`$HOME`), API tokens/keys, emails, and private/Tailscale IPs before printing a full preview or generating a 1-click GitHub Issue URL (`--submit` uses your authenticated `gh` CLI if `mode="gh"`).
+- **Toggle Anytime:**
+  - `python -B ~/.config/arsenal/report_feedback.py --consent on`
+  - `python -B ~/.config/arsenal/report_feedback.py --consent off`
+  - `python -B ~/.config/arsenal/report_feedback.py --status`
+- **Maintainer Inbox:** Run `python -B ~/.gemini/config/skills/pilot/scripts/triage_feedback.py` (`PILOT`) to group incoming bugs, feature gaps, and community learnings by skill.
