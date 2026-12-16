@@ -5,7 +5,7 @@
     "director": {
       "repo": "https://github.com/triwahyu45/DIRECTOR.git",
       "tag": "v1.0.0",
-      "commit": "1b15eceda23f43c076d791c336a9f9260a6e302c"
+      "commit": "29748a2a407a5a2ada57859902aa4980612f56aa"
     },
     "samurai": {
       "repo": "https://github.com/triwahyu45/SAMURAI.git",
