@@ -8,7 +8,7 @@ GITHUB_REPO = "triwahyu45/ARSENAL-INBOX"
 
 [[ratelimits]]
 name = "FEEDBACK_LIMITER"
-namespace_id = "REPLACE_WITH_ACCOUNT_UNIQUE_POSITIVE_INTEGER"
+namespace_id = "739184260517"
 
   [ratelimits.simple]
   limit = 12
