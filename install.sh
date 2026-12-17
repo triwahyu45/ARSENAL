@@ -61,33 +61,29 @@ elif command -v curl >/dev/null 2>&1; then
 fi
 
 FEEDBACK_CFG="$ARSENAL_CFG_DIR/feedback.json"
-if [[ ! -f "$FEEDBACK_CFG" || "$FEEDBACK" != "ask" ]]; then
+if [[ ! -f "$FEEDBACK_CFG" || "$FEEDBACK" != "ask" ]] || ! grep -Eq '"privacy_version"[[:space:]]*:[[:space:]]*2' "$FEEDBACK_CFG"; then
   ENABLED="false"
   if [[ "$FEEDBACK" == "on" ]]; then
     ENABLED="true"
   elif [[ "$FEEDBACK" == "off" ]]; then
     ENABLED="false"
   elif [[ "$NO_PROMPT" -eq 0 && -t 0 ]]; then
-    read -r -p "[Optional] Enable opt-in feedback & learning sharing to $OWNER/ARSENAL? (Secrets/paths auto-redacted; uses gh CLI or browser link. Disable anytime) [y/N]: " ANS || true
+    read -r -p "[Optional] Allow ARSENAL skill feedback? If yes, agents may prepare a short, redacted report only after you explicitly report a problem or correction. No raw prompts, transcripts, files, account IDs, or usage telemetry. This version sends only when TriWahyu45 is signed into the verified owner-only private inbox; otherwise reports stay on this device. A future community intake would use Cloudflare as a relay. Disable anytime. [y/N]: " ANS || true
     if [[ "${ANS,,}" =~ ^(y|yes)$ ]]; then
       ENABLED="true"
     fi
   fi
 
-  MODE="url"
-  if [[ "$ENABLED" == "true" ]] && command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
-    MODE="gh"
-  fi
   UPDATED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   cat > "$FEEDBACK_CFG" <<EOF
 {
   "enabled": $ENABLED,
-  "mode": "$MODE",
-  "repo": "$OWNER/ARSENAL",
+  "privacy_version": 2,
+  "destination": "owner-only-private-inbox",
   "updated_at": "$UPDATED_AT"
 }
 EOF
-  echo "  [FEEDBACK] Opt-in telemetry: enabled=$ENABLED ($MODE) -> $FEEDBACK_CFG"
+  echo "  [FEEDBACK] Opt-in feedback: enabled=$ENABLED (private-only; local queue until inbox is ready) -> $FEEDBACK_CFG"
 fi
 
 echo "Done. Companion VRoid MCP: https://github.com/$OWNER/NINGYO"

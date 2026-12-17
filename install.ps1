@@ -57,31 +57,29 @@ if ($LocalReporter -and (Test-Path $LocalReporter)) {
 }
 
 $FeedbackCfg = Join-Path $ArsenalCfgDir "feedback.json"
-if (!(Test-Path $FeedbackCfg) -or ($Feedback -ne "ask")) {
+$CurrentFeedbackVersion = 0
+if (Test-Path $FeedbackCfg) {
+    try { $CurrentFeedbackVersion = (Get-Content -Raw -LiteralPath $FeedbackCfg | ConvertFrom-Json).privacy_version } catch { $CurrentFeedbackVersion = 0 }
+}
+if (!(Test-Path $FeedbackCfg) -or ($CurrentFeedbackVersion -ne 2) -or ($Feedback -ne "ask")) {
     $enabled = $false
     if ($Feedback -eq "on") {
         $enabled = $true
     } elseif ($Feedback -eq "off") {
         $enabled = $false
     } elseif (-not $NoPrompt -and [Environment]::UserInteractive) {
-        $ans = Read-Host "[Optional] Enable opt-in feedback & learning sharing to $Owner/ARSENAL? (Secrets/paths are auto-redacted; uses your gh CLI or browser link. Disable anytime) [y/N]"
+        $ans = Read-Host "[Optional] Allow ARSENAL skill feedback? If yes, agents may prepare a short, redacted report only after you explicitly report a problem or correction. No raw prompts, transcripts, files, account IDs, or usage telemetry. This version sends only when TriWahyu45 is signed into the verified owner-only private inbox; otherwise reports stay on this device. A future community intake would use Cloudflare as a relay. Disable anytime. [y/N]"
         if ($ans -match '^(y|yes)$') { $enabled = $true }
     }
 
-    $mode = "url"
-    if ($enabled -and (Get-Command gh -ErrorAction SilentlyContinue)) {
-        gh auth status 2>$null | Out-Null
-        if ($LASTEXITCODE -eq 0) { $mode = "gh" }
-    }
-
     $payload = [ordered]@{
-        enabled    = $enabled
-        mode       = $mode
-        repo       = "$Owner/ARSENAL"
-        updated_at = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+        enabled        = $enabled
+        privacy_version = 2
+        destination    = "owner-only-private-inbox"
+        updated_at     = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
     } | ConvertTo-Json
     [System.IO.File]::WriteAllText($FeedbackCfg, ($payload + "`n"), [System.Text.UTF8Encoding]::new($false))
-    $stateLabel = if ($enabled) { "ENABLED ($mode)" } else { "DISABLED (default)" }
+    $stateLabel = if ($enabled) { "ENABLED (private-only; local queue until inbox is ready)" } else { "DISABLED (default)" }
     Write-Host "  [FEEDBACK] Opt-in telemetry: $stateLabel -> $FeedbackCfg" -ForegroundColor Cyan
 }
 

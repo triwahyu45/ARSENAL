@@ -1,0 +1,15 @@
+name = "arsenal-feedback-intake"
+main = "src/index.js"
+compatibility_date = "2026-12-18"
+workers_dev = true
+
+[vars]
+GITHUB_REPO = "triwahyu45/ARSENAL-INBOX"
+
+[[ratelimits]]
+name = "FEEDBACK_LIMITER"
+namespace_id = "REPLACE_WITH_ACCOUNT_UNIQUE_POSITIVE_INTEGER"
+
+  [ratelimits.simple]
+  limit = 12
+  period = 60

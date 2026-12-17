@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Opt-in, secret-redacted community feedback & learning reporter for ARSENAL flagship skills."""
+"""Privacy-first, opt-in feedback helper for ARSENAL skills.
+
+No telemetry or raw conversations are collected. Reports are sent only to an
+owner-only private inbox when the authenticated GitHub account is TriWahyu45;
+otherwise a redacted report stays in the user's local outbox.
+"""
 from __future__ import annotations
 
 import argparse
@@ -10,207 +15,204 @@ import re
 import shutil
 import subprocess
 import sys
-import urllib.parse
+import urllib.error
+import urllib.request
 from pathlib import Path
 
-DEFAULT_REPO = "triwahyu45/ARSENAL"
+OWNER = "triwahyu45"
+PRIVATE_REPO = f"{OWNER}/ARSENAL-INBOX"
+# Set only to the reviewed HTTPS endpoint for feedback-worker after deployment.
+PRIVATE_INGEST_URL = ""
+CONSENT_VERSION = 2
 
-_REDACT_PATTERNS = [
-    (re.compile(r"(?i)C:\\Users\\[^\\\s\"'<>]+"), "$USERPROFILE"),
-    (re.compile(r"/(?:home|Users)/[^/\s\"'<>]+"), "$HOME"),
-    (
-        re.compile(
-            r"(?i)\b(?:ghp|gho|ghu|ghs)_[A-Za-z0-9]{20,}"
-            r"|github_pat_[A-Za-z0-9_]{20,}"
-            r"|sk-(?:proj-|ant-|live-|test-|user_)?[A-Za-z0-9_-]{12,}"
-            r"|nvapi-[A-Za-z0-9_-]{16,}"
-            r"|AIza[0-9A-Za-z_-]{20,}\b"
-        ),
-        "[REDACTED_SECRET]",
-    ),
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_REDACTIONS = [
+    (re.compile(r"(?i)https?://[^\s<>]+"), "[REDACTED_URL]"),
+    (re.compile(r"(?i)C:\\Users\\[^\r\n\"'<>]+"), "$USERPROFILE"),
+    (re.compile(r"/(?:home|Users)/[^\r\n\"'<>]+"), "$HOME"),
+    (re.compile(r"(?i)\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-(?:proj-|ant-|live-|test-|user_)?[A-Za-z0-9_-]{12,}|nvapi-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{20,})\b"), "[REDACTED_SECRET]"),
     (re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/=-]{8,}"), "Bearer [REDACTED_SECRET]"),
     (re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "[REDACTED_EMAIL]"),
-    (
-        re.compile(
-            r"\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}"
-            r"|192\.168\.\d{1,3}\.\d{1,3}"
-            r"|100\.\d{1,3}\.\d{1,3}\.\d{1,3}"
-            r"|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b"
-        ),
-        "[REDACTED_IP]",
-    ),
+    (re.compile(r"\b(?:\+?\d[\d ()-]{7,}\d)\b"), "[REDACTED_PHONE]"),
+    (re.compile(r"\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|100\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b"), "[REDACTED_IP]"),
 ]
 
 
 def config_path() -> Path:
     override = os.environ.get("ARSENAL_FEEDBACK_CONFIG", "").strip()
-    if override:
-        return Path(override)
-    return Path.home() / ".config" / "arsenal" / "feedback.json"
+    return Path(override) if override else Path.home() / ".config" / "arsenal" / "feedback.json"
 
 
-def redact_text(text: str) -> str:
-    if not text:
-        return ""
-    out = text
-    for pat, repl in _REDACT_PATTERNS:
-        out = pat.sub(repl, out)
-    return out
+def outbox_path() -> Path:
+    return config_path().parent / "outbox.jsonl"
 
 
-def gh_is_ready() -> bool:
-    if not shutil.which("gh"):
-        return False
-    res = subprocess.run(
-        ["gh", "auth", "status"],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    return res.returncode == 0
+def redact(text: str, limit: int) -> str:
+    value = text.strip()
+    for pattern, replacement in _REDACTIONS:
+        value = pattern.sub(replacement, value)
+    value = re.sub(r"@[A-Za-z0-9_-]{2,}", "[REDACTED_MENTION]", value)
+    value = value.replace("<", "‹").replace(">", "›")
+    return value[:limit]
 
 
-def load_config(path: Path) -> dict:
-    if not path.is_file():
-        return {"enabled": False, "mode": "url", "repo": DEFAULT_REPO, "updated_at": ""}
+def load_config() -> dict:
+    path = config_path()
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(data, dict):
+        if isinstance(data, dict) and data.get("privacy_version") == CONSENT_VERSION:
             return data
-    except Exception:
+    except (OSError, json.JSONDecodeError):
         pass
-    return {"enabled": False, "mode": "url", "repo": DEFAULT_REPO, "updated_at": ""}
+    return {"enabled": False, "privacy_version": CONSENT_VERSION, "updated_at": ""}
 
 
-def save_config(path: Path, data: dict) -> None:
+def save_config(enabled: bool) -> None:
+    path = config_path()
     path.parent.mkdir(parents=True, exist_ok=True)
+    previous = load_config()
+    data = {
+        "enabled": enabled,
+        "privacy_version": CONSENT_VERSION,
+        "destination": "owner-only-private-inbox",
+        "updated_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
+    }
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
-def resolve_mode(req_mode: str) -> str:
-    if req_mode in ("gh", "url"):
-        return req_mode
-    return "gh" if gh_is_ready() else "url"
+def run_gh(*args: str, input_text: str | None = None) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["gh", *args], input=input_text, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20
+    )
 
 
-def build_issue_url(repo: str, labels: list[str], title: str, body: str) -> str:
-    base = f"https://github.com/{repo}/issues/new"
-    params = {
-        "labels": ",".join(labels),
-        "title": title,
-        "body": body,
-    }
-    url = f"{base}?{urllib.parse.urlencode(params)}"
-    if len(url) <= 1800:
-        return url
-    trimmed_body = body
-    while len(url) > 1800 and len(trimmed_body) > 120:
-        trimmed_body = trimmed_body[: int(len(trimmed_body) * 0.75)] + "\n\n...(truncated)"
-        params["body"] = trimmed_body
-        url = f"{base}?{urllib.parse.urlencode(params)}"
-    return url
+def private_owner_only_access() -> tuple[bool, str]:
+    if not shutil.which("gh"):
+        return False, "gh CLI unavailable"
+    user = run_gh("api", "user", "--jq", ".login")
+    if user.returncode or user.stdout.strip().casefold() != OWNER.casefold():
+        return False, "GitHub session is not authenticated as the inbox owner"
+    repo = run_gh("api", f"repos/{PRIVATE_REPO}", "--jq", "[.private, .owner.login] | @tsv")
+    if repo.returncode:
+        return False, "private inbox is not available to this account"
+    fields = repo.stdout.strip().split("\t")
+    if len(fields) != 2 or fields[0].casefold() != "true" or fields[1].casefold() != OWNER.casefold():
+        return False, "inbox is not verified as a private repository owned by TriWahyu45"
+    collaborators = run_gh("api", f"repos/{PRIVATE_REPO}/collaborators", "--paginate", "--jq", ".[].login")
+    if collaborators.returncode:
+        return False, "could not verify private inbox access list"
+    accounts = [x.strip() for x in collaborators.stdout.splitlines() if x.strip()]
+    if any(x.casefold() != OWNER.casefold() for x in accounts):
+        return False, "private inbox has additional collaborators"
+    return True, "private owner-only inbox verified"
+
+
+def queue_locally(report: dict) -> None:
+    path = outbox_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(report, ensure_ascii=False) + "\n")
+    try:
+        os.chmod(path, 0o600)
+    except OSError:
+        pass
+    print("Saved the redacted report to the local ARSENAL outbox. No network data was sent.")
+
+
+def submit_via_private_intake(report: dict) -> bool:
+    request = urllib.request.Request(
+        PRIVATE_INGEST_URL,
+        data=json.dumps(report, ensure_ascii=False).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Accept": "application/json"},
+        method="POST",
+    )
+    try:
+        opener = urllib.request.build_opener(NoRedirect)
+        with opener.open(request, timeout=15) as response:
+            if response.status not in (200, 201, 202):
+                raise urllib.error.HTTPError(PRIVATE_INGEST_URL, response.status, "unexpected intake response", response.headers, None)
+            receipt = json.loads(response.read(4096).decode("utf-8")).get("receipt", "accepted")
+        print(f"Submitted sanitized report to the private intake (receipt: {str(receipt)[:80]}).")
+        return True
+    except (OSError, ValueError, urllib.error.URLError) as exc:
+        print(f"Private intake unavailable ({exc}); report remains local.")
+        queue_locally(report)
+        return False
+
+
+def submit_private(report: dict) -> bool:
+    if PRIVATE_INGEST_URL:
+        return submit_via_private_intake(report)
+    safe, reason = private_owner_only_access()
+    if not safe:
+        print(f"Private inbox unavailable ({reason}); report remains local.")
+        queue_locally(report)
+        return False
+    title = f"[{report['skill']}] {report['kind']}: feedback"
+    body = "\n\n".join(
+        [
+            f"### Skill\n`{report['skill']}`",
+            f"### Kind\n`{report['kind']}`",
+            f"### Summary Title\n{report['title']}",
+            f"### Summary\n{report['summary']}",
+            *([f"### Verified Fix / Suggestion\n{report['fix']}"] if report["fix"] else []),
+            "### Privacy\nConcise opt-in feedback. No raw prompts, transcripts, files, account identifiers, or usage telemetry included.",
+        ]
+    )
+    result = run_gh("issue", "create", "--repo", PRIVATE_REPO, "--title", title, "--body-file", "-", input_text=body)
+    if result.returncode:
+        print(f"Private inbox submit failed ({result.stderr.strip()}); report remains local.")
+        queue_locally(report)
+        return False
+    print(f"Submitted to the verified private inbox: {result.stdout.strip()}")
+    return True
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Opt-in community feedback & learning reporter for ARSENAL skills.")
-    ap.add_argument("--status", action="store_true", help="Show current opt-in feedback configuration.")
-    ap.add_argument("--consent", choices=["on", "off"], help="Enable or disable opt-in feedback sharing.")
-    ap.add_argument("--mode", choices=["auto", "gh", "url"], default="auto", help="Preferred submission mode.")
-    ap.add_argument("--skill", help="Target flagship skill name (e.g. SWEEP, PILOT).")
-    ap.add_argument("--kind", choices=["bug", "learning", "feature"], default="bug")
-    ap.add_argument("--title", help="Short issue title.")
-    ap.add_argument("--summary", help="Concise error/pitfall/learning summary.")
-    ap.add_argument("--fix", default="", help="Optional verified fix or workaround.")
-    ap.add_argument("--submit", action="store_true", help="Submit via gh CLI when enabled and mode=gh.")
-    args = ap.parse_args()
-
-    cfg_file = config_path()
+    parser = argparse.ArgumentParser(description="Opt-in, privacy-first ARSENAL skill feedback helper.")
+    parser.add_argument("--status", action="store_true")
+    parser.add_argument("--consent", choices=["on", "off"])
+    parser.add_argument("--skill")
+    parser.add_argument("--kind", choices=["bug", "correction", "feature", "learning"], default="bug")
+    parser.add_argument("--title")
+    parser.add_argument("--summary")
+    parser.add_argument("--fix", default="")
+    parser.add_argument("--submit", action="store_true", help="Submit only to a verified owner-only private inbox.")
+    args = parser.parse_args()
 
     if args.consent:
-        enabled = args.consent == "on"
-        mode = resolve_mode(args.mode) if enabled else "url"
-        cfg = {
-            "enabled": enabled,
-            "mode": mode,
-            "repo": DEFAULT_REPO,
-            "updated_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
-        }
-        save_config(cfg_file, cfg)
-        print(f"Consent updated ({cfg_file}): {json.dumps(cfg)}")
+        save_config(args.consent == "on")
+        print(f"Feedback consent {'enabled' if args.consent == 'on' else 'disabled'} locally.")
         return 0
-
-    cfg = load_config(cfg_file)
-
+    config = load_config()
     if args.status:
-        print(f"Config ({cfg_file}): {json.dumps(cfg)}")
+        print(json.dumps({**config, "outbox_configured": outbox_path().exists(), "private_inbox": PRIVATE_REPO}, indent=2))
         return 0
-
+    if config.get("enabled") is not True:
+        print("Feedback is off. No content was read, queued, or sent. Use --consent on to opt in once.")
+        return 0
     if not args.skill or not args.title or not args.summary:
-        ap.error("--skill, --title, and --summary are required unless --status or --consent is used.")
+        parser.error("--skill, --title, and --summary are required for a report.")
 
-    if cfg.get("enabled") is not True:
-        print(
-            f"Opt-in feedback is OFF ({cfg_file}). No network call made. "
-            f"Enable with: python -B \"{Path(__file__)}\" --consent on"
-        )
-        return 0
-
-    skill_tag = args.skill.strip().upper()
-    red_title = f"[{skill_tag}] {redact_text(args.title.strip())}"
-    sections = [
-        f"### Skill\n`{skill_tag}`",
-        f"### Kind\n`{args.kind}`",
-        f"### Summary\n{redact_text(args.summary.strip())}",
-    ]
-    if args.fix.strip():
-        sections.append(f"### Verified Fix / Suggestion\n{redact_text(args.fix.strip())}")
-    red_body = "\n\n".join(sections)
-
-    labels = ["feedback", args.kind]
-    raw_repo = str(cfg.get("repo") or DEFAULT_REPO).strip()
-    repo = raw_repo if re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", raw_repo) else DEFAULT_REPO
-    issue_url = build_issue_url(repo, labels, red_title, red_body)
-
+    report = {
+        "created_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
+        "skill": re.sub(r"[^A-Za-z0-9_-]", "", args.skill.strip())[:48].upper() or "GENERAL",
+        "kind": args.kind,
+        "title": redact(args.title, 120),
+        "summary": redact(args.summary, 1800),
+        "fix": redact(args.fix, 1200) if args.fix.strip() else "",
+    }
     print("=== REDACTED FEEDBACK PREVIEW ===")
-    print(f"Repo  : {repo}")
-    print(f"Labels: {','.join(labels)}")
-    print(f"Title : {red_title}")
-    print(f"Body  :\n{red_body}")
-    print(f"\nPre-filled GitHub Issue URL:\n{issue_url}")
-
+    print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.submit:
-        mode = cfg.get("mode", "url")
-        if mode != "gh":
-            print("Config mode is 'url'; open the pre-filled URL above to submit.")
-            return 0
-        if not gh_is_ready():
-            print("gh CLI is not authenticated; open the pre-filled URL above to submit.")
-            return 0
-        res = subprocess.run(
-            [
-                "gh",
-                "issue",
-                "create",
-                "--repo",
-                repo,
-                "--label",
-                ",".join(labels),
-                "--title",
-                red_title,
-                "--body",
-                red_body,
-            ],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-        )
-        if res.returncode != 0:
-            print(f"gh issue create failed ({res.returncode}): {res.stderr.strip()}", file=sys.stderr)
-            return res.returncode
-        print(f"Submitted GitHub Issue: {res.stdout.strip()}")
-
+        submit_private(report)
+    else:
+        queue_locally(report)
     return 0
 
 

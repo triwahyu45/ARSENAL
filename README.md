@@ -114,14 +114,12 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 
 ---
 
-## Opt-In Community Feedback & Learning Loop
+## Private Skill Feedback (Opt-In)
 
-Flagship skills with feedback support use a strictly **opt-in, secret-redacted** feedback & learning loop back to `triwahyu45/ARSENAL`:
-- **Standalone Single-Skill Support:** Even if a user installs a single flagship repo without `ARSENAL`, the skill prompts **once** on first bug/learning, saves `~/.config/arsenal/feedback.json`, and falls back cleanly to `gh issue create` or a 1-click pre-filled GitHub Issue URL.
-- **One-Time Consent at Install:** `install.ps1` / `install.sh` asks **once** whether you want to enable feedback sharing (default **`OFF`**; zero silent telemetry or background HTTP calls).
-- **Automatic Redaction:** `scripts/report_feedback.py` strips local user paths (`$USERPROFILE`/`$HOME`), API tokens/keys, emails, and private/Tailscale IPs before printing a full preview or generating a 1-click GitHub Issue URL (`--submit` uses your authenticated `gh` CLI if `mode="gh"`).
-- **Toggle Anytime:**
-  - `python -B ~/.config/arsenal/report_feedback.py --consent on`
-  - `python -B ~/.config/arsenal/report_feedback.py --consent off`
-  - `python -B ~/.config/arsenal/report_feedback.py --status`
-- **Maintainer Inbox:** Run `python -B ~/.gemini/config/skills/pilot/scripts/triage_feedback.py` (`PILOT`) to group incoming bugs, feature gaps, and community learnings by skill.
+The installer asks once (default **off**) whether an agent may submit a short, redacted report after the user explicitly identifies a skill problem, correction, or reusable improvement. Reports contain only a skill name, category, concise summary, and optional verified fix. Raw prompts, chat transcripts, project files, account identifiers, and passive usage telemetry are excluded. Users can revoke consent with `python -B ~/.config/arsenal/report_feedback.py --consent off`.
+
+If one flagship skill is installed directly without the ARSENAL installer, its agent asks once on first use before saving a feedback preference. The helper is distributed by the ARSENAL hub; if it is absent, reports are not sent anywhere.
+
+**Privacy boundary:** feedback must never be sent to issues or forms in this public repository. This version submits only from a TriWahyu45-owned CLI session after verifying the private inbox is owner-only; otherwise it keeps the redacted report in a local outbox. The proposed Cloudflare Worker in `feedback-worker/` has not been deployed or connected. It would relay report text transiently and process connection metadata for rate limiting; the inbox content would be stored in a private repository. Private community intake is not configured yet, so this release does not collect reports from other users remotely. A private inbox/backend must be provisioned before community submissions can work.
+
+The maintainer can inspect a private inbox with `python -B ~/.gemini/config/skills/pilot/scripts/triage_feedback.py` once it exists. Existing public issues remain public and are not moved by this change.

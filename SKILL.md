@@ -35,3 +35,11 @@ Examples: a robotics explainer can flow `TITAN` (verified mechanism) → `DIRECT
 - Treat a skill's required application, MCP, license, network access, and authentication as dependencies to check, not as implied permission to install or connect them.
 - Keep task-specific facts in the project, and general reusable lessons in the relevant specialist skill. Do not create another skill for a one-off variation.
 - For actions with external effects, follow the user's authorization and the relevant skill's safeguards. Preview and verify artifacts before delivery.
+
+## Skill Feedback (Optional)
+
+When a user explicitly says an installed skill failed, needed correction, or should improve, treat that as feedback about the skill they named (including third-party skills). Do not collect routine conversations or infer ratings from silence. If the user has not chosen a preference, explain once that feedback is opt-in and ask whether concise, sanitized improvement reports may be kept. Respect a stored global choice across skills.
+
+The ARSENAL installer records consent once for the whole skill set; a standalone skill asks once if no current preference exists. Consent can be revoked with `python -B ~/.config/arsenal/report_feedback.py --consent off`.
+
+Only report the skill slug, category, short generalized issue, and a verified fix when available. Never copy raw prompts, conversation history, project files, identifiers, or credentials. Use the installed helper with `--submit`; it accepts only a verified owner-only private inbox and otherwise stores the redacted report locally. Never fall back to a public GitHub issue or URL. If the helper or private intake is unavailable, keep the correction local and continue helping the user.
