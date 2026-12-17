@@ -1,0 +1,36 @@
+{
+  "skill_name": "arsenal",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Aku mau bikin video explainer robot dari validasi mekanisme sampai video final. Skill ARSENAL mana yang cocok dan bagaimana alur handoff-nya?",
+      "expected_trigger": "arsenal"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Help me decide which of my installed skills should handle a small website UI task, and what QA to add if needed.",
+      "expected_trigger": "arsenal"
+    },
+    {
+      "id": 3,
+      "type": "negative",
+      "prompt": "Tolong tulis ulang paragraf ini supaya lebih jelas dan ringkas.",
+      "expected_alternatives": ["scribe", "none"]
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Render satu still sederhana dari file Blender ini.",
+      "expected_alternatives": ["atelier", "none"]
+    },
+    {
+      "id": 5,
+      "type": "task",
+      "prompt": "Rute permintaan lintas bidang dengan skill ARSENAL yang sedikit tapi tepat, cek tool yang tersedia sebelum menjanjikan alur, dan jelaskan artifact handoff serta verifikasi hasil.",
+      "expected_output": "Pilih satu skill utama dan tambahkan specialist hanya bila berbeda tahap atau kapabilitas. Sebutkan tool sebagai prasyarat yang harus tersedia, oper artefak konkret antar tahap, dan verifikasi hasil dengan pemeriksaan relevan."
+    }
+  ]
+}

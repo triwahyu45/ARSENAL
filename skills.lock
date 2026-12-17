@@ -116,6 +116,11 @@
       "repo": "https://github.com/triwahyu45/SWEEP.git",
       "tag": "v1.0.0",
       "commit": "cdc76c2300dabc209b848838a3e495816810a8b6"
+    },
+    "arsenal": {
+      "repo": "https://github.com/triwahyu45/ARSENAL.git",
+      "tag": "v1.0.0",
+      "commit": "e9916ed65d6eec0db15cfbd7926373c28b69bb0e"
     }
   }
 }

@@ -2,7 +2,7 @@
 
 Central index, routing benchmarks (`evals/evals.json`), auto-distill/eval pipelines, and one-click installers for **Antigravity**, **OpenCode**, **Claude Code**, and **OpenAI Codex**.
 
-All **23 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prioritize **100% free & local-first** tooling, ship with `evals/evals.json` benchmarks, and enforce a **Mandatory Self-Audit Gate** before delivery.
+All **24 Flagship Skills** follow a clean **1-Word UPPERCASE** convention. Tooling varies by skill and may require paid services, network access, or installed applications; check each skill's requirements. Skills include task-specific evaluations and self-audit workflows where applicable.
 
 ---
 
@@ -47,7 +47,7 @@ All **23 Flagship Skills** follow a clean **1-Word UPPERCASE** convention, prior
 
 ### Windows (PowerShell)
 ```powershell
-# Install all 23 flagship skills for Antigravity, OpenCode, Claude Code, or Codex:
+# Install all 24 flagship skills for Antigravity, OpenCode, Claude Code, or Codex:
 irm https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/install.ps1 | iex
 # Or run with options after cloning:
 .\install.ps1 -Target claude -Skills all
@@ -63,7 +63,7 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 
 ---
 
-## 23 Flagship Skills Catalog
+## 24 Flagship Skills Catalog
 
 | Skill | Domain | Core Capabilities | Required Tools / MCP |
 | :--- | :--- | :--- | :--- |
@@ -90,6 +90,7 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 | **[`STACK`](https://github.com/triwahyu45/STACK)** | OSS Alternatives | Free open-source SaaS replacements, MCP connectors, local scraping stack, & No-MCP `CLI-Anything` harnesses | Varies per OSS stack |
 | **[`AEGIS`](https://github.com/triwahyu45/AEGIS)** | Testing & AppSec | `pytest`/`vitest`/Playwright E2E, GitHub Actions CI/CD, `gitleaks`, `bandit`/`semgrep` SAST, Docker hardening, & `security_check.py` | Python 3.10+, Node.js, Git, Docker, `gitleaks` |
 | **[`SWEEP`](https://github.com/triwahyu45/SWEEP)** | Windows Forensics | Live lag forensics (RAM/Commit/CPU/GPU), sparse-aware storage X-ray, safe tiered cache/bloat cleanup, full-SHA-256 dedup, & Explorer Quick Access repair | Windows 10/11, Python 3.10+ (stdlib), PowerShell |
+| **[`ARSENAL`](https://github.com/triwahyu45/ARSENAL)** | Skill Routing | Chooses a small complementary set of skills, defines artifact handoffs across stages, and keeps tool availability, authorization, and outcome checks explicit | Any agent supporting Agent Skills; specialists are optional |
 
 ---
 
@@ -115,7 +116,7 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 
 ## Opt-In Community Feedback & Learning Loop
 
-All **23 Flagship Skills** support a strictly **opt-in, secret-redacted** feedback & learning loop back to `triwahyu45/ARSENAL`:
+Flagship skills with feedback support use a strictly **opt-in, secret-redacted** feedback & learning loop back to `triwahyu45/ARSENAL`:
 - **Standalone Single-Skill Support:** Even if a user installs a single flagship repo without `ARSENAL`, the skill prompts **once** on first bug/learning, saves `~/.config/arsenal/feedback.json`, and falls back cleanly to `gh issue create` or a 1-click pre-filled GitHub Issue URL.
 - **One-Time Consent at Install:** `install.ps1` / `install.sh` asks **once** whether you want to enable feedback sharing (default **`OFF`**; zero silent telemetry or background HTTP calls).
 - **Automatic Redaction:** `scripts/report_feedback.py` strips local user paths (`$USERPROFILE`/`$HOME`), API tokens/keys, emails, and private/Tailscale IPs before printing a full preview or generating a 1-click GitHub Issue URL (`--submit` uses your authenticated `gh` CLI if `mode="gh"`).
