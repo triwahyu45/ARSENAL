@@ -24,36 +24,71 @@ Choose a name to see examples and requirements, or **ZIP** to download that skil
 <details>
 <summary><strong>View all 24 previews (A–Z)</strong></summary>
 
-| | | |
-| :---: | :---: | :---: |
-| [![AEGIS](assets/social-previews/aegis.jpg)](https://github.com/triwahyu45/AEGIS) | [![ARSENAL](assets/social-previews/arsenal.jpg)](https://github.com/triwahyu45/ARSENAL) | [![ATELIER](assets/social-previews/atelier.jpg)](https://github.com/triwahyu45/ATELIER) |
-| [![DIRECTOR](assets/social-previews/director.jpg)](https://github.com/triwahyu45/DIRECTOR) | [![ECHO](assets/social-previews/echo.jpg)](https://github.com/triwahyu45/ECHO) | [![FORGE](assets/social-previews/forge.jpg)](https://github.com/triwahyu45/FORGE) |
-| [![KAGAMI](assets/social-previews/kagami.jpg)](https://github.com/triwahyu45/KAGAMI) | [![KITSUNE](assets/social-previews/kitsune.jpg)](https://github.com/triwahyu45/KITSUNE) | [![KURA](assets/social-previews/kura.jpg)](https://github.com/triwahyu45/KURA) |
-| [![LENS](assets/social-previews/lens.jpg)](https://github.com/triwahyu45/LENS) | [![NOVA](assets/social-previews/nova.jpg)](https://github.com/triwahyu45/NOVA) | [![PILOT](assets/social-previews/pilot.jpg)](https://github.com/triwahyu45/PILOT) |
-| [![PRISM](assets/social-previews/prism.jpg)](https://github.com/triwahyu45/PRISM) | [![RAZOR](assets/social-previews/razor.jpg)](https://github.com/triwahyu45/RAZOR) | [![SAMURAI](assets/social-previews/samurai.jpg)](https://github.com/triwahyu45/SAMURAI) |
-| [![SCRIBE](assets/social-previews/scribe.jpg)](https://github.com/triwahyu45/SCRIBE) | [![SIGNAL](assets/social-previews/signal.jpg)](https://github.com/triwahyu45/SIGNAL) | [![SONIC](assets/social-previews/sonic.jpg)](https://github.com/triwahyu45/SONIC) |
-| [![STACK](assets/social-previews/stack.jpg)](https://github.com/triwahyu45/STACK) | [![STUDIO](assets/social-previews/studio.jpg)](https://github.com/triwahyu45/STUDIO) | [![SWEEP](assets/social-previews/sweep.jpg)](https://github.com/triwahyu45/SWEEP) |
-| [![TITAN](assets/showcase/showcase_titan.jpg)](https://github.com/triwahyu45/TITAN) | [![WARP](assets/social-previews/warp.jpg)](https://github.com/triwahyu45/WARP) | [![XRAY](assets/social-previews/xray.jpg)](https://github.com/triwahyu45/XRAY) |
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/AEGIS"><img src="assets/social-previews/aegis.jpg" width="245" alt="AEGIS"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/ARSENAL"><img src="assets/social-previews/arsenal.jpg" width="245" alt="ARSENAL"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/ATELIER"><img src="assets/social-previews/atelier.jpg" width="245" alt="ATELIER"></a></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/DIRECTOR"><img src="assets/social-previews/director.jpg" width="245" alt="DIRECTOR"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/ECHO"><img src="assets/social-previews/echo.jpg" width="245" alt="ECHO"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/FORGE"><img src="assets/social-previews/forge.jpg" width="245" alt="FORGE"></a></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/KAGAMI"><img src="assets/social-previews/kagami.jpg" width="245" alt="KAGAMI"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/KITSUNE"><img src="assets/social-previews/kitsune.jpg" width="245" alt="KITSUNE"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/KURA"><img src="assets/social-previews/kura.jpg" width="245" alt="KURA"></a></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/LENS"><img src="assets/social-previews/lens.jpg" width="245" alt="LENS"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/NOVA"><img src="assets/social-previews/nova.jpg" width="245" alt="NOVA"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/PILOT"><img src="assets/social-previews/pilot.jpg" width="245" alt="PILOT"></a></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/PRISM"><img src="assets/social-previews/prism.jpg" width="245" alt="PRISM"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/RAZOR"><img src="assets/social-previews/razor.jpg" width="245" alt="RAZOR"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SAMURAI"><img src="assets/social-previews/samurai.jpg" width="245" alt="SAMURAI"></a></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SCRIBE"><img src="assets/social-previews/scribe.jpg" width="245" alt="SCRIBE"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SIGNAL"><img src="assets/social-previews/signal.jpg" width="245" alt="SIGNAL"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SONIC"><img src="assets/social-previews/sonic.jpg" width="245" alt="SONIC"></a></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/STACK"><img src="assets/social-previews/stack.jpg" width="245" alt="STACK"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/STUDIO"><img src="assets/social-previews/studio.jpg" width="245" alt="STUDIO"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SWEEP"><img src="assets/social-previews/sweep.jpg" width="245" alt="SWEEP"></a></td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/TITAN"><img src="assets/showcase/showcase_titan.jpg" width="245" alt="TITAN"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/WARP"><img src="assets/social-previews/warp.jpg" width="245" alt="WARP"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/XRAY"><img src="assets/social-previews/xray.jpg" width="245" alt="XRAY"></a></td>
+</tr>
+</table>
 
 </details>
 
 ## Project examples
 
-| Robotics & Edge CV (`TITAN` — Hermes autonomous car) | 3D Parametric CAD & FEM (`FORGE` — Inventor / FreeCAD) |
-| :---: | :---: |
-| [![TITAN Robotics Showcase](assets/showcase/showcase_titan.jpg)](https://github.com/triwahyu45/TITAN) | [![FORGE CAD Showcase](assets/showcase/showcase_forge.jpg)](https://github.com/triwahyu45/FORGE) |
-
-| Code-to-MP4 60fps Video (`STUDIO` — Arduino `delay()` vs `millis()`) | Code-to-MP4 60fps Video (`STUDIO` — *LKS 2026 Fase C1*) |
-| :---: | :---: |
-| [![STUDIO Arduino Explainer](assets/showcase/showcase_delay_millis.jpg)](https://github.com/triwahyu45/STUDIO) | [![STUDIO LKS C1 Explainer](assets/showcase/showcase_lks_c1.jpg)](https://github.com/triwahyu45/STUDIO) |
-
-| Web UI & Hardware Simulators (`PRISM`) | Windows Lag Forensics & Safe Cleaner (`SWEEP`) |
-| :---: | :---: |
-| [![PRISM Web UI Showcase](assets/showcase/showcase_prism.jpg)](https://github.com/triwahyu45/PRISM) | [![SWEEP Windows Forensics Showcase](assets/showcase/showcase_sweep.jpg)](https://github.com/triwahyu45/SWEEP) |
-
-| 3D VRoid / VRM Studio MCP (`NINGYO` + `KAGAMI`) | Security Gate & Triage Inbox (`PILOT` + `AEGIS`) |
-| :---: | :---: |
-| [![NINGYO + KAGAMI 3D VRoid Showcase](assets/showcase/showcase_aina_vroid.jpg)](https://github.com/triwahyu45/NINGYO) | [![PILOT Security Gate Showcase](assets/showcase/showcase_pilot.jpg)](https://github.com/triwahyu45/PILOT) |
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://github.com/triwahyu45/TITAN"><img src="assets/showcase/showcase_titan.jpg" width="380" alt="Hermes autonomous car"></a><br><strong>TITAN</strong> · Hermes autonomous car</td>
+<td width="50%" align="center" valign="top"><a href="https://github.com/triwahyu45/FORGE"><img src="assets/social-previews/forge.jpg" width="380" alt="Mechanical CAD and assemblies"></a><br><strong>FORGE</strong> · Mechanical CAD and assemblies</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://github.com/triwahyu45/STUDIO"><img src="assets/social-previews/studio.jpg" width="380" alt="Arduino and engineering explainers"></a><br><strong>STUDIO</strong> · Arduino and engineering explainers</td>
+<td width="50%" align="center" valign="top"><a href="https://github.com/triwahyu45/PRISM"><img src="assets/social-previews/prism.jpg" width="380" alt="ESP32 simulator"></a><br><strong>PRISM</strong> · ESP32 simulator</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://github.com/triwahyu45/SWEEP"><img src="assets/social-previews/sweep.jpg" width="380" alt="Windows storage audit"></a><br><strong>SWEEP</strong> · Windows storage audit</td>
+<td width="50%" align="center" valign="top"><a href="https://github.com/triwahyu45/KAGAMI"><img src="assets/social-previews/kagami.jpg" width="380" alt="Avatar turnaround"></a><br><strong>KAGAMI</strong> · Avatar turnaround</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://github.com/triwahyu45/PILOT"><img src="assets/social-previews/pilot.jpg" width="380" alt="Project handoff"></a><br><strong>PILOT</strong> · Project handoff</td>
+<td width="50%" align="center" valign="top"><a href="https://github.com/triwahyu45/ATELIER"><img src="assets/social-previews/atelier.jpg" width="380" alt="Blender scene"></a><br><strong>ATELIER</strong> · Blender scene</td>
+</tr>
+</table>
 
 ---
 
