@@ -1,5 +1,7 @@
 # ARSENAL — Personal AI Agent Skills & MCP Hub
 
+![ARSENAL preview](social-preview.jpg)
+
 Central index, routing benchmarks (`evals/evals.json`), auto-distill/eval pipelines, and one-click installers for **Antigravity**, **OpenCode**, **Claude Code**, and **OpenAI Codex**.
 
 All **24 Flagship Skills** follow a clean **1-Word UPPERCASE** convention. Tooling varies by skill and may require paid services, network access, or installed applications; check each skill's requirements. Skills include task-specific evaluations and self-audit workflows where applicable.
