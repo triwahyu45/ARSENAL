@@ -6,9 +6,40 @@ All **24 Flagship Skills** follow a clean **1-Word UPPERCASE** convention. Tooli
 
 ---
 
-## Real Showcase (Engineering, Robotics, CAD, Video & 3D — 100% Built Locally)
+## Download a skill
 
-| Robotics & Edge CV (`TITAN` — Swerve Drive + KRTMI) | 3D Parametric CAD & FEM (`FORGE` — Inventor / FreeCAD) |
+Choose a name to see examples and requirements, or **ZIP** to download that skill from its main branch. Extract the folder containing `SKILL.md` and place it in your agent's skills directory under the lowercase skill name. For all 24 skills, use [Quick Install](#quick-install) with Git installed. The ARSENAL ZIP contains the router and installers.
+
+| A–Z | | |
+| :--- | :--- | :--- |
+| [**AEGIS**](https://github.com/triwahyu45/AEGIS) · [ZIP](https://codeload.github.com/triwahyu45/AEGIS/zip/refs/heads/main) | [**ARSENAL**](https://github.com/triwahyu45/ARSENAL) · [ZIP](https://codeload.github.com/triwahyu45/ARSENAL/zip/refs/heads/main) | [**ATELIER**](https://github.com/triwahyu45/ATELIER) · [ZIP](https://codeload.github.com/triwahyu45/ATELIER/zip/refs/heads/main) |
+| [**DIRECTOR**](https://github.com/triwahyu45/DIRECTOR) · [ZIP](https://codeload.github.com/triwahyu45/DIRECTOR/zip/refs/heads/main) | [**ECHO**](https://github.com/triwahyu45/ECHO) · [ZIP](https://codeload.github.com/triwahyu45/ECHO/zip/refs/heads/main) | [**FORGE**](https://github.com/triwahyu45/FORGE) · [ZIP](https://codeload.github.com/triwahyu45/FORGE/zip/refs/heads/main) |
+| [**KAGAMI**](https://github.com/triwahyu45/KAGAMI) · [ZIP](https://codeload.github.com/triwahyu45/KAGAMI/zip/refs/heads/main) | [**KITSUNE**](https://github.com/triwahyu45/KITSUNE) · [ZIP](https://codeload.github.com/triwahyu45/KITSUNE/zip/refs/heads/main) | [**KURA**](https://github.com/triwahyu45/KURA) · [ZIP](https://codeload.github.com/triwahyu45/KURA/zip/refs/heads/main) |
+| [**LENS**](https://github.com/triwahyu45/LENS) · [ZIP](https://codeload.github.com/triwahyu45/LENS/zip/refs/heads/main) | [**NOVA**](https://github.com/triwahyu45/NOVA) · [ZIP](https://codeload.github.com/triwahyu45/NOVA/zip/refs/heads/main) | [**PILOT**](https://github.com/triwahyu45/PILOT) · [ZIP](https://codeload.github.com/triwahyu45/PILOT/zip/refs/heads/main) |
+| [**PRISM**](https://github.com/triwahyu45/PRISM) · [ZIP](https://codeload.github.com/triwahyu45/PRISM/zip/refs/heads/main) | [**RAZOR**](https://github.com/triwahyu45/RAZOR) · [ZIP](https://codeload.github.com/triwahyu45/RAZOR/zip/refs/heads/main) | [**SAMURAI**](https://github.com/triwahyu45/SAMURAI) · [ZIP](https://codeload.github.com/triwahyu45/SAMURAI/zip/refs/heads/main) |
+| [**SCRIBE**](https://github.com/triwahyu45/SCRIBE) · [ZIP](https://codeload.github.com/triwahyu45/SCRIBE/zip/refs/heads/main) | [**SIGNAL**](https://github.com/triwahyu45/SIGNAL) · [ZIP](https://codeload.github.com/triwahyu45/SIGNAL/zip/refs/heads/main) | [**SONIC**](https://github.com/triwahyu45/SONIC) · [ZIP](https://codeload.github.com/triwahyu45/SONIC/zip/refs/heads/main) |
+| [**STACK**](https://github.com/triwahyu45/STACK) · [ZIP](https://codeload.github.com/triwahyu45/STACK/zip/refs/heads/main) | [**STUDIO**](https://github.com/triwahyu45/STUDIO) · [ZIP](https://codeload.github.com/triwahyu45/STUDIO/zip/refs/heads/main) | [**SWEEP**](https://github.com/triwahyu45/SWEEP) · [ZIP](https://codeload.github.com/triwahyu45/SWEEP/zip/refs/heads/main) |
+| [**TITAN**](https://github.com/triwahyu45/TITAN) · [ZIP](https://codeload.github.com/triwahyu45/TITAN/zip/refs/heads/main) | [**WARP**](https://github.com/triwahyu45/WARP) · [ZIP](https://codeload.github.com/triwahyu45/WARP/zip/refs/heads/main) | [**XRAY**](https://github.com/triwahyu45/XRAY) · [ZIP](https://codeload.github.com/triwahyu45/XRAY/zip/refs/heads/main) |
+
+<details>
+<summary><strong>View all 24 previews (A–Z)</strong></summary>
+
+| | | |
+| :---: | :---: | :---: |
+| [![AEGIS](assets/social-previews/aegis.jpg)](https://github.com/triwahyu45/AEGIS) | [![ARSENAL](assets/social-previews/arsenal.jpg)](https://github.com/triwahyu45/ARSENAL) | [![ATELIER](assets/social-previews/atelier.jpg)](https://github.com/triwahyu45/ATELIER) |
+| [![DIRECTOR](assets/social-previews/director.jpg)](https://github.com/triwahyu45/DIRECTOR) | [![ECHO](assets/social-previews/echo.jpg)](https://github.com/triwahyu45/ECHO) | [![FORGE](assets/social-previews/forge.jpg)](https://github.com/triwahyu45/FORGE) |
+| [![KAGAMI](assets/social-previews/kagami.jpg)](https://github.com/triwahyu45/KAGAMI) | [![KITSUNE](assets/social-previews/kitsune.jpg)](https://github.com/triwahyu45/KITSUNE) | [![KURA](assets/social-previews/kura.jpg)](https://github.com/triwahyu45/KURA) |
+| [![LENS](assets/social-previews/lens.jpg)](https://github.com/triwahyu45/LENS) | [![NOVA](assets/social-previews/nova.jpg)](https://github.com/triwahyu45/NOVA) | [![PILOT](assets/social-previews/pilot.jpg)](https://github.com/triwahyu45/PILOT) |
+| [![PRISM](assets/social-previews/prism.jpg)](https://github.com/triwahyu45/PRISM) | [![RAZOR](assets/social-previews/razor.jpg)](https://github.com/triwahyu45/RAZOR) | [![SAMURAI](assets/social-previews/samurai.jpg)](https://github.com/triwahyu45/SAMURAI) |
+| [![SCRIBE](assets/social-previews/scribe.jpg)](https://github.com/triwahyu45/SCRIBE) | [![SIGNAL](assets/social-previews/signal.jpg)](https://github.com/triwahyu45/SIGNAL) | [![SONIC](assets/social-previews/sonic.jpg)](https://github.com/triwahyu45/SONIC) |
+| [![STACK](assets/social-previews/stack.jpg)](https://github.com/triwahyu45/STACK) | [![STUDIO](assets/social-previews/studio.jpg)](https://github.com/triwahyu45/STUDIO) | [![SWEEP](assets/social-previews/sweep.jpg)](https://github.com/triwahyu45/SWEEP) |
+| [![TITAN](assets/showcase/showcase_titan.jpg)](https://github.com/triwahyu45/TITAN) | [![WARP](assets/social-previews/warp.jpg)](https://github.com/triwahyu45/WARP) | [![XRAY](assets/social-previews/xray.jpg)](https://github.com/triwahyu45/XRAY) |
+
+</details>
+
+## Project examples
+
+| Robotics & Edge CV (`TITAN` — Hermes autonomous car) | 3D Parametric CAD & FEM (`FORGE` — Inventor / FreeCAD) |
 | :---: | :---: |
 | [![TITAN Robotics Showcase](assets/showcase/showcase_titan.jpg)](https://github.com/triwahyu45/TITAN) | [![FORGE CAD Showcase](assets/showcase/showcase_forge.jpg)](https://github.com/triwahyu45/FORGE) |
 
@@ -23,23 +54,6 @@ All **24 Flagship Skills** follow a clean **1-Word UPPERCASE** convention. Tooli
 | 3D VRoid / VRM Studio MCP (`NINGYO` + `KAGAMI`) | Security Gate & Triage Inbox (`PILOT` + `AEGIS`) |
 | :---: | :---: |
 | [![NINGYO + KAGAMI 3D VRoid Showcase](assets/showcase/showcase_aina_vroid.jpg)](https://github.com/triwahyu45/NINGYO) | [![PILOT Security Gate Showcase](assets/showcase/showcase_pilot.jpg)](https://github.com/triwahyu45/PILOT) |
-
-<details>
-<summary><b>Browse All 22 Flagship Skill Visual Cards (Full Catalog)</b></summary>
-
-| Showcase | Showcase |
-| :---: | :---: |
-| ![DIRECTOR](assets/showcase/showcase_director.jpg) | ![SAMURAI](assets/showcase/showcase_samurai.jpg) |
-| ![SONIC](assets/showcase/showcase_sonic.jpg) | ![ECHO](assets/showcase/showcase_echo.jpg) |
-| ![ATELIER](assets/showcase/showcase_atelier.jpg) | ![KURA](assets/showcase/showcase_kura.jpg) |
-| ![SCRIBE](assets/showcase/showcase_scribe.jpg) | ![SIGNAL](assets/showcase/showcase_signal.jpg) |
-| ![KITSUNE](assets/showcase/showcase_kitsune.jpg) | ![PRISM](assets/showcase/showcase_prism.jpg) |
-| ![FORGE](assets/showcase/showcase_forge.jpg) | ![TITAN](assets/showcase/showcase_titan.jpg) |
-| ![XRAY](assets/showcase/showcase_xray.jpg) | ![NOVA](assets/showcase/showcase_nova.jpg) |
-| ![PILOT](assets/showcase/showcase_pilot.jpg) | ![RAZOR](assets/showcase/showcase_razor.jpg) |
-| ![WARP](assets/showcase/showcase_warp.jpg) | ![STACK](assets/showcase/showcase_stack.jpg) |
-| ![AEGIS](assets/showcase/showcase_aegis.jpg) | ![SWEEP](assets/showcase/showcase_sweep.jpg) |
-</details>
 
 ---
 
@@ -63,44 +77,44 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 
 ---
 
-## 24 Flagship Skills Catalog
+## 24 Flagship Skills Catalog (A–Z)
 
 | Skill | Domain | Core Capabilities | Required Tools / MCP |
 | :--- | :--- | :--- | :--- |
-| **[`DIRECTOR`](https://github.com/triwahyu45/DIRECTOR)** | Video Direction | Treatment, 11-block shot blueprint, `timeline.json`, `scene_spec.json`, & 3-pass critic `fix_card.json` | Sibling [`SAMURAI`](https://github.com/triwahyu45/SAMURAI) CLI |
-| **[`SAMURAI`](https://github.com/triwahyu45/SAMURAI)** | Motion Engine | Deterministic Canvas2D + Three.js WebGL renderer, audio muxing, & numeric post-render QA | Python 3.10+, Node 18+, Playwright, FFmpeg |
-| **[`STUDIO`](https://github.com/triwahyu45/STUDIO)** | Video Studio | Talking-head auto-editor, 24+ 2D/2.5D mograph, 19+ 3D styles, pure-web Mobile OS MV replication kit, Remotion shorts, `rea-video` (`VIDEO.md`) shot forensics | Python 3.10+, FFmpeg, Node 18+, Playwright, `rea-video` |
-| **[`LENS`](https://github.com/triwahyu45/LENS)** | Hybrid AI Cinema | 0-drop frame/STFT audio forensics, credit-saving Dual-Engine prompting (Google Flow & Updream CLI), deterministic FFmpeg micro-FX, infinite snooze loops, & 3D dataset harvest | Python 3.10+, FFmpeg, `yt-dlp`, Pillow, NumPy |
-| **[`SONIC`](https://github.com/triwahyu45/SONIC)** | Audio & TTS | Multi-provider TTS (`edge-tts-mcp`, Gemini, Fish, GPT-SoVITS), Real SFX spotting, `earshot` / Openverse SFX, ducking, `-14 LUFS` | Python 3.10+, FFmpeg, `earshot` / `edge-tts-mcp` |
-| **[`ECHO`](https://github.com/triwahyu45/ECHO)** | Royalty-Free Music | Zero-key non-copyright audio vault CLI: YouTube Audio Library (`yt-dlp`), Openverse (5.2M+), Internet Archive PD/CC0, Wikimedia + `CREDITS.txt` | Python 3.10+ (stdlib), optional `yt-dlp`/FFmpeg |
+| **[`AEGIS`](https://github.com/triwahyu45/AEGIS)** | Testing & AppSec | `pytest`/`vitest`/Playwright E2E, GitHub Actions CI/CD, `gitleaks`, `bandit`/`semgrep` SAST, Docker hardening, & `security_check.py` | Python 3.10+, Node.js, Git, Docker, `gitleaks` |
+| **[`ARSENAL`](https://github.com/triwahyu45/ARSENAL)** | Skill Routing | Chooses a small complementary set of skills, defines artifact handoffs across stages, and keeps tool availability, authorization, and outcome checks explicit | Any agent supporting Agent Skills; specialists are optional |
 | **[`ATELIER`](https://github.com/triwahyu45/ATELIER)** | Blender 3D Studio | Headless Blender 4.5+/5.x `bpy` PBR sets, CAD-to-Blender cutaways, 60fps NumPy trajectories | Blender 4.5+/5.x, Python/NumPy |
-| **[`KURA`](https://github.com/triwahyu45/KURA)** | 3D Asset Vault | Zero-bloat pure-text Three.js ESM builders (~1?3 KB) + 10-tool MCP for 8 free repos (~148.5k assets) & `gltf-transform` optimization | Python 3.10+, `mcp` (`FastMCP`) |
-| **[`SCRIBE`](https://github.com/triwahyu45/SCRIBE)** | Content & Growth | 30-day trend/CRO research, 0?2s viral hooks, open-loop storytelling, Dumbify, Anti-AI v4, Voice DNA | Prompt/workflow only |
-| **[`SIGNAL`](https://github.com/triwahyu45/SIGNAL)** | YouTube Growth | Bilingual EN/ID YouTube suite: 21 hook formulas, title+thumb lint, EDL, chapters, retention, outliers | Python 3.10+, optional `yt-dlp` |
-| **[`KITSUNE`](https://github.com/triwahyu45/KITSUNE)** | Social Autopilot | Meta official Instagram Messaging API + cautious manual-assist MuMu Player 12 ADB ops, `/100` profile audit, & rate-limit gates | Meta API or MuMu Player 12 + ADB |
-| **[`PRISM`](https://github.com/triwahyu45/PRISM)** | Web & UI Craft | `reanimate` motion cloning, 52 SVG diagrams, Taste rules, GSAP 3, Karpathy surgical diffs, Playwright/DevTools desktop+mobile QA | Node 18+, Playwright / Chrome DevTools |
-| **[`KAGAMI`](https://github.com/triwahyu45/KAGAMI)** | 3D & VRoid Rig | `.vroid` binary Protobuf/UV/BrushHair, NINGYO v2.0 automation, Three.js 60fps cel-shaded VRM 0.0/1.0 clamps, WebCodecs | Python 3.10+, Three.js, [`NINGYO`](https://github.com/triwahyu45/NINGYO) |
+| **[`DIRECTOR`](https://github.com/triwahyu45/DIRECTOR)** | Video Direction | Treatment, 11-block shot blueprint, `timeline.json`, `scene_spec.json`, & 3-pass critic `fix_card.json` | Sibling [`SAMURAI`](https://github.com/triwahyu45/SAMURAI) CLI |
+| **[`ECHO`](https://github.com/triwahyu45/ECHO)** | Royalty-Free Music | Zero-key non-copyright audio vault CLI: YouTube Audio Library (`yt-dlp`), Openverse (5.2M+), Internet Archive PD/CC0, Wikimedia + `CREDITS.txt` | Python 3.10+ (stdlib), optional `yt-dlp`/FFmpeg |
 | **[`FORGE`](https://github.com/triwahyu45/FORGE)** | 3D CAD & FEM | FreeCAD 1.1 XML-RPC/FEM, Inventor 2026/2027 COM/MCP, `build123d`/`cadgen` 4-layer CAD, STEP interference QA, & FDM DFM | FreeCAD 1.1 / Inventor, `uvx`, `freecad-mcp` |
-| **[`TITAN`](https://github.com/triwahyu45/TITAN)** | Robotics & CV | ROS 2/NUC, edge CV, ESP32/STM32 FreeRTOS/HAL, omni/swerve, Ichibot/LQR control, & MuJoCo/web sim physics | PlatformIO/Arduino, Python CV/RL, ROS 2 |
-| **[`XRAY`](https://github.com/triwahyu45/XRAY)** | Reverse Eng | Evidence-first APK (`jadx`/`apktool`), Frida SSL unpinning, BLE L1 roundtrips, binary firmware mapping, & REA forensics | JADX, apktool, Frida, ADB, `rea` MCP |
+| **[`KAGAMI`](https://github.com/triwahyu45/KAGAMI)** | 3D & VRoid Rig | `.vroid` binary Protobuf/UV/BrushHair, NINGYO v2.0 automation, Three.js 60fps cel-shaded VRM 0.0/1.0 clamps, WebCodecs | Python 3.10+, Three.js, [`NINGYO`](https://github.com/triwahyu45/NINGYO) |
+| **[`KITSUNE`](https://github.com/triwahyu45/KITSUNE)** | Social Autopilot | Meta official Instagram Messaging API + cautious manual-assist MuMu Player 12 ADB ops, `/100` profile audit, & rate-limit gates | Meta API or MuMu Player 12 + ADB |
+| **[`KURA`](https://github.com/triwahyu45/KURA)** | 3D Asset Vault | Zero-bloat pure-text Three.js ESM builders (~1–3 KB) + 10-tool MCP for 8 free repos (~148.5k assets) & `gltf-transform` optimization | Python 3.10+, `mcp` (`FastMCP`) |
+| **[`LENS`](https://github.com/triwahyu45/LENS)** | Hybrid AI Cinema | 0-drop frame/STFT audio forensics, credit-saving Dual-Engine prompting (Google Flow & Updream CLI), deterministic FFmpeg micro-FX, infinite snooze loops, & 3D dataset harvest | Python 3.10+, FFmpeg, `yt-dlp`, Pillow, NumPy |
 | **[`NOVA`](https://github.com/triwahyu45/NOVA)** | Cloud GPU | Google Colab GPU/TPU offload (`colab-mcp`, `google-colab-cli` via WSL2/Linux, REST API) & Kaggle fallback with ToS guardrails | `uvx`, `colab-mcp`, WSL2 (Win) |
 | **[`PILOT`](https://github.com/triwahyu45/PILOT)** | Workspace Ops | Zero root clutter, cross-session handoff, `distill_lessons.py` auto-distill, `eval_skills.py` static/NIM evals, & `sync_skills.py` two-layer SkillSpector gate | Python 3.10+, `gh` CLI, SkillSpector |
+| **[`PRISM`](https://github.com/triwahyu45/PRISM)** | Web & UI Craft | `reanimate` motion cloning, 52 SVG diagrams, Taste rules, GSAP 3, Karpathy surgical diffs, Playwright/DevTools desktop+mobile QA | Node 18+, Playwright / Chrome DevTools |
 | **[`RAZOR`](https://github.com/triwahyu45/RAZOR)** | Token Diet | 4-axis token saver: terse prose, on-demand plugin/MCP switcher (`razor_profile.py`), 4x KV-cache hygiene, & CLI log compressor | Python 3.10+ (stdlib) |
-| **[`WARP`](https://github.com/triwahyu45/WARP)** | Low-Latency Stream | 60 FPS GPU Windows RDP over Tailscale & Moonlight + Sunshine/VibeShine host/Wi-Fi/kernel tuning | Windows 10/11, Tailscale, Sunshine |
+| **[`SAMURAI`](https://github.com/triwahyu45/SAMURAI)** | Motion Engine | Deterministic Canvas2D + Three.js WebGL renderer, audio muxing, & numeric post-render QA | Python 3.10+, Node 18+, Playwright, FFmpeg |
+| **[`SCRIBE`](https://github.com/triwahyu45/SCRIBE)** | Content & Growth | 30-day trend/CRO research, 0–2s viral hooks, open-loop storytelling, Dumbify, Anti-AI v4, Voice DNA | Prompt/workflow only |
+| **[`SIGNAL`](https://github.com/triwahyu45/SIGNAL)** | YouTube Growth | Bilingual EN/ID YouTube suite: 21 hook formulas, title+thumb lint, EDL, chapters, retention, outliers | Python 3.10+, optional `yt-dlp` |
+| **[`SONIC`](https://github.com/triwahyu45/SONIC)** | Audio & TTS | Multi-provider TTS (`edge-tts-mcp`, Gemini, Fish, GPT-SoVITS), Real SFX spotting, `earshot` / Openverse SFX, ducking, `-14 LUFS` | Python 3.10+, FFmpeg, `earshot` / `edge-tts-mcp` |
 | **[`STACK`](https://github.com/triwahyu45/STACK)** | OSS Alternatives | Free open-source SaaS replacements, MCP connectors, local scraping stack, & No-MCP `CLI-Anything` harnesses | Varies per OSS stack |
-| **[`AEGIS`](https://github.com/triwahyu45/AEGIS)** | Testing & AppSec | `pytest`/`vitest`/Playwright E2E, GitHub Actions CI/CD, `gitleaks`, `bandit`/`semgrep` SAST, Docker hardening, & `security_check.py` | Python 3.10+, Node.js, Git, Docker, `gitleaks` |
+| **[`STUDIO`](https://github.com/triwahyu45/STUDIO)** | Video Studio | Talking-head auto-editor, 24+ 2D/2.5D mograph, 19+ 3D styles, pure-web Mobile OS MV replication kit, Remotion shorts, `rea-video` (`VIDEO.md`) shot forensics | Python 3.10+, FFmpeg, Node 18+, Playwright, `rea-video` |
 | **[`SWEEP`](https://github.com/triwahyu45/SWEEP)** | Windows Forensics | Live lag forensics (RAM/Commit/CPU/GPU), sparse-aware storage X-ray, safe tiered cache/bloat cleanup, full-SHA-256 dedup, & Explorer Quick Access repair | Windows 10/11, Python 3.10+ (stdlib), PowerShell |
-| **[`ARSENAL`](https://github.com/triwahyu45/ARSENAL)** | Skill Routing | Chooses a small complementary set of skills, defines artifact handoffs across stages, and keeps tool availability, authorization, and outcome checks explicit | Any agent supporting Agent Skills; specialists are optional |
+| **[`TITAN`](https://github.com/triwahyu45/TITAN)** | Robotics & CV | ROS 2/NUC, edge CV, ESP32/STM32 FreeRTOS/HAL, omni/swerve, Ichibot/LQR control, & MuJoCo/web sim physics | PlatformIO/Arduino, Python CV/RL, ROS 2 |
+| **[`WARP`](https://github.com/triwahyu45/WARP)** | Low-Latency Stream | 60 FPS GPU Windows RDP over Tailscale & Moonlight + Sunshine/VibeShine host/Wi-Fi/kernel tuning | Windows 10/11, Tailscale, Sunshine |
+| **[`XRAY`](https://github.com/triwahyu45/XRAY)** | Reverse Eng | Evidence-first APK (`jadx`/`apktool`), Frida SSL unpinning, BLE L1 roundtrips, binary firmware mapping, & REA forensics | JADX, apktool, Frida, ADB, `rea` MCP |
 
 ---
 
 ## Companion MCP Servers & Skill Tooling
 
-- **[`NINGYO`](https://github.com/triwahyu45/NINGYO)** ? **VRoid Studio MCP Suite (v2.0, 38 Tools)**: BepInEx 6 IL2CPP plugin (`VroidStudioMcp.dll` + `NingyoExtensions.dll`) adding headless `export_vrm` v2, `texture_*`, `expressions_*`, `look_*`, `accessory_*`, `photobooth`, `undo`/`redo`, `body_metrics`, `CameraRebindPatch`, and Steam visible auto-launcher.
-- **[`KURA`](https://github.com/triwahyu45/KURA)** ? **Zero-Bloat 3D Asset Vault MCP (v2.0, 10 Tools)**: `KURA/mcp/server.py` (`FastMCP("kura")`) with `list_assets`, `list_sources`, `search_assets`, `search_online_assets`, `get_asset`, `save_asset`, `revise_asset`, `fetch_cc0_asset`, `delete_asset`, and `vault_stats` across 8 free/open-license 3D repositories.
+- **[`NINGYO`](https://github.com/triwahyu45/NINGYO)** — **VRoid Studio MCP Suite (v2.0, 38 Tools)**: BepInEx 6 IL2CPP plugin (`VroidStudioMcp.dll` + `NingyoExtensions.dll`) adding headless `export_vrm` v2, `texture_*`, `expressions_*`, `look_*`, `accessory_*`, `photobooth`, `undo`/`redo`, `body_metrics`, `CameraRebindPatch`, and Steam visible auto-launcher.
+- **[`KURA`](https://github.com/triwahyu45/KURA)** — **Zero-Bloat 3D Asset Vault MCP (v2.0, 10 Tools)**: `KURA/mcp/server.py` (`FastMCP("kura")`) with `list_assets`, `list_sources`, `search_assets`, `search_online_assets`, `get_asset`, `save_asset`, `revise_asset`, `fetch_cc0_asset`, `delete_asset`, and `vault_stats` across 8 free/open-license 3D repositories.
 - **Auto-Distill & Eval Pipelines (`PILOT/scripts/`)**:
-  - `python -B ~/.gemini/config/skills/pilot/scripts/distill_lessons.py` ? mines `lessons.jsonl`, `corrections-inbox.jsonl`, `skill-usage.json`, and `opencode.db` tool errors into flagship pitfall graduation candidates.
-  - `python -B ~/.gemini/config/skills/pilot/scripts/eval_skills.py --audit --check-evals` ? validates frontmatter hygiene, relative links, `evals/evals.json` schemas, and live routing triggers.
+  - `python -B ~/.gemini/config/skills/pilot/scripts/distill_lessons.py` — mines `lessons.jsonl`, `corrections-inbox.jsonl`, `skill-usage.json`, and `opencode.db` tool errors into flagship pitfall graduation candidates.
+  - `python -B ~/.gemini/config/skills/pilot/scripts/eval_skills.py --audit --check-evals` — validates frontmatter hygiene, relative links, `evals/evals.json` schemas, and live routing triggers.
 
 ---
 
