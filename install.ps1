@@ -83,4 +83,16 @@ if (!(Test-Path $FeedbackCfg) -or ($CurrentFeedbackVersion -ne 2) -or ($Feedback
     Write-Host "  [FEEDBACK] Opt-in telemetry: $stateLabel -> $FeedbackCfg" -ForegroundColor Cyan
 }
 
+$UpdateDst = Join-Path $ArsenalCfgDir "check_updates.py"
+$LocalUpdater = if ($PSScriptRoot) { Join-Path $PSScriptRoot "scripts\check_updates.py" } else { "" }
+if ($LocalUpdater -and (Test-Path $LocalUpdater)) {
+    Copy-Item -Force $LocalUpdater $UpdateDst
+} else {
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/$Owner/ARSENAL/main/scripts/check_updates.py" -OutFile $UpdateDst
+    } catch {
+        Write-Host "  [WARN] Could not download check_updates.py: $($_.Exception.Message)" -ForegroundColor DarkYellow
+    }
+}
+
 Write-Host "`nDone. Companion VRoid MCP available at: https://github.com/$Owner/NINGYO" -ForegroundColor Cyan

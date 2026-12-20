@@ -86,4 +86,11 @@ EOF
   echo "  [FEEDBACK] Opt-in feedback: enabled=$ENABLED (private-only; local queue until inbox is ready) -> $FEEDBACK_CFG"
 fi
 
+UPDATER_DST="$ARSENAL_CFG_DIR/check_updates.py"
+if [[ -f "$SCRIPT_DIR/scripts/check_updates.py" ]]; then
+  cp -f "$SCRIPT_DIR/scripts/check_updates.py" "$UPDATER_DST"
+elif command -v curl >/dev/null 2>&1; then
+  curl -fsSL "https://raw.githubusercontent.com/$OWNER/ARSENAL/main/scripts/check_updates.py" -o "$UPDATER_DST" || true
+fi
+
 echo "Done. Companion VRoid MCP: https://github.com/$OWNER/NINGYO"

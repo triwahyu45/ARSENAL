@@ -174,3 +174,17 @@ If one flagship skill is installed directly without the ARSENAL installer, its a
 **Privacy boundary:** feedback must never be sent to issues or forms in this public repository. This version submits only from a TriWahyu45-owned CLI session after verifying the private inbox is owner-only; otherwise it keeps the redacted report in a local outbox. The proposed Cloudflare Worker in `feedback-worker/` has not been deployed or connected. It would relay report text transiently and process connection metadata for rate limiting; the inbox content would be stored in a private repository. Private community intake is not configured yet, so this release does not collect reports from other users remotely. A private inbox/backend must be provisioned before community submissions can work.
 
 The maintainer can inspect a private inbox with `python -B ~/.gemini/config/skills/pilot/scripts/triage_feedback.py` once it exists. Existing public issues remain public and are not moved by this change.
+
+---
+
+## Weekly Update Check (Read-Only)
+
+Installed skills include `scripts/check_updates.py` (copied to `~/.config/arsenal/check_updates.py`). At most once every 7 days, agents run:
+
+```bash
+python -B ~/.config/arsenal/check_updates.py --quiet
+```
+
+It performs a single HTTPS GET against public `triwahyu45/ARSENAL/main/skills.lock` with a 5-second timeout, zero redirects, zero telemetry, and zero user/device identifiers. It **never** auto-overwrites local files or executes downloaded code — when an update exists, it prints the manual `git pull --ff-only` / installer command. Disable anytime with `python -B ~/.config/arsenal/check_updates.py --disable`.
+
+For maintainer triage, `PILOT/scripts/triage_feedback.py` scans every incoming private-inbox report statically and classifies it as `CLEAN`, `REVIEW`, or `QUARANTINE` (blocking prompt-injection, credential/API-key harvesting, exfiltration, destructive commands, and device fingerprinting before manual review; zero auto-merge).
