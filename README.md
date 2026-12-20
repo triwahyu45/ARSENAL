@@ -209,3 +209,4 @@ ova/scripts/gpu_plan.py | VRAM estimate, free vs paid GPU tier & Free-tier ToS c
 | WARP | warp/scripts/latency_check.py | Frame budget, glass-to-glass latency & read-only TCP RTT probe |
 | STACK | stack/scripts/oss_picker.py | Offline OSS/local-first SaaS alternative lookup & SPDX license notes |
 | `SONIC` | `sonic/scripts/world_score_helper.py` | 46 world/orchestral instruments, Slendro/Pelog/Maqam/Raga scales, 3-layer hybrid recipes & seating JSON |
+| `STUDIO` | `studio/scripts/wavefront_math.py` | Acoustic wave-front animation cues (wind-up, 3-frame hit-stop, echo ring, prop impulse JSON) |
