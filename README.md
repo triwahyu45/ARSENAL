@@ -188,3 +188,23 @@ python -B ~/.config/arsenal/check_updates.py --quiet
 It performs a single HTTPS GET against public `triwahyu45/ARSENAL/main/skills.lock` with a 5-second timeout, zero redirects, zero telemetry, and zero user/device identifiers. It **never** auto-overwrites local files or executes downloaded code — when an update exists, it prints the manual `git pull --ff-only` / installer command. Disable anytime with `python -B ~/.config/arsenal/check_updates.py --disable`.
 
 For maintainer triage, `PILOT/scripts/triage_feedback.py` scans every incoming private-inbox report statically and classifies it as `CLEAN`, `REVIEW`, or `QUARANTINE` (blocking prompt-injection, credential/API-key harvesting, exfiltration, destructive commands, and device fingerprinting before manual review; zero auto-merge).
+
+---
+
+## Deterministic Stdlib CLI Tools (Zero-Install Verification)
+
+Core flagships include zero-dependency Python 3.10+ CLI checks (all offline-tested, --json & --strict ready):
+
+| Flagship | CLI Tool | What It Verifies |
+| :--- | :--- | :--- |
+| FORGE | orge/scripts/cad_qa.py | STL/OBJ triangle count, volume, grounding, degenerate & manifold checks |
+| TITAN | 	itan/scripts/calc_robotics.py | Servo torque (2x margin), LiPo 80% runtime, E12 LED, ADC divider, HC-SR04, PWM, 2-link IK |
+| DIRECTOR | director/scripts/validate_shotlist.py | Exact frame math (duration * fps), gaps/overlaps, static holds, 0-3s hook |
+| PRISM | prism/scripts/ui_audit.py | HTML/CSS/SVG hygiene, duplicate IDs, CLS risk, mobile overflow, HTTP scripts |
+| SCRIBE | scribe/scripts/copy_lint.py | EN/ID anti-AI-slop, causal beat connectors, burstiness & hook length |
+| KITSUNE | kitsune/scripts/ig_profile_lint.py | Bio clarity /100, caption/hashtag limits, DM burst safety |
+| KAGAMI | kagami/scripts/vrm_check.py | glTF 2.0 / VRM 0.x & 1.0 header, humanoid bones, expressions & license meta |
+| NOVA | 
+ova/scripts/gpu_plan.py | VRAM estimate, free vs paid GPU tier & Free-tier ToS check |
+| WARP | warp/scripts/latency_check.py | Frame budget, glass-to-glass latency & read-only TCP RTT probe |
+| STACK | stack/scripts/oss_picker.py | Offline OSS/local-first SaaS alternative lookup & SPDX license notes |

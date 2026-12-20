@@ -52,14 +52,7 @@ Examples: a robotics explainer can flow `TITAN` (verified mechanism) → `DIRECT
 - Keep task-specific facts in the project, and general reusable lessons in the relevant specialist skill. Do not create another skill for a one-off variation.
 - For actions with external effects, follow the user's authorization and the relevant skill's safeguards. Preview and verify artifacts before delivery.
 
-## Weekly Update Check (Read-Only)
+## Updates & Feedback (Optional)
 
-At most once every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet`. It compares local commit SHAs against public `triwahyu45/ARSENAL/skills.lock` over HTTPS with zero telemetry, zero user/device identifiers, and never auto-overwrites files. When an update exists, notify the user with the manual update command (`git pull --ff-only` or re-run the installer); stay silent otherwise. Disable anytime with `--disable`.
-
-## Skill Feedback (Optional)
-
-When a user explicitly says an installed skill failed, needed correction, or should improve, treat that as feedback about the skill they named (including third-party skills). Do not collect routine conversations or infer ratings from silence. Read the shared preference in `~/.config/arsenal/feedback.json`. Missing or outdated consent means off. Never interrupt work to request feedback permission or queue reports without opt-in.
-
-The ARSENAL installer records consent once for the whole skill set; standalone setup may offer the same choice once during installation. Consent can be revoked with `python -B ~/.config/arsenal/report_feedback.py --consent off`.
-
-Only report the skill slug, category, short generalized issue, and a verified fix when available. Never copy raw prompts, conversation history, project files, identifiers, or credentials. Use the installed helper with `--submit`; it accepts only a verified owner-only private inbox and otherwise stores the redacted report locally. Never fall back to a public GitHub issue or URL. If the helper or private intake is unavailable, keep the correction local and continue helping the user.
+- **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).
+- **Private feedback (opt-in):** Missing/outdated `~/.config/arsenal/feedback.json` means **off**; never interrupt work or send raw prompts, transcripts, files, IDs, or telemetry. Only when the user explicitly reports a skill issue/improvement while opted in, run `python -B ~/.config/arsenal/report_feedback.py --skill ARSENAL --kind correction|bug|feature|learning --title "..." --summary "..." [--fix "..."] --submit` (owner-only private inbox or local outbox; never public fallback; revoke with `--consent off`).
