@@ -25,7 +25,7 @@
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
       "tag": "v1.0.0",
-      "commit": "782586b2d016400ad1d61fbb0c3ddc11eecfe193"
+      "commit": "6b187a64935660835767261b141a28f6a46b9517"
     },
     "echo": {
       "repo": "https://github.com/triwahyu45/ECHO.git",
@@ -55,7 +55,7 @@
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
       "tag": "v1.0.0",
-      "commit": "c650633f1c5656b099495e817ef4fc2b33e1548c"
+      "commit": "625f2a82c39d1e3b9b1797e3b8919673d4b39a26"
     },
     "kura": {
       "repo": "https://github.com/triwahyu45/KURA.git",
