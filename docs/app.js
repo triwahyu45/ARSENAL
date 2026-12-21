@@ -2,7 +2,6 @@
 const $ = (id) => document.getElementById(id);
 const categories = ["All","Video & Motion","Audio & SFX","Content & Growth","Design & Web","3D, VRoid & CAD","Robotics, CV & RE","Cloud GPU","DevOps & Ops"];
 const installRepo = "https://github.com/triwahyu45/ARSENAL.git";
-const GLYPHS = "01#_*/[]?~!<>ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const isTouch = window.matchMedia("(pointer: coarse)").matches;
@@ -14,7 +13,7 @@ const I18N = {
     heroEm: "23 free", heroRest: "skills built for real outputs",
     heroLede: "Watch finished clips made with ARSENAL, play our original generated soundtracks, pick a workflow combo, and install only what your agent needs.",
     ctaDemos: "Watch real demos ↓", ctaPlay: "♪ Play Soundtrack", ctaPause: "⏸ Pause Soundtrack", ctaSupport: "♥ Support & Donate",
-    audioCue: "♪ Tap anywhere to play Gundul Pacul",
+    audioCue: "♪ Tap: play Gundul Pacul",
     statFlagships: "Flagships", statDemos: "Demos", statTracks: "Tracks", statLicense: "License",
     installTitle: "Install ARSENAL", targetLabel: "Target", tabSingle: "Single Skill",
     gitReq: "Git required · free & open source", copyInstall: "Copy Install",
@@ -55,7 +54,7 @@ const I18N = {
     heroEm: "23 skill", heroRest: "gratis buat hasil nyata",
     heroLede: "Tonton hasil video asli ARSENAL, putar musik soundtrack karya sendiri, pilih paket kombo sesuai kebutuhan, lalu install cuma skill yang kamu pakai.",
     ctaDemos: "Lihat demo asli ↓", ctaPlay: "♪ Putar Musik", ctaPause: "⏸ Jeda Musik", ctaSupport: "♥ Dukung & Donasi",
-    audioCue: "♪ Ketuk di mana saja untuk putar Gundul Pacul",
+    audioCue: "♪ Ketuk: putar Gundul Pacul",
     statFlagships: "Flagship", statDemos: "Demo", statTracks: "Lagu", statLicense: "Lisensi",
     installTitle: "Install ARSENAL", targetLabel: "Agent", tabSingle: "1 Skill",
     gitReq: "Perlu Git · gratis & open source", copyInstall: "Salin Perintah",
@@ -117,7 +116,9 @@ function applyLang(lang) {
     const key = el.dataset.i18n;
     if (dict[key]) {
       el.textContent = dict[key];
-      if (el.dataset.orig) el.dataset.orig = dict[key];
+      if (!REDUCED && el.dataset.wordRevealed === "1") {
+        animateWordReveal(el, true);
+      }
     }
   }
   $("search").placeholder = dict.searchPlaceholder;
@@ -193,79 +194,206 @@ function node(tag, text, className) {
   return el;
 }
 
-/* ABHINAYA-STYLE DECRYPTED TEXT SCRAMBLE */
-function runScramble(el) {
-  if (REDUCED || el.dataset.scrambling === "1") return;
-  const target = el.dataset.orig || el.textContent;
-  el.dataset.orig = target;
-  el.dataset.scrambling = "1";
-  el.classList.add("decrypting");
-  const len = target.length;
-  const totalSteps = Math.min(Math.max(len, 10), 20);
-  let step = 0;
-  const timer = setInterval(() => {
-    step += 1;
-    const progress = Math.min(step / totalSteps, 1);
-    const boundary = Math.floor(progress * len);
-    let out = "";
-    for (let i = 0; i < len; i++) {
-      const ch = target[i];
-      if (ch === " " || i < boundary) out += ch;
-      else out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+/* SILKY GPU-ONLY MOTION: SCROLL REVEAL, WORD REVEAL & POINTER SPOTLIGHT */
+const TILT_SELECTOR = ".card, .track-card, .support-card, .hero-emblem";
+const WORD_EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+
+function wrapWords(el) {
+  if (el.children.length > 0 && !el.querySelector(".reveal-word")) return null;
+  const text = el.textContent;
+  if (!text || !text.trim()) return null;
+  const frag = document.createDocumentFragment();
+  const words = [];
+  for (const part of text.split(/(\s+)/)) {
+    if (!part) continue;
+    if (/^\s+$/.test(part)) {
+      frag.append(part);
+    } else {
+      const span = document.createElement("span");
+      span.className = "reveal-word";
+      span.textContent = part;
+      span.style.display = "inline-block";
+      span.style.willChange = "transform, opacity";
+      frag.append(span);
+      words.push(span);
     }
-    el.textContent = out;
-    if (step >= totalSteps) {
-      clearInterval(timer);
-      el.textContent = target;
-      el.classList.remove("decrypting");
-      el.dataset.scrambling = "0";
-    }
-  }, 24);
+  }
+  if (!words.length) return null;
+  el.replaceChildren(frag);
+  return words;
 }
 
-function initKineticText() {
-  const viewEls = document.querySelectorAll("[data-decrypt='view'], [data-decrypt='both']");
-  if (!REDUCED && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          runScramble(e.target);
-          io.unobserve(e.target);
-        }
-      }
-    }, { threshold: 0.25 });
-    for (const el of viewEls) io.observe(el);
-  }
-  for (const el of document.querySelectorAll("[data-decrypt='hover'], [data-decrypt='both']")) {
-    el.addEventListener("pointerenter", () => runScramble(el));
-  }
+function animateWordReveal(el, fast = false) {
+  if (REDUCED) return;
+  const words = wrapWords(el);
+  if (!words) return;
+  el.dataset.wordRevealed = "1";
+  const dur = fast ? 260 : 420;
+  const step = fast ? 22 : 34;
+  const maxDelay = fast ? 140 : 240;
+  const y = fast ? 7 : 11;
+  words.forEach((w, idx) => {
+    const delay = Math.min(idx * step, maxDelay);
+    w.classList.remove("word-in");
+    if (typeof w.animate === "function") {
+      w.style.opacity = "0";
+      w.style.transform = "translate3d(0," + y + "px,0)";
+      const anim = w.animate(
+        [
+          { opacity: 0, transform: "translate3d(0," + y + "px,0)" },
+          { opacity: 1, transform: "translate3d(0,0,0)" },
+        ],
+        { duration: dur, delay, easing: WORD_EASE, fill: "forwards" }
+      );
+      anim.onfinish = () => {
+        w.style.opacity = "";
+        w.style.transform = "";
+        w.style.willChange = "";
+        w.classList.add("word-in");
+        anim.cancel();
+      };
+    } else {
+      w.style.opacity = "1";
+      w.style.transform = "translate3d(0,0,0)";
+      w.style.willChange = "";
+      w.classList.add("word-in");
+    }
+  });
+}
 
-  // Scroll-reveal sections
+function pulseWordHover(el) {
+  if (REDUCED || el.dataset.wordHovering === "1") return;
+  const words = el.querySelectorAll(".reveal-word");
+  const targets = words.length ? words : [el];
+  el.dataset.wordHovering = "1";
+  let done = 0;
+  targets.forEach((t, idx) => {
+    if (typeof t.animate !== "function") {
+      done += 1;
+      return;
+    }
+    const anim = t.animate(
+      [
+        { opacity: 1, transform: "translate3d(0,0,0)" },
+        { opacity: 0.72, transform: "translate3d(0,-2px,0)" },
+        { opacity: 1, transform: "translate3d(0,0,0)" },
+      ],
+      { duration: 300, delay: Math.min(idx * 18, 120), easing: WORD_EASE }
+    );
+    anim.onfinish = () => {
+      done += 1;
+      if (done >= targets.length) el.dataset.wordHovering = "0";
+    };
+  });
+  setTimeout(() => { el.dataset.wordHovering = "0"; }, 500);
+}
+
+function resetTilt(el) {
+  if (!el) return;
+  el.style.removeProperty("--mx");
+  el.style.removeProperty("--my");
+  el.style.removeProperty("--rx");
+  el.style.removeProperty("--ry");
+}
+
+function bindPointerSpotlight() {
+  if (!hoverFine || REDUCED) return;
+  let activeEl = null;
+  let rafId = 0;
+  let pending = null;
+
+  const flush = () => {
+    rafId = 0;
+    if (!pending) return;
+    const { el, x, y } = pending;
+    pending = null;
+    if (!el.isConnected) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+    const py = Math.max(0, Math.min(1, (y - rect.top) / rect.height));
+    el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+    el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+    el.style.setProperty("--rx", ((px - 0.5) * 5).toFixed(2) + "deg");
+    el.style.setProperty("--ry", ((0.5 - py) * 5).toFixed(2) + "deg");
+  };
+
+  document.addEventListener("pointermove", (ev) => {
+    if (ev.pointerType && ev.pointerType !== "mouse" && ev.pointerType !== "pen") return;
+    const target = ev.target?.closest?.(TILT_SELECTOR) || null;
+    if (activeEl && activeEl !== target) resetTilt(activeEl);
+    activeEl = target;
+    if (!target) return;
+    pending = { el: target, x: ev.clientX, y: ev.clientY };
+    if (!rafId) rafId = requestAnimationFrame(flush);
+  }, { passive: true });
+
+  const clearActive = () => {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    pending = null;
+    resetTilt(activeEl);
+    activeEl = null;
+  };
+  document.documentElement.addEventListener("pointerleave", clearActive, { passive: true });
+  window.addEventListener("blur", clearActive, { passive: true });
+}
+
+function initMotion() {
+  // Staggered scroll-reveal sections
   const reveals = document.querySelectorAll(".reveal");
   if (REDUCED || !("IntersectionObserver" in window)) {
-    for (const el of reveals) el.classList.add("in-view");
+    for (const el of reveals) el.classList.add("is-visible", "in-view");
   } else {
     const ro = new IntersectionObserver((entries) => {
+      let batchIdx = 0;
       for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add("in-view");
-          ro.unobserve(e.target);
+        if (!e.isIntersecting) continue;
+        const el = e.target;
+        const delay = Math.min(batchIdx * 65, 260);
+        batchIdx += 1;
+        if (delay > 0) {
+          el.style.transitionDelay = delay + "ms";
+          setTimeout(() => { el.style.transitionDelay = ""; }, delay + 600);
         }
+        el.classList.add("is-visible", "in-view");
+        ro.unobserve(el);
       }
-    }, { threshold: 0.08 });
+    }, { threshold: 0.05, rootMargin: "0px 0px 40px 0px" });
     for (const el of reveals) ro.observe(el);
   }
 
-  // Count-up hero stats
+  // Crisp word-reveal for headings & labels (keeps textContent / i18n intact)
+  const viewWordEls = document.querySelectorAll("[data-reveal-words], [data-decrypt='view'], [data-decrypt='both']");
+  if (!REDUCED && "IntersectionObserver" in window) {
+    const wo = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        animateWordReveal(e.target, false);
+        wo.unobserve(e.target);
+      }
+    }, { threshold: 0.15 });
+    for (const el of viewWordEls) wo.observe(el);
+  }
+  if (hoverFine && !REDUCED) {
+    for (const el of document.querySelectorAll("[data-decrypt='hover'], [data-decrypt='both']")) {
+      el.addEventListener("pointerenter", () => pulseWordHover(el));
+    }
+  }
+
+  // Lightweight desktop spotlight & gentle tilt
+  bindPointerSpotlight();
+
+  // Crisp 600ms cubic ease-out hero stat count-up
   if (!REDUCED) {
     for (const dd of document.querySelectorAll("[data-count]")) {
       const target = Number(dd.dataset.count);
+      if (!Number.isFinite(target)) continue;
       const start = performance.now();
-      const dur = 750;
+      const dur = 600;
       const tick = (now) => {
         const t = Math.min((now - start) / dur, 1);
         const eased = 1 - Math.pow(1 - t, 3);
-        dd.textContent = String(Math.round(target * eased));
+        dd.textContent = String(t < 1 ? Math.round(target * eased) : target);
         if (t < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -806,7 +934,7 @@ wireCopy($("copy-combo-prompt"), $("combo-prompt"));
 wireCopy($("copy-combo-install"), $("combo-command"));
 $("lang-toggle").addEventListener("click", () => applyLang(state.lang === "id" ? "en" : "id"));
 applyLang(detectLang());
-initKineticText();
+initMotion();
 renderCommands();
 
 Promise.all([
