@@ -14,6 +14,7 @@ const I18N = {
     heroEm: "23 free", heroRest: "skills built for real outputs",
     heroLede: "Watch finished clips made with ARSENAL, play our original generated soundtracks, pick a workflow combo, and install only what your agent needs.",
     ctaDemos: "Watch real demos ↓", ctaPlay: "♪ Play Soundtrack", ctaPause: "⏸ Pause Soundtrack", ctaSupport: "♥ Support & Donate",
+    audioCue: "♪ Tap anywhere to play Gundul Pacul",
     statFlagships: "Flagships", statDemos: "Demos", statTracks: "Tracks", statLicense: "License",
     installTitle: "Install ARSENAL", targetLabel: "Target", tabSingle: "Single Skill",
     gitReq: "Git required · free & open source", copyInstall: "Copy Install",
@@ -54,6 +55,7 @@ const I18N = {
     heroEm: "23 skill", heroRest: "gratis buat hasil nyata",
     heroLede: "Tonton hasil video asli ARSENAL, putar musik soundtrack karya sendiri, pilih paket kombo sesuai kebutuhan, lalu install cuma skill yang kamu pakai.",
     ctaDemos: "Lihat demo asli ↓", ctaPlay: "♪ Putar Musik", ctaPause: "⏸ Jeda Musik", ctaSupport: "♥ Dukung & Donasi",
+    audioCue: "♪ Ketuk di mana saja untuk putar Gundul Pacul",
     statFlagships: "Flagship", statDemos: "Demo", statTracks: "Lagu", statLicense: "Lisensi",
     installTitle: "Install ARSENAL", targetLabel: "Agent", tabSingle: "1 Skill",
     gitReq: "Perlu Git · gratis & open source", copyInstall: "Salin Perintah",
@@ -119,6 +121,7 @@ function applyLang(lang) {
     }
   }
   $("search").placeholder = dict.searchPlaceholder;
+  if ($("audio-cue")) $("audio-cue").textContent = dict.audioCue;
   $("lang-toggle").textContent = state.lang === "id" ? "ID · EN" : "EN · ID";
   $("lang-toggle").title = state.lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
   syncAudioUI();
@@ -149,7 +152,6 @@ let audioCtx = null;
 let analyser = null;
 let vizRaf = 0;
 let userPaused = false;
-let unlockBound = false;
 
 if (isTouch || navigator.connection?.saveData) {
   $("stage-video").preload = "none";
@@ -311,21 +313,48 @@ function syncAudioUI() {
   }
 }
 
+let unlockCleanup = null;
+
+function clearUnlockListeners() {
+  if (unlockCleanup) {
+    unlockCleanup();
+    unlockCleanup = null;
+  }
+}
+
+function hideCue() {
+  const cue = $("audio-cue");
+  if (cue) cue.hidden = true;
+}
+
+function showCue() {
+  const cue = $("audio-cue");
+  if (cue && !userPaused && audio.paused) {
+    cue.textContent = I18N[state.lang].audioCue;
+    cue.hidden = false;
+  }
+}
+
 function playTrack(index, toggleIfSame = false, fromAuto = false) {
   if (!state.tracks.length) return;
   const len = state.tracks.length;
   const nextIdx = ((index % len) + len) % len;
   if (toggleIfSame && nextIdx === state.trackIndex && !audio.paused && audio.src) {
     userPaused = true;
+    clearUnlockListeners();
+    hideCue();
     audio.pause();
     syncAudioUI();
     return;
   }
-  if (!fromAuto) userPaused = false;
+  if (!fromAuto) {
+    userPaused = false;
+    clearUnlockListeners();
+    hideCue();
+  }
   state.trackIndex = nextIdx;
   const tr = state.tracks[state.trackIndex];
-  const sameSrc = audio.getAttribute("src") === tr.src;
-  if (!sameSrc) {
+  if (audio.getAttribute("src") !== tr.src) {
     audio.src = tr.src;
     audio.load();
   }
@@ -333,28 +362,39 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
     setupAnalyser();
     if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
   }
-  audio.play().then(() => {
-    if (fromAuto) {
-      setupAnalyser();
-      if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
-    }
-    syncAudioUI();
-  }).catch(() => {
-    syncAudioUI();
-    if (fromAuto && !unlockBound) {
-      unlockBound = true;
-      const unlock = () => {
-        if (!userPaused && audio.paused) {
-          setupAnalyser();
-          if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
-          playTrack(state.trackIndex, false, false);
-        }
-      };
-      for (const ev of ["pointerdown", "keydown", "touchstart"]) {
-        document.addEventListener(ev, unlock, { once: true, capture: true });
+  const p = audio.play();
+  if (p && typeof p.then === "function") {
+    p.then(() => {
+      clearUnlockListeners();
+      hideCue();
+      if (fromAuto) {
+        setupAnalyser();
+        if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
       }
-    }
-  });
+      syncAudioUI();
+    }).catch(() => {
+      syncAudioUI();
+      if (fromAuto) {
+        showCue();
+        if (!unlockCleanup) {
+          const onGesture = (ev) => {
+            if (userPaused) { clearUnlockListeners(); hideCue(); return; }
+            const t = ev.target;
+            if (t && t.closest && t.closest("#dock-play, #hero-play-btn, .track-play, #dock-prev, #dock-next, #dock-mute, #audio-cue")) {
+              return;
+            }
+            if (!audio.paused) { clearUnlockListeners(); hideCue(); return; }
+            playTrack(state.trackIndex, false, false);
+          };
+          const events = ["click", "touchend", "keydown"];
+          for (const evName of events) document.addEventListener(evName, onGesture, { passive: true });
+          unlockCleanup = () => {
+            for (const evName of events) document.removeEventListener(evName, onGesture);
+          };
+        }
+      }
+    });
+  }
 }
 
 function renderTracks() {
@@ -375,7 +415,8 @@ function renderTracks() {
   syncAudioUI();
 }
 
-audio.addEventListener("play", syncAudioUI);
+audio.addEventListener("play", () => { clearUnlockListeners(); hideCue(); syncAudioUI(); });
+audio.addEventListener("playing", () => { clearUnlockListeners(); hideCue(); syncAudioUI(); });
 audio.addEventListener("pause", syncAudioUI);
 audio.addEventListener("ended", () => playTrack(state.trackIndex + 1, false));
 audio.addEventListener("timeupdate", () => {
@@ -394,6 +435,7 @@ $("dock-seek").addEventListener("input", () => {
 });
 $("dock-play").addEventListener("click", () => playTrack(state.trackIndex, true));
 $("hero-play-btn").addEventListener("click", () => playTrack(state.trackIndex, true));
+$("audio-cue").addEventListener("click", () => playTrack(state.trackIndex, false, false));
 $("dock-prev").addEventListener("click", () => playTrack(state.trackIndex - 1, false));
 $("dock-next").addEventListener("click", () => playTrack(state.trackIndex + 1, false));
 $("dock-mute").addEventListener("click", () => {

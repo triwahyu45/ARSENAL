@@ -710,6 +710,27 @@ input[type="search"] { min-width: 0; width: 100%; min-height: 40px; background: 
 .footer nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: .86rem; color: var(--dim); }
 
 /* FLOATING AUDIO DOCK */
+.audio-cue {
+  position: fixed;
+  left: 50%;
+  bottom: max(74px, calc(66px + env(safe-area-inset-bottom)));
+  transform: translateX(-50%);
+  z-index: 61;
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: rgba(18, 12, 6, .95);
+  color: var(--gold);
+  font: 700 .74rem var(--mono);
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .55), 0 0 18px rgba(255, 122, 24, .32);
+  animation: cuePulse 1.6s ease-in-out infinite;
+}
+.audio-cue:hover { background: var(--amber); color: #190900; }
+@keyframes cuePulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.04); }
+}
 .audio-dock {
   position: fixed;
   left: 50%;
