@@ -148,6 +148,8 @@ let previousFocus = null;
 let audioCtx = null;
 let analyser = null;
 let vizRaf = 0;
+let userPaused = false;
+let unlockBound = false;
 
 if (isTouch || navigator.connection?.saveData) {
   $("stage-video").preload = "none";
@@ -309,15 +311,17 @@ function syncAudioUI() {
   }
 }
 
-function playTrack(index, toggleIfSame = false) {
+function playTrack(index, toggleIfSame = false, fromAuto = false) {
   if (!state.tracks.length) return;
   const len = state.tracks.length;
   const nextIdx = ((index % len) + len) % len;
   if (toggleIfSame && nextIdx === state.trackIndex && !audio.paused && audio.src) {
+    userPaused = true;
     audio.pause();
     syncAudioUI();
     return;
   }
+  if (!fromAuto) userPaused = false;
   state.trackIndex = nextIdx;
   const tr = state.tracks[state.trackIndex];
   const sameSrc = audio.getAttribute("src") === tr.src;
@@ -325,9 +329,32 @@ function playTrack(index, toggleIfSame = false) {
     audio.src = tr.src;
     audio.load();
   }
-  setupAnalyser();
-  if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
-  audio.play().then(syncAudioUI).catch(syncAudioUI);
+  if (!fromAuto) {
+    setupAnalyser();
+    if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
+  }
+  audio.play().then(() => {
+    if (fromAuto) {
+      setupAnalyser();
+      if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
+    }
+    syncAudioUI();
+  }).catch(() => {
+    syncAudioUI();
+    if (fromAuto && !unlockBound) {
+      unlockBound = true;
+      const unlock = () => {
+        if (!userPaused && audio.paused) {
+          setupAnalyser();
+          if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
+          playTrack(state.trackIndex, false, false);
+        }
+      };
+      for (const ev of ["pointerdown", "keydown", "touchstart"]) {
+        document.addEventListener(ev, unlock, { once: true, capture: true });
+      }
+    }
+  });
 }
 
 function renderTracks() {
@@ -701,6 +728,7 @@ Promise.all([
   $("single-skill").replaceChildren(...skills.map((s) => node("option", s.name)));
   renderCommands();
   renderTracks();
+  playTrack(0, false, true);
   renderPlaylist();
   showClip(0, false);
   renderMissions();

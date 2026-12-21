@@ -219,16 +219,6 @@
   ],
   "tracks": [
     {
-      "id": "arsenal_band",
-      "title": "ARSENAL Promo Anthem",
-      "artist": "TriWahyu45 · SONIC Band OST",
-      "tag": "BAND SOUNDTRACK",
-      "duration": "0:48",
-      "src": "audio/arsenal_band.mp3",
-      "accent": "#ccff00",
-      "note": "Full instrumental band score crafted for the ARSENAL launch promo video."
-    },
-    {
       "id": "gundul_pacul",
       "title": "Gundul Pacul (AI-Generated)",
       "artist": "TriWahyu45 · Nusantara Synth",
@@ -237,6 +227,16 @@
       "src": "audio/gundul_pacul.mp3",
       "accent": "#ff7a18",
       "note": "Modern generated reimagining of the Javanese classic Gundul Pacul."
+    },
+    {
+      "id": "arsenal_band",
+      "title": "ARSENAL Promo Anthem",
+      "artist": "TriWahyu45 · SONIC Band OST",
+      "tag": "BAND SOUNDTRACK",
+      "duration": "0:48",
+      "src": "audio/arsenal_band.mp3",
+      "accent": "#ccff00",
+      "note": "Full instrumental band score crafted for the ARSENAL launch promo video."
     }
   ]
 }
