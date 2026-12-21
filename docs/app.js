@@ -17,6 +17,10 @@ const filters = $("filters");
 const dialog = $("detail");
 let previousFocus = null;
 const hoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const isTouch = window.matchMedia("(pointer: coarse)").matches;
+if (isTouch || navigator.connection?.saveData) {
+  $("stage-video").preload = "none";
+}
 
 function node(tag, text, className) {
   const el = document.createElement(tag);
