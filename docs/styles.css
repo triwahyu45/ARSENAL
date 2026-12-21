@@ -673,7 +673,7 @@ input[type="search"] { min-width: 0; width: 100%; min-height: 40px; background: 
 .tags { color: var(--dim); margin-top: 2px; }
 
 /* BIG SUPPORT HUB */
-.support-hub { padding: 24px 0 56px; }
+.support-hub { padding: 34px 0 46px; border-bottom: 1px solid var(--line); }
 .support-banner {
   border-radius: 18px;
   padding: clamp(22px, 4vw, 38px);

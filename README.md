@@ -2,6 +2,9 @@
 
 ![ARSENAL preview](social-preview.jpg)
 
+[![Open Interactive Launcher](https://img.shields.io/badge/🚀_OPEN_LIVE_LAUNCHER-Demos_%2B_Audio_%2B_Prompts-ccff00?style=for-the-badge&labelColor=081014)](https://triwahyu45.github.io/ARSENAL/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-triwahyu45%2FARSENAL-00f0ff?style=for-the-badge&logo=github&labelColor=081014)](https://github.com/triwahyu45/ARSENAL)
+
 Central index, routing benchmarks (`evals/evals.json`), auto-distill/eval pipelines, and one-click installers for **Antigravity**, **OpenCode**, **Claude Code**, and **OpenAI Codex**.
 
 All **24 Flagship Skills** follow a clean **1-Word UPPERCASE** convention. Tooling varies by skill and may require paid services, network access, or installed applications; check each skill's requirements. Skills include task-specific evaluations and self-audit workflows where applicable.
