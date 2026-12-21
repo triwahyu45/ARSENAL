@@ -16,7 +16,8 @@ const I18N = {
     audioCue: "♪ Tap: play Gundul Pacul",
     statFlagships: "Flagships", statDemos: "Demos", statTracks: "Tracks", statLicense: "License",
     tfAll: "All (36)", tfDaerah: "Regional (31)", tfBand: "Full Band (5)",
-    showAllTracks: (n) => "Show all " + n + " tracks ↓", showLessTracks: "Show fewer ↑",
+    openQueue: "☰ All 36", queueTitle: "Song List (36)", searchTracks: "Search song title...",
+    tapQueue: "· Tap for list · swipe to skip", queueEmpty: "No songs match your search.",
     installTitle: "Install ARSENAL", targetLabel: "Target", tabSingle: "Single Skill",
     gitReq: "Git required · free & open source", copyInstall: "Copy Install",
     soundLabel: "ORIGINAL AUDIO LAB", soundTitle: "Listen while you explore",
@@ -59,7 +60,8 @@ const I18N = {
     audioCue: "♪ Ketuk: putar Gundul Pacul",
     statFlagships: "Flagship", statDemos: "Demo", statTracks: "Lagu", statLicense: "Lisensi",
     tfAll: "Semua (36)", tfDaerah: "Lagu Daerah (31)", tfBand: "Musik Band (5)",
-    showAllTracks: (n) => "Tampilkan semua " + n + " lagu ↓", showLessTracks: "Tampilkan lebih sedikit ↑",
+    openQueue: "☰ Semua 36", queueTitle: "Daftar Lagu (36)", searchTracks: "Cari judul lagu...",
+    tapQueue: "· Ketuk buat daftar · geser buat ganti", queueEmpty: "Lagu tidak ditemukan.",
     installTitle: "Install ARSENAL", targetLabel: "Agent", tabSingle: "1 Skill",
     gitReq: "Perlu Git · gratis & open source", copyInstall: "Salin Perintah",
     soundLabel: "LAB AUDIO ASLI", soundTitle: "Dengerin musik sambil eksplor",
@@ -126,11 +128,15 @@ function applyLang(lang) {
     }
   }
   $("search").placeholder = dict.searchPlaceholder;
+  if ($("queue-search")) $("queue-search").placeholder = dict.searchTracks;
   if ($("audio-cue")) $("audio-cue").textContent = dict.audioCue;
   $("lang-toggle").textContent = state.lang === "id" ? "ID · EN" : "EN · ID";
   $("lang-toggle").title = state.lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
   syncAudioUI();
-  if (state.tracks.length) renderTracks();
+  if (state.tracks.length) {
+    renderTracks();
+    renderQueueList();
+  }
   if (state.skills.length) renderCards();
   try { localStorage.setItem("arsenal_lang", state.lang); } catch {}
 }
@@ -142,7 +148,8 @@ const state = {
   missions: [],
   tracks: [],
   trackGroup: "all",
-  tracksExpanded: false,
+  queueGroup: "all",
+  trackLoading: false,
   trackIndex: 0,
   clipIndex: 0,
   missionId: "video",
@@ -163,9 +170,22 @@ let userPaused = false;
 const trackBlobCache = new Map();
 const TRACK_CACHE_NAME = "arsenal-audio-v1";
 
-async function resolveTrackUrl(src) {
+function cacheTrackInBackground(src) {
+  if (trackBlobCache.has(src) || !("caches" in window)) return;
+  caches.open(TRACK_CACHE_NAME).then(async (cache) => {
+    const existing = await cache.match(src);
+    if (existing) {
+      const blob = await existing.blob();
+      trackBlobCache.set(src, URL.createObjectURL(blob));
+      return;
+    }
+    const resp = await fetch(src);
+    if (resp.ok) cache.put(src, resp).catch(() => {});
+  }).catch(() => {});
+}
+
+async function resolveFastTrackUrl(src) {
   if (trackBlobCache.has(src)) return trackBlobCache.get(src);
-  // Try Cache API first so previously played songs load instantly with 0 KB network!
   if ("caches" in window) {
     try {
       const cache = await caches.open(TRACK_CACHE_NAME);
@@ -176,17 +196,9 @@ async function resolveTrackUrl(src) {
         trackBlobCache.set(src, url);
         return url;
       }
-      // Fetch only this single requested track and save it into Cache API
-      const resp = await fetch(src);
-      if (resp.ok) {
-        cache.put(src, resp.clone()).catch(() => {});
-        const blob = await resp.blob();
-        const url = URL.createObjectURL(blob);
-        trackBlobCache.set(src, url);
-        return url;
-      }
     } catch {}
   }
+  // Never block playback waiting for full MP3 download: stream directly & cache silently!
   return src;
 }
 
@@ -454,14 +466,18 @@ function driveViz() {
 
 function syncAudioUI() {
   const playing = !audio.paused && !!audio.src;
+  const loading = !!state.trackLoading;
   const tr = state.tracks[state.trackIndex];
   const dict = I18N[state.lang];
-  $("audio-dock").classList.toggle("is-playing", playing);
-  $("dock-play").textContent = playing ? "⏸" : "▶";
+  const dock = $("audio-dock");
+  dock.classList.toggle("is-playing", playing);
+  dock.classList.toggle("is-loading", loading);
+  $("dock-play").textContent = loading ? "…" : (playing ? "⏸" : "▶");
   $("dock-play").setAttribute("aria-label", playing ? "Pause soundtrack" : "Play soundtrack");
   $("hero-play-btn").textContent = playing ? dict.ctaPause : dict.ctaPlay;
   if (tr) {
     $("dock-title").textContent = tr.title;
+    if ($("dock-count")) $("dock-count").textContent = (state.trackIndex + 1) + " / " + state.tracks.length;
     $("dock-time").textContent = fmtTime(audio.currentTime) + " / " + (isFinite(audio.duration) ? fmtTime(audio.duration) : tr.duration);
   }
   const viz = $("dock-viz");
@@ -470,11 +486,45 @@ function syncAudioUI() {
   else cancelAnimationFrame(vizRaf);
 
   for (const card of $("track-grid").children) {
-    const active = Number(card.dataset.idx) === state.trackIndex && playing;
-    card.classList.toggle("is-playing", active);
+    const isCurrent = Number(card.dataset.idx) === state.trackIndex;
+    const isPlaying = isCurrent && playing;
+    card.classList.toggle("is-active", isCurrent);
+    card.classList.toggle("is-playing", isPlaying);
+    card.classList.toggle("is-loading", isCurrent && loading);
     const btn = card.querySelector(".track-play");
-    if (btn) btn.textContent = active ? "⏸" : "▶";
+    if (btn) btn.textContent = isCurrent && loading ? "…" : (isPlaying ? "⏸" : "▶");
   }
+  const queueList = $("queue-list");
+  if (queueList) {
+    for (const row of queueList.children) {
+      if (!row.dataset?.idx) continue;
+      const isCurrent = Number(row.dataset.idx) === state.trackIndex;
+      const isPlaying = isCurrent && playing;
+      row.classList.toggle("is-active", isCurrent);
+      row.classList.toggle("is-playing", isPlaying);
+      const dot = row.querySelector(".queue-play-dot");
+      if (dot) dot.textContent = isCurrent && loading ? "…" : (isPlaying ? "⏸" : "▶");
+    }
+  }
+}
+
+function scrollRailToActive(container, selector) {
+  const active = container?.querySelector(selector);
+  if (!container || !active) return;
+  const targetLeft = active.offsetLeft - Math.max(0, (container.clientWidth - active.offsetWidth) / 2);
+  try {
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: REDUCED ? "auto" : "smooth" });
+  } catch {
+    container.scrollLeft = Math.max(0, targetLeft);
+  }
+}
+
+function scrollQueueToActive() {
+  const list = $("queue-list");
+  const active = list?.querySelector(".queue-row.is-active");
+  if (!list || !active) return;
+  const targetTop = active.offsetTop - Math.max(0, (list.clientHeight - active.offsetHeight) / 2);
+  list.scrollTop = Math.max(0, targetTop);
 }
 
 let unlockCleanup = null;
@@ -519,9 +569,11 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
     hideCue();
   }
   state.trackIndex = nextIdx;
+  state.trackLoading = true;
   const tr = state.tracks[state.trackIndex];
   const reqId = ++playReqId;
   syncAudioUI();
+  scrollRailToActive($("track-grid"), ".track-card.is-active");
 
   const startPlayback = (resolvedUrl) => {
     if (reqId !== playReqId) return;
@@ -537,14 +589,19 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
     const p = audio.play();
     if (p && typeof p.then === "function") {
       p.then(() => {
+        if (reqId !== playReqId) return;
+        state.trackLoading = false;
         clearUnlockListeners();
         hideCue();
         if (fromAuto) {
           setupAnalyser();
           if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
         }
+        cacheTrackInBackground(tr.src);
         syncAudioUI();
       }).catch(() => {
+        if (reqId !== playReqId) return;
+        state.trackLoading = false;
         syncAudioUI();
         if (fromAuto) {
           showCue();
@@ -552,7 +609,7 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
             const onGesture = (ev) => {
               if (userPaused) { clearUnlockListeners(); hideCue(); return; }
               const t = ev.target;
-              if (t && t.closest && t.closest("#dock-play, #hero-play-btn, .track-play, #dock-prev, #dock-next, #dock-mute, #audio-cue")) {
+              if (t && t.closest && t.closest("#dock-play, #hero-play-btn, .track-card, .queue-row, #dock-prev, #dock-next, #dock-mute, #dock-queue, #dock-info-btn, #audio-cue")) {
                 return;
               }
               if (!audio.paused) { clearUnlockListeners(); hideCue(); return; }
@@ -573,12 +630,8 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
     startPlayback(audio.getAttribute("src"));
   } else if (trackBlobCache.has(tr.src)) {
     startPlayback(trackBlobCache.get(tr.src));
-  } else if (fromAuto) {
-    // Load first track directly on initial autoplay for fastest first byte, then cache in background
-    startPlayback(tr.src);
-    resolveTrackUrl(tr.src).catch(() => {});
   } else {
-    resolveTrackUrl(tr.src).then(startPlayback).catch(() => startPlayback(tr.src));
+    resolveFastTrackUrl(tr.src).then(startPlayback).catch(() => startPlayback(tr.src));
   }
 }
 
@@ -586,56 +639,138 @@ function renderTracks() {
   const filtered = state.tracks
     .map((tr, idx) => ({ tr, idx }))
     .filter(({ tr }) => state.trackGroup === "all" || (tr.group || "daerah") === state.trackGroup);
-  const limit = state.tracksExpanded || state.trackGroup === "band" ? filtered.length : 6;
-  const visible = filtered.slice(0, limit);
 
-  $("track-grid").replaceChildren(...visible.map(({ tr, idx }) => {
-    const card = node("div", "", "track-card");
+  $("track-grid").replaceChildren(...filtered.map(({ tr, idx }) => {
+    const card = node("button", "", "track-card");
+    card.type = "button";
     card.dataset.idx = String(idx);
+    card.setAttribute("role", "listitem");
+    card.setAttribute("aria-label", "Play " + tr.title);
     card.style.setProperty("--accent", tr.accent || "#ccff00");
-    const playBtn = node("button", "▶", "track-play");
-    playBtn.type = "button";
-    playBtn.setAttribute("aria-label", "Play " + tr.title);
-    playBtn.addEventListener("click", () => playTrack(idx, true));
-    const copy = node("div", "", "track-copy");
-    copy.append(node("span", tr.tag, "track-tag"), node("h3", tr.title), node("p", tr.note));
-    const dur = node("span", tr.duration, "track-dur");
-    card.append(playBtn, copy, dur);
+    const playIcon = node("span", "▶", "track-play");
+    playIcon.setAttribute("aria-hidden", "true");
+    const copy = node("span", "", "track-copy");
+    const meta = node("span", "", "track-meta-line");
+    meta.append(node("span", tr.tag, "track-tag"), node("span", "·"), node("span", tr.duration, "track-dur"));
+    copy.append(node("h3", tr.title), meta);
+    card.append(playIcon, copy);
+    card.addEventListener("click", () => playTrack(idx, true));
     return card;
   }));
 
-  const moreBtn = $("track-more-btn");
-  if (moreBtn) {
-    if (filtered.length > 6 && state.trackGroup !== "band") {
-      moreBtn.hidden = false;
-      moreBtn.textContent = state.tracksExpanded
-        ? I18N[state.lang].showLessTracks
-        : I18N[state.lang].showAllTracks(filtered.length);
-    } else {
-      moreBtn.hidden = true;
-    }
-  }
   syncAudioUI();
+}
+
+function renderQueueList() {
+  const list = $("queue-list");
+  if (!list) return;
+  const term = ($("queue-search")?.value || "").trim().toLowerCase();
+  const filtered = state.tracks
+    .map((tr, idx) => ({ tr, idx }))
+    .filter(({ tr }) => {
+      const groupOk = state.queueGroup === "all" || (tr.group || "daerah") === state.queueGroup;
+      const textOk = !term || tr.title.toLowerCase().includes(term) || (tr.tag || "").toLowerCase().includes(term);
+      return groupOk && textOk;
+    });
+
+  if (!filtered.length) {
+    list.replaceChildren(node("p", I18N[state.lang].queueEmpty, "queue-empty"));
+    return;
+  }
+
+  list.replaceChildren(...filtered.map(({ tr, idx }) => {
+    const row = node("button", "", "queue-row");
+    row.type = "button";
+    row.dataset.idx = String(idx);
+    row.setAttribute("role", "listitem");
+    row.style.setProperty("--accent", tr.accent || "#ccff00");
+    const num = node("span", String(idx + 1), "queue-num");
+    const dot = node("span", "▶", "queue-play-dot");
+    dot.setAttribute("aria-hidden", "true");
+    const copy = node("span", "", "queue-copy");
+    copy.append(node("strong", tr.title), node("span", tr.tag, "queue-tag"));
+    const dur = node("span", tr.duration, "queue-dur");
+    row.append(num, dot, copy, dur);
+    row.addEventListener("click", () => playTrack(idx, true));
+    return row;
+  }));
+  syncAudioUI();
+}
+
+const queueDrawer = $("playlist-drawer");
+function openQueueDrawer() {
+  if (!queueDrawer) return;
+  renderQueueList();
+  if (!queueDrawer.open) queueDrawer.showModal();
+  setTimeout(scrollQueueToActive, 40);
 }
 
 for (const btn of document.querySelectorAll("[data-tgroup]")) {
   btn.addEventListener("click", () => {
     state.trackGroup = btn.dataset.tgroup;
-    state.tracksExpanded = false;
     for (const el of document.querySelectorAll("[data-tgroup]")) {
       el.setAttribute("aria-pressed", String(el === btn));
     }
     renderTracks();
+    $("track-grid").scrollLeft = 0;
   });
 }
-$("track-more-btn").addEventListener("click", () => {
-  state.tracksExpanded = !state.tracksExpanded;
-  renderTracks();
+for (const btn of document.querySelectorAll("[data-qgroup]")) {
+  btn.addEventListener("click", () => {
+    state.queueGroup = btn.dataset.qgroup;
+    for (const el of document.querySelectorAll("[data-qgroup]")) {
+      el.setAttribute("aria-pressed", String(el === btn));
+    }
+    renderQueueList();
+  });
+}
+$("queue-search").addEventListener("input", renderQueueList);
+$("open-queue-btn").addEventListener("click", openQueueDrawer);
+$("dock-queue").addEventListener("click", openQueueDrawer);
+$("dock-info-btn").addEventListener("click", openQueueDrawer);
+$("close-queue").addEventListener("click", () => queueDrawer.close());
+queueDrawer.addEventListener("click", (ev) => {
+  if (ev.target === queueDrawer) queueDrawer.close();
+});
+$("rail-prev").addEventListener("click", () => {
+  $("track-grid").scrollBy({ left: -320, behavior: REDUCED ? "auto" : "smooth" });
+});
+$("rail-next").addEventListener("click", () => {
+  $("track-grid").scrollBy({ left: 320, behavior: REDUCED ? "auto" : "smooth" });
 });
 
+// Swipe left/right on floating dock info area to skip tracks smoothly on mobile
+(() => {
+  const dock = $("audio-dock");
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+  dock.addEventListener("touchstart", (ev) => {
+    if (ev.target.closest("#dock-seek")) { tracking = false; return; }
+    const t = ev.touches[0];
+    if (!t) return;
+    startX = t.clientX;
+    startY = t.clientY;
+    tracking = true;
+  }, { passive: true });
+  dock.addEventListener("touchend", (ev) => {
+    if (!tracking) return;
+    tracking = false;
+    const t = ev.changedTouches[0];
+    if (!t) return;
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      playTrack(state.trackIndex + (dx < 0 ? 1 : -1), false);
+    }
+  }, { passive: true });
+})();
+
+audio.addEventListener("waiting", () => { state.trackLoading = true; syncAudioUI(); });
+audio.addEventListener("canplay", () => { state.trackLoading = false; syncAudioUI(); });
 audio.addEventListener("play", () => { clearUnlockListeners(); hideCue(); syncAudioUI(); });
-audio.addEventListener("playing", () => { clearUnlockListeners(); hideCue(); syncAudioUI(); });
-audio.addEventListener("pause", syncAudioUI);
+audio.addEventListener("playing", () => { state.trackLoading = false; clearUnlockListeners(); hideCue(); syncAudioUI(); });
+audio.addEventListener("pause", () => { state.trackLoading = false; syncAudioUI(); });
 audio.addEventListener("ended", () => playTrack(state.trackIndex + 1, false));
 audio.addEventListener("timeupdate", () => {
   if (isFinite(audio.duration) && audio.duration > 0) {
