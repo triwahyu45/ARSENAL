@@ -7,7 +7,127 @@ const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
+const I18N = {
+  en: {
+    navDemos: "Demos", navAudio: "Audio", navStacks: "Stacks", navSkills: "Skills", navSupport: "Support",
+    heroBadge: "OPEN SOURCE · LOCAL-FIRST AGENT SKILLS",
+    heroEm: "23 free", heroRest: "skills built for real outputs",
+    heroLede: "Watch finished clips made with ARSENAL, play our original generated soundtracks, pick a workflow combo, and install only what your agent needs.",
+    ctaDemos: "Watch real demos ↓", ctaPlay: "♪ Play Soundtrack", ctaPause: "⏸ Pause Soundtrack", ctaSupport: "♥ Support & Donate",
+    statFlagships: "Flagships", statDemos: "Demos", statTracks: "Tracks", statLicense: "License",
+    installTitle: "Install ARSENAL", targetLabel: "Target", tabSingle: "Single Skill",
+    gitReq: "Git required · free & open source", copyInstall: "Copy Install",
+    soundLabel: "ORIGINAL AUDIO LAB", soundTitle: "Listen while you explore",
+    soundHint: "Generated & composed in-house with our audio workflow — tap play to turn on the vibe.",
+    showLabel: "REAL OUTPUTS", showTitle: "See it in action",
+    ioInput: "INPUT", ioOutput: "OUTPUT", skillsUsed: "SKILLS USED",
+    examplePrompt: "EXAMPLE PROMPT", copyPrompt: "Copy Prompt",
+    buildLabel: "WORKFLOW COMBOS", buildTitle: "What do you want to build?",
+    buildHint: "Pick a goal to get the exact skill combo, prompt, and install command.",
+    comboSkills: "COMBO SKILLS", starterPrompt: "STARTER PROMPT",
+    installCombo: "INSTALL THIS COMBO", copyCombo: "Copy Combo",
+    catLabel: "THE CATALOG", catTitle: "Explore all 23 skills",
+    searchPlaceholder: "Search skills or tools ( / )", hasDemo: "▶ Has demo",
+    startLabel: "QUICK START", startTitle: "From install to first output",
+    s1Title: "Install", s1Body: "Pick your agent and shell above (or grab a mission combo), then run the command in your terminal.",
+    s2Title: "Ask with a prompt", s2Body: "Copy any starter prompt from the demos or skill drawers into Antigravity, OpenCode, Claude Code, or Codex.",
+    s3Title: "Updates & privacy", s3Body: "Optional read-only update check runs at most once every 7 days. Zero telemetry; feedback is strictly opt-in.",
+    privacyLine: "Every release passes a local secret scan and SkillSpector audit before pushing to GitHub.",
+    supLabel: "SUPPORT THE CREATOR", supTitle: "Built from scratch. Free forever.",
+    supNote: "Honestly, building, testing, documenting, and maintaining 23+ real-world AI skills takes huge time, hardware, and sleepless nights. Everything stays 100% free & MIT licensed — if ARSENAL helps your work, even a small coffee/tip truly keeps me going and funds future updates. Kind feedback and a GitHub Star mean the world too!",
+    supGlobalBadge: "🌍 GLOBAL · RECOMMENDED",
+    supGlobalPay: "PayPal · Visa · Mastercard · Amex · UnionPay · Apple Pay · Google Pay",
+    supBtnGlobal: "Support Globally ↗",
+    supIdBadge: "🇮🇩 INDONESIA", supIdBadge2: "🇮🇩 INDONESIA",
+    supTrakteerPay: "QRIS · GoPay · DANA · OVO · Bank Transfer (international cards limited)",
+    supBtnTrakteer: "Treat a Coffee on Trakteer ↗",
+    supSaweriaPay: "QRIS · GoPay · DANA · OVO · ShopeePay · Virtual Account",
+    supBtnSaweria: "Support on Saweria ↗",
+    supStar: "⭐ Star on GitHub", supFeedback: "💬 Leave Kind Feedback / Bug Report",
+    tryAgent: "TRY ASKING YOUR AGENT", includedTools: "Included tools and materials", copySkillInstall: "Copy Skill Install",
+    copied: "Copied ✓",
+    countTpl: (m, t, d) => m ? m + " of " + t + " skills" + (d ? " with demo video" : "") : "No matching skills. Try another search or clear filters.",
+  },
+  id: {
+    navDemos: "Demo", navAudio: "Audio", navStacks: "Kombo", navSkills: "Skill", navSupport: "Dukung",
+    heroBadge: "OPEN SOURCE · SKILL AGENT LOKAL",
+    heroEm: "23 skill", heroRest: "gratis buat hasil nyata",
+    heroLede: "Tonton hasil video asli ARSENAL, putar musik soundtrack karya sendiri, pilih paket kombo sesuai kebutuhan, lalu install cuma skill yang kamu pakai.",
+    ctaDemos: "Lihat demo asli ↓", ctaPlay: "♪ Putar Musik", ctaPause: "⏸ Jeda Musik", ctaSupport: "♥ Dukung & Donasi",
+    statFlagships: "Flagship", statDemos: "Demo", statTracks: "Lagu", statLicense: "Lisensi",
+    installTitle: "Install ARSENAL", targetLabel: "Agent", tabSingle: "1 Skill",
+    gitReq: "Perlu Git · gratis & open source", copyInstall: "Salin Perintah",
+    soundLabel: "LAB AUDIO ASLI", soundTitle: "Dengerin musik sambil eksplor",
+    soundHint: "Musik dibuat & digenerate sendiri dengan alur audio kami — klik play biar web nggak sepi.",
+    showLabel: "HASIL ASLI", showTitle: "Lihat saat dipakai",
+    ioInput: "MASUKAN", ioOutput: "HASIL", skillsUsed: "SKILL DIPAKAI",
+    examplePrompt: "CONTOH PROMPT", copyPrompt: "Salin Prompt",
+    buildLabel: "KOMBO WORKFLOW", buildTitle: "Kamu mau bikin apa?",
+    buildHint: "Pilih tujuan buat langsung dapat urutan skill, contoh prompt, dan perintah install gabungan.",
+    comboSkills: "SKILL DALAM KOMBO", starterPrompt: "PROMPT AWAL",
+    installCombo: "INSTALL KOMBO INI", copyCombo: "Salin Kombo",
+    catLabel: "KATALOG SKILL", catTitle: "Jelajahi semua 23 skill",
+    searchPlaceholder: "Cari skill atau alat ( / )", hasDemo: "▶ Ada demo",
+    startLabel: "MULAI CEPAT", startTitle: "Dari install sampai hasil pertama",
+    s1Title: "Install", s1Body: "Pilih agent dan shell di atas (atau pakai kombo), lalu jalankan perintahnya di terminal.",
+    s2Title: "Pakai prompt", s2Body: "Salin contoh prompt dari demo atau detail skill ke Antigravity, OpenCode, Claude Code, atau Codex.",
+    s3Title: "Update & privasi", s3Body: "Cek update opsional hanya baca maksimal 7 hari sekali. Nol telemetri; feedback cuma jalan kalau kamu izinkan.",
+    privacyLine: "Setiap rilis melewati scan secret lokal dan audit SkillSpector sebelum dipush ke GitHub.",
+    supLabel: "DUKUNG PEMBUATNYA", supTitle: "Dibikin dari nol. Tetap gratis.",
+    supNote: "Jujur, bikin, menguji, merapikan, dan update 23+ skill AI ini butuh banyak waktu, perangkat, dan begadang. Semua tetap aku bagikan 100% gratis & open source (MIT) — kalau ARSENAL membantu kerjaanmu, traktir kopi/donasi kecil aja sudah sangat berarti buat terus lanjut update. Feedback positif & bintang di GitHub juga sangat aku harapkan!",
+    supGlobalBadge: "🌍 GLOBAL · INTERNASIONAL",
+    supGlobalPay: "PayPal · Visa · Mastercard · Amex · UnionPay · Apple Pay · Google Pay",
+    supBtnGlobal: "Dukung dari Luar Negeri ↗",
+    supIdBadge: "🇮🇩 INDONESIA", supIdBadge2: "🇮🇩 INDONESIA",
+    supTrakteerPay: "QRIS · GoPay · DANA · OVO · Transfer Bank (kartu luar negeri terbatas)",
+    supBtnTrakteer: "Traktir Kopi di Trakteer ↗",
+    supSaweriaPay: "QRIS · GoPay · DANA · OVO · ShopeePay · Virtual Account",
+    supBtnSaweria: "Dukung lewat Saweria ↗",
+    supStar: "⭐ Beri Bintang di GitHub", supFeedback: "💬 Kirim Feedback / Laporan Bug",
+    tryAgent: "COBA TANYA KE AGENTMU", includedTools: "Alat dan materi di dalamnya", copySkillInstall: "Salin Install Skill",
+    copied: "Tersalin ✓",
+    countTpl: (m, t, d) => m ? m + " dari " + t + " skill" + (d ? " dengan video demo" : "") : "Tidak ada skill yang cocok. Coba kata kunci atau filter lain.",
+  }
+};
+
+function detectLang() {
+  try {
+    const saved = localStorage.getItem("arsenal_lang");
+    if (saved === "id" || saved === "en") return saved;
+  } catch {}
+  const langs = navigator.languages?.length ? navigator.languages : [navigator.language || "en"];
+  for (const l of langs) {
+    const low = String(l).toLowerCase();
+    if (low.startsWith("id") || low.startsWith("ms") || low.startsWith("jv") || low.startsWith("su")) return "id";
+  }
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if (/Jakarta|Makassar|Jayapura|Pontianak/i.test(tz)) return "id";
+  } catch {}
+  return "en";
+}
+
+function applyLang(lang) {
+  state.lang = lang === "id" ? "id" : "en";
+  document.documentElement.lang = state.lang;
+  const dict = I18N[state.lang];
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    const key = el.dataset.i18n;
+    if (dict[key]) {
+      el.textContent = dict[key];
+      if (el.dataset.orig) el.dataset.orig = dict[key];
+    }
+  }
+  $("search").placeholder = dict.searchPlaceholder;
+  $("lang-toggle").textContent = state.lang === "id" ? "ID · EN" : "EN · ID";
+  $("lang-toggle").title = state.lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
+  syncAudioUI();
+  if (state.skills.length) renderCards();
+  try { localStorage.setItem("arsenal_lang", state.lang); } catch {}
+}
+
 const state = {
+  lang: "en",
   skills: [],
   showcase: [],
   missions: [],
@@ -167,10 +287,11 @@ function driveViz() {
 function syncAudioUI() {
   const playing = !audio.paused && !!audio.src;
   const tr = state.tracks[state.trackIndex];
+  const dict = I18N[state.lang];
   $("audio-dock").classList.toggle("is-playing", playing);
   $("dock-play").textContent = playing ? "⏸" : "▶";
   $("dock-play").setAttribute("aria-label", playing ? "Pause soundtrack" : "Play soundtrack");
-  $("hero-play-btn").textContent = playing ? "⏸ Pause Soundtrack" : "♪ Play Soundtrack";
+  $("hero-play-btn").textContent = playing ? dict.ctaPause : dict.ctaPlay;
   if (tr) {
     $("dock-title").textContent = tr.title;
     $("dock-time").textContent = fmtTime(audio.currentTime) + " / " + (isFinite(audio.duration) ? fmtTime(audio.duration) : tr.duration);
@@ -286,15 +407,15 @@ function renderCommands() {
 }
 
 function wireCopy(button, getText) {
-  const label = button.textContent;
   let timer;
   button.setAttribute("aria-live", "polite");
   button.addEventListener("click", async () => {
     clearTimeout(timer);
+    const prev = button.dataset.i18n ? I18N[state.lang][button.dataset.i18n] : button.textContent;
     const text = typeof getText === "function" ? getText() : getText.textContent;
     try {
       await navigator.clipboard.writeText(text);
-      button.textContent = "Copied ✓";
+      button.textContent = I18N[state.lang].copied;
     } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -304,9 +425,9 @@ function wireCopy(button, getText) {
       ta.select();
       document.execCommand("copy");
       ta.remove();
-      button.textContent = "Copied ✓";
+      button.textContent = I18N[state.lang].copied;
     }
-    timer = setTimeout(() => { button.textContent = label; }, 2100);
+    timer = setTimeout(() => { button.textContent = prev; }, 2100);
   });
 }
 
@@ -502,9 +623,7 @@ function renderCards() {
     return card;
   }));
 
-  $("count").textContent = matches.length
-    ? matches.length + " of " + state.skills.length + " skills" + (state.demoOnly ? " with demo video" : "")
-    : "No matching skills. Try another search or clear filters.";
+  $("count").textContent = I18N[state.lang].countTpl(matches.length, state.skills.length, state.demoOnly);
 }
 
 for (const category of categories) {
@@ -566,6 +685,8 @@ wireCopy($("copy-stage-prompt"), $("stage-prompt"));
 wireCopy($("copy-detail-prompt"), $("detail-prompt"));
 wireCopy($("copy-combo-prompt"), $("combo-prompt"));
 wireCopy($("copy-combo-install"), $("combo-command"));
+$("lang-toggle").addEventListener("click", () => applyLang(state.lang === "id" ? "en" : "id"));
+applyLang(detectLang());
 initKineticText();
 renderCommands();
 

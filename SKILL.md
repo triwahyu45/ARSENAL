@@ -52,7 +52,7 @@ Examples: a robotics explainer can flow `TITAN` (verified mechanism) → `DIRECT
 - Keep task-specific facts in the project, and general reusable lessons in the relevant specialist skill. Do not create another skill for a one-off variation.
 - For actions with external effects, follow the user's authorization and the relevant skill's safeguards. Preview and verify artifacts before delivery.
 
-Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+Optional support: [SociaBuzz (Global)](https://sociabuzz.com/triwahyu45/tribe) · [Trakteer (ID)](https://trakteer.id/triwahyu45) · [Saweria (ID)](https://saweria.co/triwahyu45).
 
 ## Updates & Feedback (Optional)
 

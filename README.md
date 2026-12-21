@@ -6,6 +6,24 @@ Central index, routing benchmarks (`evals/evals.json`), auto-distill/eval pipeli
 
 All **24 Flagship Skills** follow a clean **1-Word UPPERCASE** convention. Tooling varies by skill and may require paid services, network access, or installed applications; check each skill's requirements. Skills include task-specific evaluations and self-audit workflows where applicable.
 
+**[🚀 Open the Interactive Launcher (Demos + Audio + Prompts)](https://triwahyu45.github.io/ARSENAL/)** · **[⭐ Star this repo](https://github.com/triwahyu45/ARSENAL)**
+
+> ### ❤️ Support This Free Project & Share Feedback
+>
+> Building, testing, documenting, and maintaining **23+ local-first AI agent skills** from scratch takes real time, hardware, and late nights — yet everything here stays **100% free & MIT licensed**.
+> If ARSENAL saved you hours of work, **even a small coffee/tip genuinely helps me keep building and improving it** — and kind feedback, bug reports, or a GitHub Star mean just as much!
+>
+> | Platform | Best For | Payment Methods |
+> | :--- | :--- | :--- |
+> | [**🌍 SociaBuzz TRIBE**](https://sociabuzz.com/triwahyu45/tribe) | **International / Global** (Recommended) | PayPal · Visa · Mastercard · Amex · UnionPay · Apple Pay · Google Pay |
+> | [**🇮🇩 Trakteer**](https://trakteer.id/triwahyu45) | **Indonesia** | QRIS · GoPay · DANA · OVO · Bank Transfer |
+> | [**🇮🇩 Saweria**](https://saweria.co/triwahyu45) | **Indonesia** | QRIS · E-Wallet · Virtual Account |
+>
+> [![Support Global on SociaBuzz](https://img.shields.io/badge/Global_Support-SociaBuzz_TRIBE-7c3aed?style=for-the-badge)](https://sociabuzz.com/triwahyu45/tribe)
+> [![Trakteer Indonesia](https://img.shields.io/badge/Indonesia-Trakteer-be1e2d?style=for-the-badge)](https://trakteer.id/triwahyu45)
+> [![Saweria Indonesia](https://img.shields.io/badge/Indonesia-Saweria-faae2b?style=for-the-badge&logoColor=black)](https://saweria.co/triwahyu45)
+> [![Interactive Launcher](https://img.shields.io/badge/Live_Launcher-Demos_%26_Audio-ccff00?style=for-the-badge&labelColor=081014)](https://triwahyu45.github.io/ARSENAL/)
+
 ---
 
 ## Download a skill
@@ -197,23 +215,27 @@ Core flagships include zero-dependency Python 3.10+ CLI checks (all offline-test
 
 | Flagship | CLI Tool | What It Verifies |
 | :--- | :--- | :--- |
-| FORGE | orge/scripts/cad_qa.py | STL/OBJ triangle count, volume, grounding, degenerate & manifold checks |
-| TITAN | 	itan/scripts/calc_robotics.py | Servo torque (2x margin), LiPo 80% runtime, E12 LED, ADC divider, HC-SR04, PWM, 2-link IK |
+| FORGE | `forge/scripts/cad_qa.py` | STL/OBJ triangle count, volume, grounding, degenerate & manifold checks |
+| TITAN | `titan/scripts/calc_robotics.py` | Servo torque (2x margin), LiPo 80% runtime, E12 LED, ADC divider, HC-SR04, PWM, 2-link IK |
 | DIRECTOR | director/scripts/validate_shotlist.py | Exact frame math (duration * fps), gaps/overlaps, static holds, 0-3s hook |
 | PRISM | prism/scripts/ui_audit.py | HTML/CSS/SVG hygiene, duplicate IDs, CLS risk, mobile overflow, HTTP scripts |
 | `PRISM` | `prism/scripts/img_prompt_lint.py` | Anti-slop optical image prompt linter (7-slot anchors, buzzword ban, pink-elephant check) |
 | SCRIBE | scribe/scripts/copy_lint.py | EN/ID anti-AI-slop, causal beat connectors, burstiness & hook length |
 | KITSUNE | kitsune/scripts/ig_profile_lint.py | Bio clarity /100, caption/hashtag limits, DM burst safety |
 | KAGAMI | kagami/scripts/vrm_check.py | glTF 2.0 / VRM 0.x & 1.0 header, humanoid bones, expressions & license meta |
-| NOVA | 
-ova/scripts/gpu_plan.py | VRAM estimate, free vs paid GPU tier & Free-tier ToS check |
+| NOVA | `nova/scripts/gpu_plan.py` | VRAM estimate, free vs paid GPU tier & Free-tier ToS check |
 | WARP | warp/scripts/latency_check.py | Frame budget, glass-to-glass latency & read-only TCP RTT probe |
 | STACK | stack/scripts/oss_picker.py | Offline OSS/local-first SaaS alternative lookup & SPDX license notes |
 | `SONIC` | `sonic/scripts/world_score_helper.py` | 46 world/orchestral instruments, Slendro/Pelog/Maqam/Raga scales, 3-layer hybrid recipes & seating JSON |
 | `STUDIO` | `studio/scripts/wavefront_math.py` | Acoustic wave-front animation cues (wind-up, 3-frame hit-stop, echo ring, prop impulse JSON) |
 
-## Optional support
+## Support & Feedback
 
-ARSENAL skills are free and open source under the MIT License. If you'd like to support maintenance, use [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+All ARSENAL skills are **free and open source under the MIT License**. Maintaining 23+ real-world workflows, CLI tools, tests, and guides takes significant time and effort — if this toolkit helps your projects, please consider supporting or leaving kind feedback:
 
-[Open the ARSENAL launcher](https://triwahyu45.github.io/ARSENAL/).
+- **🌍 Global / International (PayPal, Visa, Mastercard, Apple/Google Pay):** [SociaBuzz TRIBE — triwahyu45](https://sociabuzz.com/triwahyu45/tribe)
+- **🇮🇩 Indonesia (QRIS, GoPay, DANA, OVO, Bank):** [Trakteer — triwahyu45](https://trakteer.id/triwahyu45)
+- **🇮🇩 Indonesia (QRIS, E-Wallet, VA):** [Saweria — triwahyu45](https://saweria.co/triwahyu45)
+- **Feedback & Stars:** Open an issue/discussion on [GitHub](https://github.com/triwahyu45/ARSENAL) or drop a star — honest feedback helps make every skill sharper.
+
+**[Open the interactive ARSENAL launcher](https://triwahyu45.github.io/ARSENAL/)**
