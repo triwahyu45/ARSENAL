@@ -5,22 +5,22 @@
     "director": {
       "repo": "https://github.com/triwahyu45/DIRECTOR.git",
       "tag": "v1.0.0",
-      "commit": "303e33f6231f85e79cb577ae6af35a89e8c317d7"
+      "commit": "0b046090773e7b6aa95091b426548015bf6a8349"
     },
     "samurai": {
       "repo": "https://github.com/triwahyu45/SAMURAI.git",
       "tag": "v1.0.0",
-      "commit": "1c2096c8481d792ff4ae6452e20d703462e4b66a"
+      "commit": "e662bf3af82143e9f44ce4a9e09cd43047967e85"
     },
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
       "tag": "v1.0.0",
-      "commit": "f96d9a3e386757827e3f4c88232e3481001010a0"
+      "commit": "376804cb8455c140fa13361dcdff9ece61160b75"
     },
     "lens": {
       "repo": "https://github.com/triwahyu45/LENS.git",
       "tag": "v1.0.0",
-      "commit": "e31efea36c4cc295bc6ff4b723a0c4b8a87d8db4"
+      "commit": "e534b316b0f12820b9cba58fbb1cc918bb058c17"
     },
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
@@ -50,32 +50,32 @@
     "prism": {
       "repo": "https://github.com/triwahyu45/PRISM.git",
       "tag": "v1.0.0",
-      "commit": "928bfbbdec79b85a970237db0a9d488f6d1aae1f"
+      "commit": "6fc4116b3521cdebb2957d5b0ce32e4b2b904ec0"
     },
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
       "tag": "v1.0.0",
-      "commit": "625f2a82c39d1e3b9b1797e3b8919673d4b39a26"
+      "commit": "39ebeb2cb162494dc6bf7f088d383460b6672741"
     },
     "kura": {
       "repo": "https://github.com/triwahyu45/KURA.git",
       "tag": "v1.0.0",
-      "commit": "477515b4f9645745889bd81f565d48dac429d413"
+      "commit": "c9a59766052b4264cc1b0eca03a08e8a4671369f"
     },
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
       "tag": "v1.0.0",
-      "commit": "c5bf0aa1c5901a75c2931398ea8bb589219ece02"
+      "commit": "2519dc5fdcc9fd85a74b307231de616e224577bb"
     },
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
       "tag": "v1.0.0",
-      "commit": "df91ebe7d0c61192a409a9992a4d39b403a50a57"
+      "commit": "f746c6f1337a6a09db542c464d7339af5b8aafd2"
     },
     "titan": {
       "repo": "https://github.com/triwahyu45/TITAN.git",
       "tag": "v1.0.0",
-      "commit": "b442b4c9acd0173c67e7471672d43d742a2a1166"
+      "commit": "c3848312555cf913896fe43a23c3c01cfe5843e9"
     },
     "xray": {
       "repo": "https://github.com/triwahyu45/XRAY.git",
