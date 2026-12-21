@@ -220,73 +220,73 @@
   "tracks": [
     {
       "id": "gundul_pacul",
-      "title": "Gundul Pacul — PDF Hal. 38",
-      "artist": "Jawa Tengah · Do=C · 4/4 Gembira",
-      "tag": "JAWA TENGAH · GEMBIRA (104 BPM)",
+      "title": "Gundul Pacul",
+      "artist": "Jawa Tengah",
+      "tag": "JAWA TENGAH",
       "duration": "1:16",
       "src": "audio/gundul_pacul.mp3",
       "accent": "#ff7a18",
-      "note": "Skor exact hal. 38 (R.C. Hardjosubroto) — 10-layer Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+      "note": "Gamelan 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
     },
     {
       "id": "ampar_pisang",
-      "title": "Ampar-ampar Pisang — PDF Hal. 4",
-      "artist": "Kalimantan Selatan · Do=G · 2/4 Moderato",
-      "tag": "KALSEL · MODERATO (94 BPM)",
+      "title": "Ampar-ampar Pisang",
+      "artist": "Kalimantan Selatan",
+      "tag": "KALIMANTAN SELATAN",
       "duration": "0:44",
       "src": "audio/ampar_pisang.mp3",
       "accent": "#00f0ff",
-      "note": "33 birama exact hal. 4 (Do=G, 2/4 Moderato) dengan Gambang kayu, Bonang, Suling, Kendang & Gong."
+      "note": "Tempo ceria 2/4 dengan Gambang kayu, Bonang, Suling, Kendang & Gong."
     },
     {
       "id": "apuse",
-      "title": "Apuse — PDF Hal. 2",
-      "artist": "Papua Barat · Do=F · 4/4 Moderato",
-      "tag": "PAPUA BARAT · MODERATO (92 BPM)",
+      "title": "Apuse",
+      "artist": "Papua Barat",
+      "tag": "PAPUA BARAT",
       "duration": "1:06",
       "src": "audio/apuse.mp3",
       "accent": "#ffd166",
-      "note": "Skor exact hal. 2 (Do=F, 4/4 Moderato) dengan ensemble Gamelan-Nusantara 10-layer."
+      "note": "Aransemen ensemble Nusantara 10-layer yang hangat dan megah."
     },
     {
       "id": "bungong_jeumpa",
-      "title": "Bungong Jeumpa — PDF Hal. 37",
-      "artist": "Aceh · Do=C (G#) · 4/4 Andante",
-      "tag": "ACEH · ANDANTE (82 BPM)",
+      "title": "Bungong Jeumpa",
+      "artist": "Aceh",
+      "tag": "ACEH",
       "duration": "1:36",
       "src": "audio/bungong_jeumpa.mp3",
       "accent": "#ff5e8e",
-      "note": "Bagian A & B berulang persis tanda ulang ||: ... :|| hal. 37 dengan Suling, Angklung, Bonang & Gong."
+      "note": "Melodi klasik Aceh dengan Suling, Angklung, Bonang & Gong Ageng."
     },
     {
       "id": "gambang_suling",
-      "title": "Gambang Suling — PDF Hal. 21",
-      "artist": "Jawa Tengah · Ki Nartosabdo · Do=G Andante",
-      "tag": "JAWA TENGAH · ANDANTE (76 BPM)",
+      "title": "Gambang Suling",
+      "artist": "Jawa Tengah",
+      "tag": "JAWA TENGAH",
       "duration": "0:32",
       "src": "audio/gambang_suling.mp3",
       "accent": "#6ee7b7",
-      "note": "Skor exact hal. 21 (Ki Nartosabdo) dengan Suling bambu menonjol di atas Gamelan Pendopo."
+      "note": "Suling bambu mengalun lembut di atas tabuhan Gamelan Pendopo."
     },
     {
       "id": "anak_kambing_saya",
-      "title": "Anak Kambing Saya — PDF Hal. 1",
-      "artist": "Timor · Do=G · 4/4 Allegro",
-      "tag": "TIMOR · ALLEGRO (124 BPM)",
+      "title": "Anak Kambing Saya",
+      "artist": "Timor",
+      "tag": "TIMOR",
       "duration": "0:33",
       "src": "audio/anak_kambing_saya.mp3",
       "accent": "#a78bfa",
-      "note": "Skor exact hal. 1 (Do=G, 4/4 Allegro ceria!) dengan Gambang, Bonang, Angklung & Kendang."
+      "note": "Tempo Allegro ceria dengan Gambang, Bonang, Angklung & Kendang."
     },
     {
       "id": "arsenal_band",
       "title": "ARSENAL Promo Anthem",
-      "artist": "TriWahyu45 · SONIC Band OST",
-      "tag": "BONUS · BAND SOUNDTRACK",
+      "artist": "TriWahyu45",
+      "tag": "BAND SOUNDTRACK",
       "duration": "0:48",
       "src": "audio/arsenal_band.mp3",
       "accent": "#ccff00",
-      "note": "Full instrumental band score crafted for the ARSENAL launch promo video."
+      "note": "Soundtrack band instrumental dari video promo ARSENAL."
     }
   ]
 }

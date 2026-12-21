@@ -152,6 +152,35 @@ let audioCtx = null;
 let analyser = null;
 let vizRaf = 0;
 let userPaused = false;
+const trackBlobCache = new Map();
+const TRACK_CACHE_NAME = "arsenal-audio-v1";
+
+async function resolveTrackUrl(src) {
+  if (trackBlobCache.has(src)) return trackBlobCache.get(src);
+  // Try Cache API first so previously played songs load instantly with 0 KB network!
+  if ("caches" in window) {
+    try {
+      const cache = await caches.open(TRACK_CACHE_NAME);
+      const cached = await cache.match(src);
+      if (cached) {
+        const blob = await cached.blob();
+        const url = URL.createObjectURL(blob);
+        trackBlobCache.set(src, url);
+        return url;
+      }
+      // Fetch only this single requested track and save it into Cache API
+      const resp = await fetch(src);
+      if (resp.ok) {
+        cache.put(src, resp.clone()).catch(() => {});
+        const blob = await resp.blob();
+        const url = URL.createObjectURL(blob);
+        trackBlobCache.set(src, url);
+        return url;
+      }
+    } catch {}
+  }
+  return src;
+}
 
 if (isTouch || navigator.connection?.saveData) {
   $("stage-video").preload = "none";
@@ -335,11 +364,13 @@ function showCue() {
   }
 }
 
+let playReqId = 0;
+
 function playTrack(index, toggleIfSame = false, fromAuto = false) {
   if (!state.tracks.length) return;
   const len = state.tracks.length;
   const nextIdx = ((index % len) + len) % len;
-  if (toggleIfSame && nextIdx === state.trackIndex && !audio.paused && audio.src) {
+  if (toggleIfSame && nextIdx === state.trackIndex && !audio.paused && audio.dataset.trackId) {
     userPaused = true;
     clearUnlockListeners();
     hideCue();
@@ -354,46 +385,65 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
   }
   state.trackIndex = nextIdx;
   const tr = state.tracks[state.trackIndex];
-  if (audio.getAttribute("src") !== tr.src) {
-    audio.src = tr.src;
-    audio.load();
-  }
-  if (!fromAuto) {
-    setupAnalyser();
-    if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
-  }
-  const p = audio.play();
-  if (p && typeof p.then === "function") {
-    p.then(() => {
-      clearUnlockListeners();
-      hideCue();
-      if (fromAuto) {
-        setupAnalyser();
-        if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
-      }
-      syncAudioUI();
-    }).catch(() => {
-      syncAudioUI();
-      if (fromAuto) {
-        showCue();
-        if (!unlockCleanup) {
-          const onGesture = (ev) => {
-            if (userPaused) { clearUnlockListeners(); hideCue(); return; }
-            const t = ev.target;
-            if (t && t.closest && t.closest("#dock-play, #hero-play-btn, .track-play, #dock-prev, #dock-next, #dock-mute, #audio-cue")) {
-              return;
-            }
-            if (!audio.paused) { clearUnlockListeners(); hideCue(); return; }
-            playTrack(state.trackIndex, false, false);
-          };
-          const events = ["click", "touchend", "keydown"];
-          for (const evName of events) document.addEventListener(evName, onGesture, { passive: true });
-          unlockCleanup = () => {
-            for (const evName of events) document.removeEventListener(evName, onGesture);
-          };
+  const reqId = ++playReqId;
+  syncAudioUI();
+
+  const startPlayback = (resolvedUrl) => {
+    if (reqId !== playReqId) return;
+    if (audio.dataset.trackId !== tr.id || audio.getAttribute("src") !== resolvedUrl) {
+      audio.dataset.trackId = tr.id;
+      audio.src = resolvedUrl;
+      audio.load();
+    }
+    if (!fromAuto) {
+      setupAnalyser();
+      if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
+    }
+    const p = audio.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => {
+        clearUnlockListeners();
+        hideCue();
+        if (fromAuto) {
+          setupAnalyser();
+          if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
         }
-      }
-    });
+        syncAudioUI();
+      }).catch(() => {
+        syncAudioUI();
+        if (fromAuto) {
+          showCue();
+          if (!unlockCleanup) {
+            const onGesture = (ev) => {
+              if (userPaused) { clearUnlockListeners(); hideCue(); return; }
+              const t = ev.target;
+              if (t && t.closest && t.closest("#dock-play, #hero-play-btn, .track-play, #dock-prev, #dock-next, #dock-mute, #audio-cue")) {
+                return;
+              }
+              if (!audio.paused) { clearUnlockListeners(); hideCue(); return; }
+              playTrack(state.trackIndex, false, false);
+            };
+            const events = ["click", "touchend", "keydown"];
+            for (const evName of events) document.addEventListener(evName, onGesture, { passive: true });
+            unlockCleanup = () => {
+              for (const evName of events) document.removeEventListener(evName, onGesture);
+            };
+          }
+        }
+      });
+    }
+  };
+
+  if (audio.dataset.trackId === tr.id && audio.getAttribute("src")) {
+    startPlayback(audio.getAttribute("src"));
+  } else if (trackBlobCache.has(tr.src)) {
+    startPlayback(trackBlobCache.get(tr.src));
+  } else if (fromAuto) {
+    // Load first track directly on initial autoplay for fastest first byte, then cache in background
+    startPlayback(tr.src);
+    resolveTrackUrl(tr.src).catch(() => {});
+  } else {
+    resolveTrackUrl(tr.src).then(startPlayback).catch(() => startPlayback(tr.src));
   }
 }
 
