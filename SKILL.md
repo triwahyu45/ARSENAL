@@ -52,6 +52,8 @@ Examples: a robotics explainer can flow `TITAN` (verified mechanism) → `DIRECT
 - Keep task-specific facts in the project, and general reusable lessons in the relevant specialist skill. Do not create another skill for a one-off variation.
 - For actions with external effects, follow the user's authorization and the relevant skill's safeguards. Preview and verify artifacts before delivery.
 
+Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+
 ## Updates & Feedback (Optional)
 
 - **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).

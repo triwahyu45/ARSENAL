@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARSENAL — 23 Free Local-First AI Agent Flagship Skills</title>
+<meta name="description" content="Browse and install 23 free, local-first AI agent skills for design, production, engineering, and operations.">
+<meta property="og:title" content="ARSENAL — 23 Free Local-First AI Agent Flagship Skills">
+<meta property="og:description" content="Browse and install the open source ARSENAL toolkit for your AI agent.">
+<meta property="og:image" content="https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/social-preview.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top shell"><a class="brand" href="#top" aria-label="ARSENAL home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2 31 29h-7L16 14l-8 15H1L16 2Zm0 19 4 8h-8l4-8Z"/></svg>ARSENAL</a><nav aria-label="Main"><a href="#catalog">Skills</a><a href="#start">Quick start</a><a href="https://github.com/triwahyu45/ARSENAL">GitHub ↗</a></nav></header>
+<main id="top" class="shell">
+<section class="hero" aria-labelledby="headline">
+  <div class="intro">
+    <p class="label"><span class="dot"></span> OPEN SOURCE · AGENT SKILLS</p>
+    <h1 id="headline"><em>23 free</em> local-first AI agent flagship skills</h1>
+    <p class="lede">Install a toolkit that gives your agent practical workflows, scripts, and examples for creative and engineering work.</p>
+    <div class="actions"><a class="btn primary" href="#catalog">Explore skills ↓</a><a class="btn" href="https://trakteer.id/triwahyu45">Support on Trakteer</a><a class="btn" href="https://saweria.co/triwahyu45">Saweria</a></div>
+  </div>
+  <section class="terminal" aria-labelledby="install-title">
+    <div class="terminal-top"><h2 id="install-title">Install ARSENAL</h2><label>Target <select id="target"><option value="antigravity">Antigravity</option><option value="opencode">OpenCode</option><option value="claude">Claude Code</option><option value="codex">Codex</option></select></label></div>
+    <div class="tabs" aria-label="Install options"><button type="button" data-mode="windows" aria-pressed="true">Windows PowerShell</button><button type="button" data-mode="unix" aria-pressed="false">macOS / Linux</button><button type="button" data-mode="single" aria-pressed="false">Single Skill</button></div>
+    <div id="single" class="selects" hidden><label>Skill <select id="single-skill"></select></label><label>Shell <select id="single-shell"><option value="windows">PowerShell</option><option value="unix">Bash</option></select></label></div>
+    <pre><code id="command"></code></pre>
+    <div class="terminal-foot"><span>Git required</span><button class="btn primary" id="copy-install" type="button">Copy Install</button></div>
+  </section>
+</section>
+<section id="catalog" class="catalog" aria-labelledby="catalog-title">
+  <div class="section-head"><div><p class="label">THE CATALOG</p><h2 id="catalog-title">Find a skill</h2></div><label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search skills or tools" aria-label="Search skills or tools"></label></div>
+  <div id="filters" class="filters" aria-label="Filter by category"></div>
+  <p id="count" class="count" aria-live="polite">Loading skills…</p>
+  <div id="cards" class="cards"></div>
+</section>
+<section id="start" class="quick" aria-labelledby="start-title">
+  <p class="label">QUICK START</p><h2 id="start-title">From install to first use</h2>
+  <ol><li><strong>Install</strong><p>Choose your agent and shell above, then run the command in a terminal.</p></li><li><strong>Use a skill</strong><p>Ask for a task or name the skill in Antigravity, OpenCode, Claude Code, or Codex. The <a href="https://github.com/triwahyu45/ARSENAL">ARSENAL hub</a> helps route work.</p></li><li><strong>Manage updates and feedback</strong><p>The optional read-only check runs at most every seven days. Private feedback requires opt-in and is limited to explicit skill reports.</p></li></ol>
+  <p class="privacy">The update checker sends no telemetry. Changes pass a local secret scan and SkillSpector review before release.</p>
+</section>
+</main>
+<footer id="support" class="footer shell"><div><strong>ARSENAL</strong><p>By TriWahyu45 · Free and <a href="https://opensource.org/license/mit">MIT licensed</a>. Support is optional.</p></div><nav aria-label="Project and support"><a href="https://github.com/triwahyu45/ARSENAL">GitHub</a><a href="https://instagram.com/triwahyu45">IG @triwahyu45</a><a href="https://trakteer.id/triwahyu45">Trakteer</a><a href="https://saweria.co/triwahyu45">Saweria</a></nav></footer>
+<dialog id="detail" aria-labelledby="detail-title"><div class="drawer">
+  <div class="drawer-top"><p id="detail-category" class="label"></p><button id="close-detail" class="btn" type="button" aria-label="Close skill details">×</button></div>
+  <h2 id="detail-title"></h2><img id="detail-image" width="1280" height="640" alt="">
+  <p id="detail-description"></p><h3>Included tools and materials</h3><ul id="detail-tools"></ul>
+  <label>Shell <select id="detail-shell"><option value="windows">Windows PowerShell</option><option value="unix">macOS / Linux</option></select></label>
+  <pre><code id="detail-command"></code></pre><button id="copy-detail" class="btn primary" type="button">Copy Skill Install</button>
+  <nav class="detail-links" aria-label="Skill links"><a id="detail-repo">GitHub Repo ↗</a><a id="detail-doc">SKILL.md ↗</a><a href="https://trakteer.id/triwahyu45">Trakteer</a><a href="https://saweria.co/triwahyu45">Saweria</a></nav>
+</div></dialog>
+</body>
+</html>

@@ -5,122 +5,123 @@
     "director": {
       "repo": "https://github.com/triwahyu45/DIRECTOR.git",
       "tag": "v1.0.0",
-      "commit": "0b046090773e7b6aa95091b426548015bf6a8349"
+      "commit": "6e79d1845456b443d3b5121461efce6bbadc9105"
     },
     "samurai": {
       "repo": "https://github.com/triwahyu45/SAMURAI.git",
       "tag": "v1.0.0",
-      "commit": "e662bf3af82143e9f44ce4a9e09cd43047967e85"
+      "commit": "0d380938c90dcc6e33698446ababb6684654abab"
     },
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
       "tag": "v1.0.0",
-      "commit": "376804cb8455c140fa13361dcdff9ece61160b75"
+      "commit": "388ccb29f860c40f5d5ea721d302cd73143f8366"
     },
     "lens": {
       "repo": "https://github.com/triwahyu45/LENS.git",
       "tag": "v1.0.0",
-      "commit": "e534b316b0f12820b9cba58fbb1cc918bb058c17"
+      "commit": "e185f14091a189613c88169490ca9111866b2c92"
     },
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
       "tag": "v1.0.0",
-      "commit": "6b187a64935660835767261b141a28f6a46b9517"
+      "commit": "4ad2f548ea414a0b8ff6b0fcc1b0c5f4e7367061"
     },
     "echo": {
       "repo": "https://github.com/triwahyu45/ECHO.git",
       "tag": "v1.0.0",
-      "commit": "df9b1895987b636ee2ef4051488647e40b1da328"
+      "commit": "a97958a464397ecd1319091ad903f0330ae26fdb"
     },
     "scribe": {
       "repo": "https://github.com/triwahyu45/SCRIBE.git",
       "tag": "v1.0.0",
-      "commit": "1f78078cbdb1633229394b29a6cc9fb45d5ab684"
+      "commit": "31aef22d6897f5eb6dabb90a599febe7ec2795e1"
     },
     "kitsune": {
       "repo": "https://github.com/triwahyu45/KITSUNE.git",
       "tag": "v1.0.0",
-      "commit": "b09c8d6103c03d4fe97b10fefe269f7a7437f0f1"
+      "commit": "d97157f4451ccd4c80f56215767b3392afa05d53"
     },
     "signal": {
       "repo": "https://github.com/triwahyu45/SIGNAL.git",
       "tag": "v1.0.0",
-      "commit": "670500c9080c0a2149c87f2f2d9f181870f0bdb8"
+      "commit": "6b38ff52a9079df153b14d0902b263a9887b83ea"
     },
     "prism": {
       "repo": "https://github.com/triwahyu45/PRISM.git",
       "tag": "v1.0.0",
-      "commit": "6db82a097af2efba4a86e032f6dd749be3bf1e1c"
+      "commit": "7cb5c1fcfd482f668113ca01c5a84d7080736456"
     },
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
       "tag": "v1.0.0",
-      "commit": "39ebeb2cb162494dc6bf7f088d383460b6672741"
+      "commit": "ce10d2489df4f3cde8150396ca3014af881f8675"
     },
     "kura": {
       "repo": "https://github.com/triwahyu45/KURA.git",
       "tag": "v1.0.0",
-      "commit": "c9a59766052b4264cc1b0eca03a08e8a4671369f"
+      "commit": "b59a49b2661543d1389c78062ecfc560b74f81fd"
     },
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
       "tag": "v1.0.0",
-      "commit": "2519dc5fdcc9fd85a74b307231de616e224577bb"
+      "commit": "ea3276020fc5509027a124abee38bbc6c2ca959d"
     },
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
       "tag": "v1.0.0",
-      "commit": "f746c6f1337a6a09db542c464d7339af5b8aafd2"
+      "commit": "1e07139423c36b6dbc2b3f70cf3e925f6d954617"
     },
     "titan": {
       "repo": "https://github.com/triwahyu45/TITAN.git",
       "tag": "v1.0.0",
-      "commit": "c3848312555cf913896fe43a23c3c01cfe5843e9"
+      "commit": "2363835a9d7222f615ea92144df6a702f53c8767"
     },
     "xray": {
       "repo": "https://github.com/triwahyu45/XRAY.git",
       "tag": "v1.0.0",
-      "commit": "25d19bedb99afbf69e8c1721d2c8bb5f2ed52933"
+      "commit": "ecf116794416dc50d5bbca2efb1ade7b8656edea"
     },
     "nova": {
       "repo": "https://github.com/triwahyu45/NOVA.git",
       "tag": "v1.0.0",
-      "commit": "f020924aeecf90597a3ee44c8c848034c203e209"
+      "commit": "e9a440d680da157b1a0b7447996e26026fd1bbfd"
     },
     "pilot": {
       "repo": "https://github.com/triwahyu45/PILOT.git",
       "tag": "v1.0.0",
-      "commit": "76906321e057bef5800b0e25dc52041a93435c4e"
+      "commit": "3662b2f0a8d336c8f9e023f5e46de8797368e6c4"
     },
     "warp": {
       "repo": "https://github.com/triwahyu45/WARP.git",
       "tag": "v1.0.0",
-      "commit": "2c88579def69aeb0112653bdde1a0fc899f310b9"
+      "commit": "6a543207e3b01e6894765cfd29d43777dce8d9b1"
     },
     "stack": {
       "repo": "https://github.com/triwahyu45/STACK.git",
       "tag": "v1.0.0",
-      "commit": "493af8359425a851d08e39c2188d0f08d317c1f8"
+      "commit": "ccaf82313ae9efc88808c501abc47816d717ffcb"
     },
     "razor": {
       "repo": "https://github.com/triwahyu45/RAZOR.git",
       "tag": "v1.0.0",
-      "commit": "51a43c9182e818cea4490d958035bbe752d15587"
+      "commit": "b323c123a9d88302701a1ae17d96d12b1c441e25"
     },
     "aegis": {
       "repo": "https://github.com/triwahyu45/AEGIS.git",
       "tag": "v1.0.0",
-      "commit": "abc53f9274d4bd9feadbbda1d84022e106c2c98c"
+      "commit": "46dc0d90b9d2fc29cfd8504d2e771e597d93a2a8"
     },
     "sweep": {
       "repo": "https://github.com/triwahyu45/SWEEP.git",
       "tag": "v1.0.0",
-      "commit": "20074922a0e4d8e4ca2d3573613a982bb25bb886"
+      "commit": "3afded6e408d12ebc202d5768445f1ee3bcbcd7a"
     },
     "arsenal": {
       "repo": "https://github.com/triwahyu45/ARSENAL.git",
       "tag": "v1.0.0",
-      "commit": "e9916ed65d6eec0db15cfbd7926373c28b69bb0e"
+      "commit": null,
+      "branch": "main"
     }
   }
 }

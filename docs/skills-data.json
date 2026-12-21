@@ -1,0 +1,525 @@
+[
+  {
+    "name": "DIRECTOR",
+    "category": "Video & Motion",
+    "description": "PRIMARY Creative Video Director: turns briefs, scripts, or music into treatments, 11-block storyboards, timeline.json, scene_spec.json, and 3-pass Critic QA fix_card.json (zero renderer code). NOT for direct MP4 render (samurai) or social copy (scribe).",
+    "summary": "Plan shots, camera motion, and edit timing.",
+    "repo": "https://github.com/triwahyu45/DIRECTOR",
+    "skillUrl": "https://github.com/triwahyu45/DIRECTOR/blob/main/SKILL.md",
+    "image": "assets/director.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/validate_shotlist.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Reusable templates (templates/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "SAMURAI",
+    "category": "Video & Motion",
+    "description": "PRIMARY deterministic Katana scene_spec.json MP4 renderer & validator (validate_spec.py JSONPath schema checks, canvas2d/webgl MP4 render, audio mux, qa_video.py metrics). NOT for creative briefs, storyboards, or 3-pass Critic QA fix_card.json (use director or studio).",
+    "summary": "Specify motion and build deterministic scene layouts.",
+    "repo": "https://github.com/triwahyu45/SAMURAI",
+    "skillUrl": "https://github.com/triwahyu45/SAMURAI/blob/main/SKILL.md",
+    "image": "assets/samurai.webp",
+    "tags": [
+      "Scripts",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/audit_all_frames.py",
+      "scripts/audit_motion_ssim.py",
+      "scripts/bench_webgl_upload.py",
+      "scripts/easing_fit.py",
+      "scripts/qa_video.py",
+      "scripts/render_samurai_cli.py",
+      "scripts/sfx_synth.py",
+      "scripts/strip_audit.py",
+      "scripts/test_anim_solve.py",
+      "scripts/test_cli_determinism.py",
+      "scripts/test_easing_fit.py",
+      "scripts/test_runners_contract.py",
+      "scripts/test_schema_registry_sync.py",
+      "scripts/transcribe_beats.py",
+      "scripts/validate_spec.py"
+    ],
+    "materials": [
+      "Evaluation fixtures (evals/)"
+    ]
+  },
+  {
+    "name": "STUDIO",
+    "category": "Video & Motion",
+    "description": "PRIMARY local AI Video Studio: beat-synced kinetic typography/MVs (HTML/CSS/SVG + Playwright + FFmpeg subframe blur), talking-head auto-edit (silence cut, depth text, 60fps MP4), TikTok/Mobile OS UI reference forensics & A/B compare, and 60fps puppet rigs. NOT for scene_spec.json (samurai) or Blender PBR (atelier).",
+    "summary": "Produce, edit, and verify video and motion deliverables.",
+    "repo": "https://github.com/triwahyu45/STUDIO",
+    "skillUrl": "https://github.com/triwahyu45/STUDIO/blob/main/SKILL.md",
+    "image": "assets/studio.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/analyze_footage.py",
+      "scripts/fetch_web_mv_assets.py",
+      "scripts/homography_css3d_solver.py",
+      "scripts/media_prep.py",
+      "scripts/pixel_anaglyph_audit.py",
+      "scripts/wavefront_math.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "2 Python test suites"
+    ]
+  },
+  {
+    "name": "LENS",
+    "category": "Video & Motion",
+    "description": "PRIMARY Generative Hybrid Cinema & Real-to-Anime POV Production suite: 0-drop frame/audio/optics forensics, credit-saving Keyframe-First prompting for Google Flow (Nano Banana / Veo 3.1 / Omni 1.2 Flash) & Updream CLI (Seedance), deterministic FFmpeg micro-FX (elliptical eyelid blinks, 0.5x UI, bokeh rack, infinite snooze loops), and multi-view 3D dataset extraction. NOT for code-driven MV/Remotion (studio), Katana JSON (director/samurai), Blender PBR (atelier), or VRM rigging (kagami).",
+    "summary": "Plan cinematic shots and hybrid live-action and 3D workflows.",
+    "repo": "https://github.com/triwahyu45/LENS",
+    "skillUrl": "https://github.com/triwahyu45/LENS/blob/main/SKILL.md",
+    "image": "assets/lens.webp",
+    "tags": [
+      "Scripts"
+    ],
+    "tools": [
+      "scripts/verify_loop_seam.py"
+    ],
+    "materials": [
+      "Reference guides (references/)"
+    ]
+  },
+  {
+    "name": "SONIC",
+    "category": "Audio & SFX",
+    "description": "Local Audio, TTS, SFX/Foley & Loudness studio covering Edge/Gemini/Fish/GPT-SoVITS TTS, earshot/Openverse SFX spotting, FFmpeg sidechain ducking, and -14 LUFS mastering. Use when generating voiceovers, spotting SFX, mixing audio, or normalizing loudness. Do NOT use when searching royalty-free background music libraries (use echo).",
+    "summary": "Produce voice, sound effects, and audio mixes.",
+    "repo": "https://github.com/triwahyu45/SONIC",
+    "skillUrl": "https://github.com/triwahyu45/SONIC/blob/main/SKILL.md",
+    "image": "assets/sonic.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/loudness.py",
+      "scripts/tts_bench.py",
+      "scripts/world_score_helper.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "ECHO",
+    "category": "Audio & SFX",
+    "description": "Zero-key Royalty-Free Music & Non-Copyright Audio Vault CLI sourcing YouTube Audio Library, Openverse, Internet Archive, and Wikimedia with license filtering, CREDITS.txt generation, and ffprobe QA. Use when finding or auditing royalty-free background music. Do NOT use for TTS voiceovers or SFX mixing (use sonic).",
+    "summary": "Find and work with licensed music, stems, and loops.",
+    "repo": "https://github.com/triwahyu45/ECHO",
+    "skillUrl": "https://github.com/triwahyu45/ECHO/blob/main/SKILL.md",
+    "image": "assets/echo.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/audio_vault.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "SCRIBE",
+    "category": "Content & Growth",
+    "description": "PRIMARY AI writing, viral hooks & storytelling studio: 30-day trend research, 0-2s viral hooks, open-loop storytelling, Dumbify clarity, Anti-AI Humanizer v4, Voice DNA, and CRO copy for Reels/YT/landing pages. NOT for YT CLI analytics (signal) or IG ops (kitsune).",
+    "summary": "Write hooks, scripts, captions, and conversion copy.",
+    "repo": "https://github.com/triwahyu45/SCRIBE",
+    "skillUrl": "https://github.com/triwahyu45/SCRIBE/blob/main/SKILL.md",
+    "image": "assets/scribe.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/copy_lint.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "KITSUNE",
+    "category": "Content & Growth",
+    "description": "Social & Instagram Ops playbook combining Meta official Instagram Messaging API webhooks with cautious manual-assist Android ADB workflows, profile /100 audits, and rate-limit safety gates. Use when designing Instagram DM/story/profile ops. Do NOT use for writing copy or Voice DNA (use scribe).",
+    "summary": "Audit Instagram profiles, captions, and messaging workflows.",
+    "repo": "https://github.com/triwahyu45/KITSUNE",
+    "skillUrl": "https://github.com/triwahyu45/KITSUNE/blob/main/SKILL.md",
+    "image": "assets/kitsune.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/ig_profile_lint.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "SIGNAL",
+    "category": "Content & Growth",
+    "description": "YouTube growth, packaging, retention & outlier intelligence (EN/ID) with 7 stdlib Python CLI tools (hook scoring, title/thumbnail lint, EDL dead-air cut, chapters, retention, outliers). NOT for drafting full scripts (scribe).",
+    "summary": "Research and improve YouTube content and channel performance.",
+    "repo": "https://github.com/triwahyu45/SIGNAL",
+    "skillUrl": "https://github.com/triwahyu45/SIGNAL/blob/main/SKILL.md",
+    "image": "assets/signal.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/chapters.py",
+      "scripts/collect_channel.py",
+      "scripts/deadair.py",
+      "scripts/hookscore.py",
+      "scripts/retention.py",
+      "scripts/swipe.py",
+      "scripts/title.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "PRISM",
+    "category": "Design & Web",
+    "description": "PRIMARY frontend Web Motion, UI Craft, Anti-Slop Image Generation & Interactive 3D Showroom suite (GSAP 3, SVG diagrams, Three.js showrooms, Teardown cutaways, optical image prompting, Karpathy surgical diffs, Playwright/DevTools desktop+mobile QA). Use for interactive web apps/UIs or non-slop image prompts; NOT offline MP4 video rendering (studio/atelier).",
+    "summary": "Build and review web interfaces, motion, and interactive diagrams.",
+    "repo": "https://github.com/triwahyu45/PRISM",
+    "skillUrl": "https://github.com/triwahyu45/PRISM/blob/main/SKILL.md",
+    "image": "assets/prism.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/img_prompt_lint.py",
+      "scripts/ui_audit.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "2 Python test suites"
+    ]
+  },
+  {
+    "name": "ATELIER",
+    "category": "3D, VRoid & CAD",
+    "description": "Headless Blender 4.5+/5.x 3D PBR & bpy Python cinema studio for virtual softbox sets, CAD-to-Blender cutaway/exploded shading, and 60fps NumPy trajectories. Use when rendering photorealistic PBR 3D scenes or CAD animations in Blender. Do NOT use for parametric CAD modeling (use forge) or real-time browser Three.js apps (use prism).",
+    "summary": "Create Blender scenes, animations, and rendered assets.",
+    "repo": "https://github.com/triwahyu45/ATELIER",
+    "skillUrl": "https://github.com/triwahyu45/ATELIER/blob/main/SKILL.md",
+    "image": "assets/atelier.webp",
+    "tags": [
+      "Scripts",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/render_scene.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)"
+    ]
+  },
+  {
+    "name": "KURA",
+    "category": "3D, VRoid & CAD",
+    "description": "Zero-bloat 3D Props & Environment Asset Vault MCP server: procedural Three.js ESM builders (~1-3 KB), 8 external CC0/CC-BY 3D repos with provenance tracking, Sand3D Python, and gltf-transform GLB optimization. NOT for CAD (forge), Blender PBR (atelier), or VRoid/VRM characters (kagami).",
+    "summary": "Source, prepare, and organize production-ready 3D assets.",
+    "repo": "https://github.com/triwahyu45/KURA",
+    "skillUrl": "https://github.com/triwahyu45/KURA/blob/main/SKILL.md",
+    "image": "assets/kura.webp",
+    "tags": [
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "KAGAMI",
+    "category": "3D, VRoid & CAD",
+    "description": "PRIMARY VRoid Studio (.vroid) & VRM 3D Character/VTuber Rig suite (Protobuf/UV/BrushHair, NINGYO v2.0 MCP, Three.js 60fps cel-shaded VRM 0.0/1.0 rigs, WebCodecs MP4, VTube Studio/OBS). NOT for 3D props/environments (kura) or TTS/loudness (sonic).",
+    "summary": "Build VRoid avatars and inspect VRM rigs and metadata.",
+    "repo": "https://github.com/triwahyu45/KAGAMI",
+    "skillUrl": "https://github.com/triwahyu45/KAGAMI/blob/main/SKILL.md",
+    "image": "assets/kagami.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/vrm_check.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "FORGE",
+    "category": "3D, VRoid & CAD",
+    "description": "3D Parametric CAD & Engineering suite (FreeCAD 1.1 XML-RPC/FEM, Inventor 2026/2027 COM/MCP, build123d/cadgen) with STEP interference QA and support-free FDM DFM. Use for parametric CAD/STEP/STL/FEM; NOT Blender PBR (atelier) or web 3D (prism).",
+    "summary": "Build parametric CAD parts and verify exported geometry.",
+    "repo": "https://github.com/triwahyu45/FORGE",
+    "skillUrl": "https://github.com/triwahyu45/FORGE/blob/main/SKILL.md",
+    "image": "assets/forge.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/cad_qa.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "TITAN",
+    "category": "Robotics, CV & RE",
+    "description": "Robotics, Edge CV & Embedded playbook covering STM32 HAL, ESP32/FreeRTOS (Omni FOC, Dual-OLED, NVS, ESP32-CAM), ROS 2, edge CV, Ackermann/Stanley, RPLidar, PID/Nav2/MuJoCo RL, Wokwi CI, Ichibot, and IDLineBot line followers. NOT for APK/BLE RE (xray).",
+    "summary": "Design, size, and verify robots and embedded systems.",
+    "repo": "https://github.com/triwahyu45/TITAN",
+    "skillUrl": "https://github.com/triwahyu45/TITAN/blob/main/SKILL.md",
+    "image": "assets/titan.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/calc_robotics.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "XRAY",
+    "category": "Robotics, CV & RE",
+    "description": "Hardware, Firmware, Wearable & Mobile Reverse Engineering suite (REA, APK decompilation, Frida SSL unpinning, android-re-mcp, BLE packet roundtrips, binary firmware mapping). NOT for writing new robot firmware (titan).",
+    "summary": "Document authorized hardware and file-format investigations.",
+    "repo": "https://github.com/triwahyu45/XRAY",
+    "skillUrl": "https://github.com/triwahyu45/XRAY/blob/main/SKILL.md",
+    "image": "assets/xray.webp",
+    "tags": [
+      "Scripts",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/ble_decode.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)"
+    ]
+  },
+  {
+    "name": "NOVA",
+    "category": "Cloud GPU",
+    "description": "Cloud GPU/TPU offloading via Google Colab CLI/API and Kaggle fallback (Wan 2.2, YOLOv8/RF-DETR, MuJoCo RL, Whisper, GPT-SoVITS) with Free vs Paid ToS guardrails. NOT for local lightweight CPU/FFmpeg tasks (studio/sonic).",
+    "summary": "Estimate GPU needs and plan cloud compute workloads.",
+    "repo": "https://github.com/triwahyu45/NOVA",
+    "skillUrl": "https://github.com/triwahyu45/NOVA/blob/main/SKILL.md",
+    "image": "assets/nova.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/gpu_plan.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "PILOT",
+    "category": "DevOps & Ops",
+    "description": "Workspace Cleanliness, Cross-Session Continuity & Pre-Push Security Gate enforcing zero root clutter, state handoffs, and two-layer secret + SkillSpector audits before GitHub pushes. Use when organizing workspaces, resuming multi-session projects, or auditing skills before push. Do NOT use for token-diet response compression (use razor).",
+    "summary": "Organize projects, preserve handoffs, and audit pre-push changes.",
+    "repo": "https://github.com/triwahyu45/PILOT",
+    "skillUrl": "https://github.com/triwahyu45/PILOT/blob/main/SKILL.md",
+    "image": "assets/pilot.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/distill_lessons.py",
+      "scripts/eval_skills.py",
+      "scripts/sync_skills.py",
+      "scripts/triage_feedback.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "2 Python test suites"
+    ]
+  },
+  {
+    "name": "WARP",
+    "category": "DevOps & Ops",
+    "description": "Ultra-low latency Windows remote desktop and streaming optimization playbook for 60 FPS GPU-accelerated RDP over Tailscale and Moonlight + Sunshine/VibeShine host, Wi-Fi, and kernel tuning. Use when tuning Windows remote desktop or tablet streaming latency. Do NOT use for cloud GPU notebook orchestration (use nova).",
+    "summary": "Tune remote desktop and game streaming latency.",
+    "repo": "https://github.com/triwahyu45/WARP",
+    "skillUrl": "https://github.com/triwahyu45/WARP/blob/main/SKILL.md",
+    "image": "assets/warp.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/latency_check.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "STACK",
+    "category": "DevOps & Ops",
+    "description": "Free open-source GitHub SaaS/AI replacements, free local-first MCP connectors, web data-scraping stack, HKUDS/CLI-Anything no-MCP harnesses, and zero-signup GitHub URL hacks. Use when choosing free OSS alternatives, scraping tools, or CLI harnesses. Do NOT use for cloud GPU model version tracking (use nova).",
+    "summary": "Find local-first alternatives and compare upstream licenses.",
+    "repo": "https://github.com/triwahyu45/STACK",
+    "skillUrl": "https://github.com/triwahyu45/STACK/blob/main/SKILL.md",
+    "image": "assets/stack.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/oss_picker.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "RAZOR",
+    "category": "DevOps & Ops",
+    "description": "5-axis AI agent token optimization combining terse prose, one-shot planning, CodeGraph-first code discovery, zero-retry CLI/output discipline, and a lean MCP/plugin profile. Use to reduce repeated context and tool waste without losing accuracy or safety.",
+    "summary": "Reduce context and token cost while preserving task detail.",
+    "repo": "https://github.com/triwahyu45/RAZOR",
+    "skillUrl": "https://github.com/triwahyu45/RAZOR/blob/main/SKILL.md",
+    "image": "assets/razor.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/razor_profile.py",
+      "scripts/trim_output.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "AEGIS",
+    "category": "DevOps & Ops",
+    "description": "Testing, AppSec & CI/CD playbook covering pytest/vitest/Playwright E2E, GitHub Actions, gitleaks secret scanning, SAST (bandit/semgrep), Docker hardening, and lockfiles. NOT for workspace ops (pilot) or APK/BLE RE (xray).",
+    "summary": "Run software quality, static security, and CI checks.",
+    "repo": "https://github.com/triwahyu45/AEGIS",
+    "skillUrl": "https://github.com/triwahyu45/AEGIS/blob/main/SKILL.md",
+    "image": "assets/aegis.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/security_check.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "Evaluation fixtures (evals/)",
+      "1 Python test suite"
+    ]
+  },
+  {
+    "name": "SWEEP",
+    "category": "DevOps & Ops",
+    "description": "Windows PC performance forensics, deep storage X-ray, safe tiered cache/bloat cleanup, SHA-256 deduplication, and Explorer Quick Access repair. Use when diagnosing Windows lag, freeing disk space safely, auditing startup bloat/local AI models, or bulk-unpinning accidental Quick Access folders. NOT for RDP/Moonlight streaming latency (use warp) or repo workspace hygiene (use pilot).",
+    "summary": "Audit disk usage, Windows performance, and duplicate files.",
+    "repo": "https://github.com/triwahyu45/SWEEP",
+    "skillUrl": "https://github.com/triwahyu45/SWEEP/blob/main/SKILL.md",
+    "image": "assets/sweep.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests"
+    ],
+    "tools": [
+      "scripts/sweep_audit.py",
+      "scripts/sweep_quick_access.ps1"
+    ],
+    "materials": [
+      "1 Python test suite"
+    ]
+  }
+]

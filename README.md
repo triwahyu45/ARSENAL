@@ -150,8 +150,8 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 - **[`NINGYO`](https://github.com/triwahyu45/NINGYO)** — **VRoid Studio MCP Suite (v2.0, 38 Tools)**: BepInEx 6 IL2CPP plugin (`VroidStudioMcp.dll` + `NingyoExtensions.dll`) adding headless `export_vrm` v2, `texture_*`, `expressions_*`, `look_*`, `accessory_*`, `photobooth`, `undo`/`redo`, `body_metrics`, `CameraRebindPatch`, and Steam visible auto-launcher.
 - **[`KURA`](https://github.com/triwahyu45/KURA)** — **Zero-Bloat 3D Asset Vault MCP (v2.0, 10 Tools)**: `KURA/mcp/server.py` (`FastMCP("kura")`) with `list_assets`, `list_sources`, `search_assets`, `search_online_assets`, `get_asset`, `save_asset`, `revise_asset`, `fetch_cc0_asset`, `delete_asset`, and `vault_stats` across 8 free/open-license 3D repositories.
 - **Auto-Distill & Eval Pipelines (`PILOT/scripts/`)**:
-  - `python -B ~/.gemini/config/skills/pilot/scripts/distill_lessons.py` — mines `lessons.jsonl`, `corrections-inbox.jsonl`, `skill-usage.json`, and `opencode.db` tool errors into flagship pitfall graduation candidates.
-  - `python -B ~/.gemini/config/skills/pilot/scripts/eval_skills.py --audit --check-evals` — validates frontmatter hygiene, relative links, `evals/evals.json` schemas, and live routing triggers.
+  - From the PILOT folder, `python -B scripts/distill_lessons.py` mines local lessons and tool errors for reusable fixes.
+  - From the PILOT folder, `python -B scripts/eval_skills.py --audit --check-evals` validates frontmatter, relative links, and evaluation schemas.
 
 ---
 
@@ -173,7 +173,7 @@ If one flagship skill is installed directly without the ARSENAL installer, its a
 
 **Privacy boundary:** feedback must never be sent to issues or forms in this public repository. This version submits only from a TriWahyu45-owned CLI session after verifying the private inbox is owner-only; otherwise it keeps the redacted report in a local outbox. The proposed Cloudflare Worker in `feedback-worker/` has not been deployed or connected. It would relay report text transiently and process connection metadata for rate limiting; the inbox content would be stored in a private repository. Private community intake is not configured yet, so this release does not collect reports from other users remotely. A private inbox/backend must be provisioned before community submissions can work.
 
-The maintainer can inspect a private inbox with `python -B ~/.gemini/config/skills/pilot/scripts/triage_feedback.py` once it exists. Existing public issues remain public and are not moved by this change.
+The maintainer can inspect a private inbox with `python -B scripts/triage_feedback.py` from the PILOT folder once the inbox exists. Existing public issues remain public and are not moved by this change.
 
 ---
 
@@ -211,3 +211,9 @@ ova/scripts/gpu_plan.py | VRAM estimate, free vs paid GPU tier & Free-tier ToS c
 | STACK | stack/scripts/oss_picker.py | Offline OSS/local-first SaaS alternative lookup & SPDX license notes |
 | `SONIC` | `sonic/scripts/world_score_helper.py` | 46 world/orchestral instruments, Slendro/Pelog/Maqam/Raga scales, 3-layer hybrid recipes & seating JSON |
 | `STUDIO` | `studio/scripts/wavefront_math.py` | Acoustic wave-front animation cues (wind-up, 3-frame hit-stop, echo ring, prop impulse JSON) |
+
+## Optional support
+
+ARSENAL skills are free and open source under the MIT License. If you'd like to support maintenance, use [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+
+[Open the ARSENAL launcher](https://triwahyu45.github.io/ARSENAL/).
