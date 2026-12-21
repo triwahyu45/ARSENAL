@@ -65,7 +65,7 @@
       <dl class="stats" aria-label="Suite highlights">
         <div><dt data-i18n="statFlagships">Flagships</dt><dd data-count="23">23</dd></div>
         <div><dt data-i18n="statDemos">Demos</dt><dd data-count="8">8</dd></div>
-        <div><dt data-i18n="statTracks">Tracks</dt><dd data-count="7">7</dd></div>
+        <div><dt data-i18n="statTracks">Tracks</dt><dd data-count="36">36</dd></div>
         <div><dt data-i18n="statLicense">License</dt><dd class="accent-amber">MIT</dd></div>
       </dl>
     </div>
@@ -166,7 +166,15 @@
       </div>
       <p class="hint" data-i18n="soundHint">Generated &amp; composed in-house with our audio workflow — tap play to turn on the vibe.</p>
     </div>
+    <div id="track-filters" class="filters track-filters" role="group" aria-label="Filter music">
+      <button type="button" data-tgroup="all" aria-pressed="true" data-i18n="tfAll">All (36)</button>
+      <button type="button" data-tgroup="daerah" aria-pressed="false" data-i18n="tfDaerah">Regional (31)</button>
+      <button type="button" data-tgroup="band" aria-pressed="false" data-i18n="tfBand">Full Band (5)</button>
+    </div>
     <div id="track-grid" class="track-grid"></div>
+    <div class="track-more-wrap">
+      <button id="track-more-btn" class="btn ghost-support" type="button" hidden>Show all tracks</button>
+    </div>
   </section>
 
   <section id="showcase" class="showcase reveal" aria-labelledby="showcase-title">

@@ -226,7 +226,8 @@
       "duration": "1:16",
       "src": "audio/gundul_pacul.mp3",
       "accent": "#ff7a18",
-      "note": "Gamelan 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+      "note": "Gamelan 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong.",
+      "group": "daerah"
     },
     {
       "id": "ampar_pisang",
@@ -236,7 +237,8 @@
       "duration": "0:44",
       "src": "audio/ampar_pisang.mp3",
       "accent": "#00f0ff",
-      "note": "Tempo ceria 2/4 dengan Gambang kayu, Bonang, Suling, Kendang & Gong."
+      "note": "Tempo ceria 2/4 dengan Gambang kayu, Bonang, Suling, Kendang & Gong.",
+      "group": "daerah"
     },
     {
       "id": "apuse",
@@ -246,7 +248,8 @@
       "duration": "1:06",
       "src": "audio/apuse.mp3",
       "accent": "#ffd166",
-      "note": "Aransemen ensemble Nusantara 10-layer yang hangat dan megah."
+      "note": "Aransemen ensemble Nusantara 10-layer yang hangat dan megah.",
+      "group": "daerah"
     },
     {
       "id": "bungong_jeumpa",
@@ -256,7 +259,8 @@
       "duration": "1:36",
       "src": "audio/bungong_jeumpa.mp3",
       "accent": "#ff5e8e",
-      "note": "Melodi klasik Aceh dengan Suling, Angklung, Bonang & Gong Ageng."
+      "note": "Melodi klasik Aceh dengan Suling, Angklung, Bonang & Gong Ageng.",
+      "group": "daerah"
     },
     {
       "id": "gambang_suling",
@@ -266,7 +270,8 @@
       "duration": "0:32",
       "src": "audio/gambang_suling.mp3",
       "accent": "#6ee7b7",
-      "note": "Suling bambu mengalun lembut di atas tabuhan Gamelan Pendopo."
+      "note": "Suling bambu mengalun lembut di atas tabuhan Gamelan Pendopo.",
+      "group": "daerah"
     },
     {
       "id": "anak_kambing_saya",
@@ -276,7 +281,327 @@
       "duration": "0:33",
       "src": "audio/anak_kambing_saya.mp3",
       "accent": "#a78bfa",
-      "note": "Tempo Allegro ceria dengan Gambang, Bonang, Angklung & Kendang."
+      "note": "Tempo Allegro ceria dengan Gambang, Bonang, Angklung & Kendang.",
+      "group": "daerah"
+    },
+    {
+      "id": "cik_cik_periook",
+      "title": "Cik-cik Periook",
+      "artist": "Kalimantan Barat",
+      "tag": "KALIMANTAN BARAT",
+      "duration": "0:26",
+      "src": "audio/cik_cik_periook.mp3",
+      "accent": "#ff7a18",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "gek_kepiye",
+      "title": "Gek Kepiye",
+      "artist": "Jawa Tengah",
+      "tag": "JAWA TENGAH",
+      "duration": "0:43",
+      "src": "audio/gek_kepiye.mp3",
+      "accent": "#00f0ff",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "kambanglah_bungo",
+      "title": "Kambanglah Bungo",
+      "artist": "Sumatera Barat",
+      "tag": "SUMATERA BARAT",
+      "duration": "1:06",
+      "src": "audio/kambanglah_bungo.mp3",
+      "accent": "#ffd166",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "huhatee",
+      "title": "Huhatee",
+      "artist": "Maluku",
+      "tag": "MALUKU",
+      "duration": "0:46",
+      "src": "audio/huhatee.mp3",
+      "accent": "#ff5e8e",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "hela_rotane",
+      "title": "Hela Rotane",
+      "artist": "Maluku",
+      "tag": "MALUKU",
+      "duration": "0:28",
+      "src": "audio/hela_rotane.mp3",
+      "accent": "#6ee7b7",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "esa_mokan",
+      "title": "Esa Mokan",
+      "artist": "Sulawesi Utara",
+      "tag": "SULAWESI UTARA",
+      "duration": "1:06",
+      "src": "audio/esa_mokan.mp3",
+      "accent": "#a78bfa",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "dayuang_palinggam",
+      "title": "Dayuang Palinggam",
+      "artist": "Sumatera Barat",
+      "tag": "SUMATERA BARAT",
+      "duration": "1:19",
+      "src": "audio/dayuang_palinggam.mp3",
+      "accent": "#38bdf8",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "dewa_ayu",
+      "title": "Dewa Ayu",
+      "artist": "Bali",
+      "tag": "BALI",
+      "duration": "0:42",
+      "src": "audio/dewa_ayu.mp3",
+      "accent": "#fb7185",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "burung_tantina",
+      "title": "Burung Tantina",
+      "artist": "Maluku",
+      "tag": "MALUKU",
+      "duration": "0:49",
+      "src": "audio/burung_tantina.mp3",
+      "accent": "#ccff00",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "anju_ahu",
+      "title": "Anju Ahu",
+      "artist": "Tapanuli",
+      "tag": "TAPANULI",
+      "duration": "1:17",
+      "src": "audio/anju_ahu.mp3",
+      "accent": "#ff7a18",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "burung_kakatua",
+      "title": "Burung Kakatua",
+      "artist": "Maluku",
+      "tag": "MALUKU",
+      "duration": "0:56",
+      "src": "audio/burung_kakatua.mp3",
+      "accent": "#00f0ff",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "waktu_hujan_sore_sore",
+      "title": "Waktu Hujan Sore-sore",
+      "artist": "Maluku",
+      "tag": "MALUKU",
+      "duration": "1:14",
+      "src": "audio/waktu_hujan_sore_sore.mp3",
+      "accent": "#ffd166",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "desaku",
+      "title": "Desaku",
+      "artist": "Nusa Tenggara Timur",
+      "tag": "NUSA TENGGARA TIMUR",
+      "duration": "0:33",
+      "src": "audio/desaku.mp3",
+      "accent": "#ff5e8e",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "ka_parak_tingga",
+      "title": "Ka Parak Tingga",
+      "artist": "Sumatera Barat",
+      "tag": "SUMATERA BARAT",
+      "duration": "0:44",
+      "src": "audio/ka_parak_tingga.mp3",
+      "accent": "#6ee7b7",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "goro_gorone",
+      "title": "Goro-gorone",
+      "artist": "Maluku",
+      "tag": "MALUKU",
+      "duration": "1:25",
+      "src": "audio/goro_gorone.mp3",
+      "accent": "#a78bfa",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "dek_sangke",
+      "title": "Dek Sangke",
+      "artist": "Sumatera Selatan",
+      "tag": "SUMATERA SELATAN",
+      "duration": "1:06",
+      "src": "audio/dek_sangke.mp3",
+      "accent": "#38bdf8",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "kampuang_nan_jauh_di_mato",
+      "title": "Kampuang nan Jauh di Mato",
+      "artist": "Sumatera Barat",
+      "tag": "SUMATERA BARAT",
+      "duration": "1:17",
+      "src": "audio/kampuang_nan_jauh_di_mato.mp3",
+      "accent": "#fb7185",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "jali_jali",
+      "title": "Jali-jali",
+      "artist": "Jakarta",
+      "tag": "JAKARTA",
+      "duration": "1:40",
+      "src": "audio/jali_jali.mp3",
+      "accent": "#ccff00",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "injit_injit_semut",
+      "title": "Injit-injit Semut",
+      "artist": "Sumatera Utara",
+      "tag": "SUMATERA UTARA",
+      "duration": "1:14",
+      "src": "audio/injit_injit_semut.mp3",
+      "accent": "#ff7a18",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "gunung_salahutu",
+      "title": "Gunung Salahutu",
+      "artist": "Maluku",
+      "tag": "MALUKU",
+      "duration": "1:15",
+      "src": "audio/gunung_salahutu.mp3",
+      "accent": "#00f0ff",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "dago_inang_sarge",
+      "title": "Dago Inang Sarge",
+      "artist": "Tapanuli",
+      "tag": "TAPANULI",
+      "duration": "1:05",
+      "src": "audio/dago_inang_sarge.mp3",
+      "accent": "#ffd166",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "ayam_den_lapeh",
+      "title": "Ayam Den Lapeh",
+      "artist": "Sumatera Barat",
+      "tag": "SUMATERA BARAT",
+      "duration": "1:44",
+      "src": "audio/ayam_den_lapeh.mp3",
+      "accent": "#ff5e8e",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "buka_pintu",
+      "title": "Buka Pintu",
+      "artist": "Maluku",
+      "tag": "MALUKU",
+      "duration": "1:13",
+      "src": "audio/buka_pintu.mp3",
+      "accent": "#6ee7b7",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "ayo_mama",
+      "title": "Ayo Mama",
+      "artist": "Maluku",
+      "tag": "MALUKU",
+      "duration": "0:41",
+      "src": "audio/ayo_mama.mp3",
+      "accent": "#a78bfa",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "butet",
+      "title": "Butet",
+      "artist": "Tapanuli",
+      "tag": "TAPANULI",
+      "duration": "0:52",
+      "src": "audio/butet.mp3",
+      "accent": "#38bdf8",
+      "group": "daerah",
+      "note": "Ensemble 10-layer: Saron, Peking, Bonang, Gambang, Suling, Angklung, Kendang & Gong."
+    },
+    {
+      "id": "sunset_over_code",
+      "title": "Sunset Over Code",
+      "artist": "TriWahyu45 Band",
+      "tag": "POP ROCK BAND",
+      "duration": "0:35",
+      "src": "audio/sunset_over_code.mp3",
+      "accent": "#ff7a18",
+      "group": "band",
+      "note": "Piano, Bass, Drum & Gitar elektrik."
+    },
+    {
+      "id": "midnight_workshop",
+      "title": "Midnight Workshop",
+      "artist": "TriWahyu45 Band",
+      "tag": "LO-FI INDIE BAND",
+      "duration": "0:42",
+      "src": "audio/midnight_workshop.mp3",
+      "accent": "#00f0ff",
+      "group": "band",
+      "note": "Piano hangat, Gitar clean, Bass & Drum santai."
+    },
+    {
+      "id": "swerve_overdrive",
+      "title": "Swerve Overdrive",
+      "artist": "TriWahyu45 Band",
+      "tag": "ROCK BAND",
+      "duration": "0:31",
+      "src": "audio/swerve_overdrive.mp3",
+      "accent": "#ff5e8e",
+      "group": "band",
+      "note": "Gitar distorsi stereo, Piano, Bass & Drum kencang."
+    },
+    {
+      "id": "pendopo_acoustic_jam",
+      "title": "Pendopo Acoustic Jam",
+      "artist": "TriWahyu45 Band",
+      "tag": "ACOUSTIC BAND",
+      "duration": "0:40",
+      "src": "audio/pendopo_acoustic_jam.mp3",
+      "accent": "#6ee7b7",
+      "group": "band",
+      "note": "Gitar akustik, Piano, Bass & Drum groove ringan."
     },
     {
       "id": "arsenal_band",
@@ -286,7 +611,8 @@
       "duration": "0:48",
       "src": "audio/arsenal_band.mp3",
       "accent": "#ccff00",
-      "note": "Soundtrack band instrumental dari video promo ARSENAL."
+      "note": "Soundtrack band instrumental dari video promo ARSENAL.",
+      "group": "band"
     }
   ]
 }

@@ -15,6 +15,8 @@ const I18N = {
     ctaDemos: "Watch real demos ↓", ctaPlay: "♪ Play Soundtrack", ctaPause: "⏸ Pause Soundtrack", ctaSupport: "♥ Support & Donate",
     audioCue: "♪ Tap: play Gundul Pacul",
     statFlagships: "Flagships", statDemos: "Demos", statTracks: "Tracks", statLicense: "License",
+    tfAll: "All (36)", tfDaerah: "Regional (31)", tfBand: "Full Band (5)",
+    showAllTracks: (n) => "Show all " + n + " tracks ↓", showLessTracks: "Show fewer ↑",
     installTitle: "Install ARSENAL", targetLabel: "Target", tabSingle: "Single Skill",
     gitReq: "Git required · free & open source", copyInstall: "Copy Install",
     soundLabel: "ORIGINAL AUDIO LAB", soundTitle: "Listen while you explore",
@@ -56,6 +58,8 @@ const I18N = {
     ctaDemos: "Lihat demo asli ↓", ctaPlay: "♪ Putar Musik", ctaPause: "⏸ Jeda Musik", ctaSupport: "♥ Dukung & Donasi",
     audioCue: "♪ Ketuk: putar Gundul Pacul",
     statFlagships: "Flagship", statDemos: "Demo", statTracks: "Lagu", statLicense: "Lisensi",
+    tfAll: "Semua (36)", tfDaerah: "Lagu Daerah (31)", tfBand: "Musik Band (5)",
+    showAllTracks: (n) => "Tampilkan semua " + n + " lagu ↓", showLessTracks: "Tampilkan lebih sedikit ↑",
     installTitle: "Install ARSENAL", targetLabel: "Agent", tabSingle: "1 Skill",
     gitReq: "Perlu Git · gratis & open source", copyInstall: "Salin Perintah",
     soundLabel: "LAB AUDIO ASLI", soundTitle: "Dengerin musik sambil eksplor",
@@ -126,6 +130,7 @@ function applyLang(lang) {
   $("lang-toggle").textContent = state.lang === "id" ? "ID · EN" : "EN · ID";
   $("lang-toggle").title = state.lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
   syncAudioUI();
+  if (state.tracks.length) renderTracks();
   if (state.skills.length) renderCards();
   try { localStorage.setItem("arsenal_lang", state.lang); } catch {}
 }
@@ -136,6 +141,8 @@ const state = {
   showcase: [],
   missions: [],
   tracks: [],
+  trackGroup: "all",
+  tracksExpanded: false,
   trackIndex: 0,
   clipIndex: 0,
   missionId: "video",
@@ -576,7 +583,13 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
 }
 
 function renderTracks() {
-  $("track-grid").replaceChildren(...state.tracks.map((tr, idx) => {
+  const filtered = state.tracks
+    .map((tr, idx) => ({ tr, idx }))
+    .filter(({ tr }) => state.trackGroup === "all" || (tr.group || "daerah") === state.trackGroup);
+  const limit = state.tracksExpanded || state.trackGroup === "band" ? filtered.length : 6;
+  const visible = filtered.slice(0, limit);
+
+  $("track-grid").replaceChildren(...visible.map(({ tr, idx }) => {
     const card = node("div", "", "track-card");
     card.dataset.idx = String(idx);
     card.style.setProperty("--accent", tr.accent || "#ccff00");
@@ -590,8 +603,35 @@ function renderTracks() {
     card.append(playBtn, copy, dur);
     return card;
   }));
+
+  const moreBtn = $("track-more-btn");
+  if (moreBtn) {
+    if (filtered.length > 6 && state.trackGroup !== "band") {
+      moreBtn.hidden = false;
+      moreBtn.textContent = state.tracksExpanded
+        ? I18N[state.lang].showLessTracks
+        : I18N[state.lang].showAllTracks(filtered.length);
+    } else {
+      moreBtn.hidden = true;
+    }
+  }
   syncAudioUI();
 }
+
+for (const btn of document.querySelectorAll("[data-tgroup]")) {
+  btn.addEventListener("click", () => {
+    state.trackGroup = btn.dataset.tgroup;
+    state.tracksExpanded = false;
+    for (const el of document.querySelectorAll("[data-tgroup]")) {
+      el.setAttribute("aria-pressed", String(el === btn));
+    }
+    renderTracks();
+  });
+}
+$("track-more-btn").addEventListener("click", () => {
+  state.tracksExpanded = !state.tracksExpanded;
+  renderTracks();
+});
 
 audio.addEventListener("play", () => { clearUnlockListeners(); hideCue(); syncAudioUI(); });
 audio.addEventListener("playing", () => { clearUnlockListeners(); hideCue(); syncAudioUI(); });
