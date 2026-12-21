@@ -220,19 +220,49 @@
   "tracks": [
     {
       "id": "gundul_pacul",
-      "title": "Gundul Pacul (AI-Generated)",
-      "artist": "TriWahyu45 · Nusantara Synth",
-      "tag": "ORIGINAL GENERATE",
-      "duration": "0:52",
+      "title": "Gundul Pacul — Full Gamelan",
+      "artist": "Jawa Tengah · 10-Layer Ensemble",
+      "tag": "LAGU DAERAH · JAWA TENGAH",
+      "duration": "0:48",
       "src": "audio/gundul_pacul.mp3",
       "accent": "#ff7a18",
-      "note": "Modern generated reimagining of the Javanese classic Gundul Pacul."
+      "note": "Saron, Peking, Bonang, Gambang, Suling, Angklung, Demung, Kendang, Kenong & Gong Ageng."
+    },
+    {
+      "id": "cublak_suweng",
+      "title": "Cublak-Cublak Suweng",
+      "artist": "Jawa Tengah · 10-Layer Ensemble",
+      "tag": "LAGU DAERAH · JAWA TENGAH",
+      "duration": "0:28",
+      "src": "audio/cublak_suweng.mp3",
+      "accent": "#ffd166",
+      "note": "Playful bouncy Gamelan + Gambang + Angklung + Suling + lively Kendang groove."
+    },
+    {
+      "id": "ampar_pisang",
+      "title": "Ampar-Ampar Pisang",
+      "artist": "Kalimantan Selatan · 10-Layer Ensemble",
+      "tag": "LAGU DAERAH · KALSEL",
+      "duration": "0:27",
+      "src": "audio/ampar_pisang.mp3",
+      "accent": "#00f0ff",
+      "note": "Upbeat 116 BPM ensemble with crisp wood Gambang, Bonang interlocking, Suling & Gong."
+    },
+    {
+      "id": "suwe_ora_jamu",
+      "title": "Suwe Ora Jamu",
+      "artist": "DI Yogyakarta · 10-Layer Ensemble",
+      "tag": "LAGU DAERAH · YOGYAKARTA",
+      "duration": "0:35",
+      "src": "audio/suwe_ora_jamu.mp3",
+      "accent": "#ff5e8e",
+      "note": "Warm lyrical Pendopo hall arrangement with Suling, Saron, Angklung shimmer & Gong Ageng."
     },
     {
       "id": "arsenal_band",
       "title": "ARSENAL Promo Anthem",
       "artist": "TriWahyu45 · SONIC Band OST",
-      "tag": "BAND SOUNDTRACK",
+      "tag": "BONUS · BAND SOUNDTRACK",
       "duration": "0:48",
       "src": "audio/arsenal_band.mp3",
       "accent": "#ccff00",
