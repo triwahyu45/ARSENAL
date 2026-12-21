@@ -201,6 +201,7 @@ Core flagships include zero-dependency Python 3.10+ CLI checks (all offline-test
 | TITAN | 	itan/scripts/calc_robotics.py | Servo torque (2x margin), LiPo 80% runtime, E12 LED, ADC divider, HC-SR04, PWM, 2-link IK |
 | DIRECTOR | director/scripts/validate_shotlist.py | Exact frame math (duration * fps), gaps/overlaps, static holds, 0-3s hook |
 | PRISM | prism/scripts/ui_audit.py | HTML/CSS/SVG hygiene, duplicate IDs, CLS risk, mobile overflow, HTTP scripts |
+| `PRISM` | `prism/scripts/img_prompt_lint.py` | Anti-slop optical image prompt linter (7-slot anchors, buzzword ban, pink-elephant check) |
 | SCRIBE | scribe/scripts/copy_lint.py | EN/ID anti-AI-slop, causal beat connectors, burstiness & hook length |
 | KITSUNE | kitsune/scripts/ig_profile_lint.py | Bio clarity /100, caption/hashtag limits, DM burst safety |
 | KAGAMI | kagami/scripts/vrm_check.py | glTF 2.0 / VRM 0.x & 1.0 header, humanoid bones, expressions & license meta |
