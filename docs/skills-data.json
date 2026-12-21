@@ -20,7 +20,15 @@
       "Reusable templates (templates/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Brief / audio track",
+      "Storyboard + timeline.json",
+      "Validated shot plan"
+    ],
+    "prompt": "Use DIRECTOR to plan a 30s 9:16 tech explainer reel: hook in 0-2s, 11-block storyboard, camera beats, and export timeline.json.",
+    "video": "media/director.mp4",
+    "poster": "media/director.webp"
   },
   {
     "name": "SAMURAI",
@@ -53,7 +61,15 @@
     ],
     "materials": [
       "Evaluation fixtures (evals/)"
-    ]
+    ],
+    "flow": [
+      "scene_spec.json",
+      "Deterministic Canvas2D/WebGL",
+      "Frame-audited MP4"
+    ],
+    "prompt": "Use SAMURAI to validate scene_spec.json, render a crisp 60fps vertical MP4, mux audio, and run qa_video.py metrics.",
+    "video": "media/samurai.mp4",
+    "poster": "media/samurai.webp"
   },
   {
     "name": "STUDIO",
@@ -80,7 +96,15 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "2 Python test suites"
-    ]
+    ],
+    "flow": [
+      "Audio + lyrics/script",
+      "Beat-synced HTML/CSS/SVG",
+      "60fps subframe MP4"
+    ],
+    "prompt": "Use STUDIO to build a 3D OLED VS Code kinetic typography MV synced to my song beats at 1080x1920 60fps.",
+    "video": "media/studio.mp4",
+    "poster": "media/studio.webp"
   },
   {
     "name": "LENS",
@@ -98,7 +122,13 @@
     ],
     "materials": [
       "Reference guides (references/)"
-    ]
+    ],
+    "flow": [
+      "Reference clip / keyframes",
+      "Optics + keyframe-first prompt",
+      "Loop-clean hybrid FX"
+    ],
+    "prompt": "Use LENS to inspect this clip's optics/frame drops, design credit-saving keyframe prompts, and verify a seamless loop seam."
   },
   {
     "name": "SONIC",
@@ -122,7 +152,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Script or cue sheet",
+      "TTS / SFX / world score mix",
+      "-14 LUFS mastered audio"
+    ],
+    "prompt": "Use SONIC to generate a clean voiceover, spot subtle whoosh/click SFX, duck background music, and normalize to -14 LUFS."
   },
   {
     "name": "ECHO",
@@ -144,7 +180,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Mood / BPM query",
+      "License-filtered vault search",
+      "Track + CREDITS.txt"
+    ],
+    "prompt": "Use ECHO to find 3 CC0/royalty-free lo-fi engineering background tracks and generate a verified CREDITS.txt."
   },
   {
     "name": "SCRIBE",
@@ -166,7 +208,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Raw topic or notes",
+      "0-2s hook + Voice DNA draft",
+      "Humanized script / copy"
+    ],
+    "prompt": "Use SCRIBE to write 5 scroll-stopping 0-2s hooks and a 45s Reels script in plain conversational Indonesian with zero AI slop."
   },
   {
     "name": "KITSUNE",
@@ -188,7 +236,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "IG profile / DM goal",
+      "Audit + rate-limit safe plan",
+      "Score /100 + ops flow"
+    ],
+    "prompt": "Use KITSUNE to audit my Instagram bio, highlights, and pinned posts out of 100 and suggest a safe reply workflow."
   },
   {
     "name": "SIGNAL",
@@ -216,7 +270,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Title / transcript / CSV",
+      "Hook + outlier + retention CLI",
+      "Packaging fixes + chapters"
+    ],
+    "prompt": "Use SIGNAL to score my YouTube title & hook, cut dead air from the transcript, and generate timestamped chapters."
   },
   {
     "name": "PRISM",
@@ -239,7 +299,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "2 Python test suites"
-    ]
+    ],
+    "flow": [
+      "UI brief or image idea",
+      "Surgical code / optical prompt",
+      "Playwright-verified UI"
+    ],
+    "prompt": "Use PRISM to build a dark obsidian interactive landing page with crisp mobile layout, and verify zero console errors."
   },
   {
     "name": "ATELIER",
@@ -259,7 +325,15 @@
     "materials": [
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)"
-    ]
+    ],
+    "flow": [
+      "3D scene / CAD STEP",
+      "Headless Blender PBR + rig",
+      "Cinematic rendered MP4"
+    ],
+    "prompt": "Use ATELIER to render a dark softbox PBR turntable and smooth exploded-view animation of my CAD assembly in Blender.",
+    "video": "media/atelier.mp4",
+    "poster": "media/atelier.webp"
   },
   {
     "name": "KURA",
@@ -278,7 +352,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Prop / scene request",
+      "CC0 vault or procedural ESM",
+      "Optimized GLB + credits"
+    ],
+    "prompt": "Use KURA to source lightweight CC0 industrial props, check license provenance, and optimize the GLB for Three.js."
   },
   {
     "name": "KAGAMI",
@@ -300,7 +380,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Character sheet / .vroid",
+      "UV + VRM 0.0/1.0 rig audit",
+      "Web-ready avatar"
+    ],
+    "prompt": "Use KAGAMI to run vrm_check.py on my exported avatar, inspect blendshapes/spring bones, and prep a Three.js viewer."
   },
   {
     "name": "FORGE",
@@ -322,7 +408,15 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Dimensions / mechanism",
+      "Parametric CAD (STEP/STL)",
+      "Interference + DFM QA"
+    ],
+    "prompt": "Use FORGE to design a support-free FDM swerve gearbox housing and run cad_qa.py checks on the exported mesh.",
+    "video": "media/forge.mp4",
+    "poster": "media/forge.webp"
   },
   {
     "name": "TITAN",
@@ -344,7 +438,15 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Robot specs / target speed",
+      "Sizing math + firmware",
+      "Control / sim verified"
+    ],
+    "prompt": "Use TITAN to calculate motor torque, gear ratio, and battery draw for a 12 kg omni robot, then draft the ESP32 loop.",
+    "video": "media/titan.mp4",
+    "poster": "media/titan.webp"
   },
   {
     "name": "XRAY",
@@ -364,7 +466,13 @@
     "materials": [
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)"
-    ]
+    ],
+    "flow": [
+      "Authorized binary / BLE dump",
+      "Packet / bytecode mapping",
+      "Documented protocol note"
+    ],
+    "prompt": "Use XRAY to decode this captured BLE GATT packet log and document the command framing and checksum."
   },
   {
     "name": "NOVA",
@@ -386,7 +494,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Model / dataset specs",
+      "VRAM + Colab/Kaggle plan",
+      "Verified run + stop"
+    ],
+    "prompt": "Use NOVA to estimate VRAM and runtime for a Wan 2.2 or Whisper batch job and recommend free vs paid GPU tier."
   },
   {
     "name": "PILOT",
@@ -411,7 +525,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "2 Python test suites"
-    ]
+    ],
+    "flow": [
+      "Messy repo / release diff",
+      "State sync + 2-layer audit",
+      "Clean verified commit"
+    ],
+    "prompt": "Use PILOT to organize this repo, update WORKSPACE_STATE.md, and run secret + SkillSpector checks before pushing."
   },
   {
     "name": "WARP",
@@ -433,7 +553,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Host GPU + Wi-Fi stats",
+      "Latency & codec tuning",
+      "Smooth 60fps stream"
+    ],
+    "prompt": "Use WARP to diagnose stutter in Moonlight + Sunshine streaming over Wi-Fi and tune bitrate/decoder settings."
   },
   {
     "name": "STACK",
@@ -455,7 +581,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Paid tool or task need",
+      "OSS + license comparison",
+      "Free local-first pick"
+    ],
+    "prompt": "Use STACK to find free MIT/Apache open-source replacements for this paid SaaS workflow with local CLI support."
   },
   {
     "name": "RAZOR",
@@ -478,7 +610,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Bloated context / logs",
+      "Lean MCP + tight diffs",
+      "Lower token spend"
+    ],
+    "prompt": "Use RAZOR to trim noisy tool logs, switch MCP profile to lean, and keep answers concise without dropping facts."
   },
   {
     "name": "AEGIS",
@@ -500,7 +638,13 @@
       "Reference guides (references/)",
       "Evaluation fixtures (evals/)",
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "App codebase / CI file",
+      "SAST + secret + test gate",
+      "Hardened repo & pipeline"
+    ],
+    "prompt": "Use AEGIS to run security_check.py across this repo, harden the Dockerfile, and add a clean GitHub Actions check."
   },
   {
     "name": "SWEEP",
@@ -520,6 +664,12 @@
     ],
     "materials": [
       "1 Python test suite"
-    ]
+    ],
+    "flow": [
+      "Slow PC / full drive",
+      "Tiered cache + dupe X-ray",
+      "Reclaimed disk + speed"
+    ],
+    "prompt": "Use SWEEP to audit what is eating C: space, list safe Tier 1 caches and duplicate files, and check startup bloat."
   }
 ]

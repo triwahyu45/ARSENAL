@@ -1,0 +1,220 @@
+{
+  "showcase": [
+    {
+      "id": "arsenal",
+      "title": "ARSENAL Suite Promo",
+      "subtitle": "3D differential swerve + multi-skill reel",
+      "video": "media/arsenal.mp4",
+      "poster": "media/arsenal.webp",
+      "aspect": "9:16",
+      "duration": "0:08",
+      "skills": [
+        "DIRECTOR",
+        "STUDIO",
+        "FORGE",
+        "TITAN"
+      ],
+      "input": "Project assets + 23 skill specs",
+      "output": "1080×1920 vertical promo cut",
+      "prompt": "Use DIRECTOR + STUDIO to storyboard and render a fast-paced promo reel highlighting our CAD, robotics, and coding skills."
+    },
+    {
+      "id": "titan",
+      "title": "KRI 3D Kinematics",
+      "subtitle": "Competition robotics motion explainer",
+      "video": "media/titan.mp4",
+      "poster": "media/titan.webp",
+      "aspect": "9:16",
+      "duration": "0:08",
+      "skills": [
+        "TITAN",
+        "STUDIO"
+      ],
+      "input": "Robotics motion rules + dimensions",
+      "output": "3D kinematic explainer reel",
+      "prompt": "Use TITAN + STUDIO to visualize robot kinematics, trajectories, and scoring zones as a vertical 3D explainer."
+    },
+    {
+      "id": "forge",
+      "title": "Abhinaya 3D Master",
+      "subtitle": "Parametric CAD assembly showcase",
+      "video": "media/forge.mp4",
+      "poster": "media/forge.webp",
+      "aspect": "9:16",
+      "duration": "0:07",
+      "skills": [
+        "FORGE",
+        "ATELIER"
+      ],
+      "input": "Parametric robot CAD assembly",
+      "output": "Shaded exploded mechanical showcase",
+      "prompt": "Use FORGE + ATELIER to inspect assembly clearances and render a clean mechanical showcase sequence."
+    },
+    {
+      "id": "studio",
+      "title": "VS Code 3D OLED MV",
+      "subtitle": "Beat-synced kinetic coding typography",
+      "video": "media/studio.mp4",
+      "poster": "media/studio.webp",
+      "aspect": "9:16",
+      "duration": "0:07",
+      "skills": [
+        "STUDIO",
+        "SONIC"
+      ],
+      "input": "Audio track + lyric timings",
+      "output": "60fps beat-locked 3D code MV",
+      "prompt": "Use STUDIO to build a curved OLED VS Code kinetic lyric video synced tightly to the track beat grid."
+    },
+    {
+      "id": "samurai",
+      "title": "Katana Engine Render",
+      "subtitle": "Deterministic JSON-to-MP4 pipeline",
+      "video": "media/samurai.mp4",
+      "poster": "media/samurai.webp",
+      "aspect": "9:16",
+      "duration": "0:07",
+      "skills": [
+        "SAMURAI",
+        "DIRECTOR"
+      ],
+      "input": "Validated scene_spec.json",
+      "output": "Repeatable vertical MP4 + QA metrics",
+      "prompt": "Use SAMURAI to validate scene_spec.json, render deterministically to vertical MP4, and check frame pacing."
+    },
+    {
+      "id": "delay_millis",
+      "title": "Arduino delay() vs millis()",
+      "subtitle": "Technical explainer for embedded learners",
+      "video": "media/delay_millis.mp4",
+      "poster": "media/delay_millis.webp",
+      "aspect": "9:16",
+      "duration": "0:08",
+      "skills": [
+        "TITAN",
+        "DIRECTOR",
+        "STUDIO"
+      ],
+      "input": "Arduino timing concept",
+      "output": "Animated side-by-side explainer",
+      "prompt": "Use DIRECTOR + STUDIO + TITAN to turn blocking delay() vs non-blocking millis() into a clear animated vertical explainer."
+    },
+    {
+      "id": "atelier",
+      "title": "Rainy Umbrella 3D",
+      "subtitle": "Atmospheric procedural 3D render",
+      "video": "media/atelier.mp4",
+      "poster": "media/atelier.webp",
+      "aspect": "9:16",
+      "duration": "0:07",
+      "skills": [
+        "ATELIER",
+        "PRISM"
+      ],
+      "input": "Mood brief + procedural scene",
+      "output": "Atmospheric 3D vertical loop",
+      "prompt": "Use ATELIER to light and render a moody rain-and-umbrella 3D loop with clean volumetric highlights."
+    },
+    {
+      "id": "director",
+      "title": "Alpine Previs Guide",
+      "subtitle": "Landscape 3D camera blocking pass",
+      "video": "media/director.mp4",
+      "poster": "media/director.webp",
+      "aspect": "16:9",
+      "duration": "0:05",
+      "skills": [
+        "DIRECTOR"
+      ],
+      "input": "Shot table + terrain layout",
+      "output": "Greybox 3D camera previs pass",
+      "prompt": "Use DIRECTOR to block camera motion, terrain depth, and timing as a fast 16:9 previs pass before final render."
+    }
+  ],
+  "missions": [
+    {
+      "id": "video",
+      "label": "Make a Video / Reel",
+      "headline": "From rough idea to frame-checked 60fps MP4",
+      "skills": [
+        "DIRECTOR",
+        "STUDIO",
+        "SAMURAI",
+        "SONIC"
+      ],
+      "steps": [
+        "Plan shots, hook, and beat timing with DIRECTOR",
+        "Render kinetic scenes or HTML/WebGL via STUDIO or SAMURAI",
+        "Add voice, SFX, and -14 LUFS loudness polish with SONIC"
+      ],
+      "prompt": "Use DIRECTOR + STUDIO + SONIC to make a 30s 9:16 explainer reel with tight beat-synced captions and clean -14 LUFS audio."
+    },
+    {
+      "id": "robot",
+      "label": "Design a Robot / CAD",
+      "headline": "Calculate drivetrain math, model CAD, and render showcases",
+      "skills": [
+        "TITAN",
+        "FORGE",
+        "ATELIER"
+      ],
+      "steps": [
+        "Size motors, gear ratios, and power budget with TITAN",
+        "Model parametric STEP/STL parts and run DFM QA in FORGE",
+        "Create dark softbox exploded renders with ATELIER"
+      ],
+      "prompt": "Use TITAN + FORGE + ATELIER to size a compact swerve module, verify CAD clearances, and render an exploded showcase."
+    },
+    {
+      "id": "web3d",
+      "label": "Build a 3D Web App",
+      "headline": "Fast, anti-slop interactive UIs and web 3D viewers",
+      "skills": [
+        "PRISM",
+        "KURA",
+        "KAGAMI"
+      ],
+      "steps": [
+        "Design responsive UI and Playwright QA gates with PRISM",
+        "Grab optimized CC0 props and provenance with KURA",
+        "Validate VRoid/VRM character rigs for Three.js with KAGAMI"
+      ],
+      "prompt": "Use PRISM + KURA to build a fast dark-mode Three.js product showroom with mobile QA and zero console errors."
+    },
+    {
+      "id": "growth",
+      "label": "Grow YouTube / IG",
+      "headline": "Better hooks, packaging, audio, and safe profile ops",
+      "skills": [
+        "SCRIBE",
+        "SIGNAL",
+        "KITSUNE",
+        "ECHO"
+      ],
+      "steps": [
+        "Draft sharp 0-2s hooks and natural scripts with SCRIBE",
+        "Lint titles, dead-air cuts, and retention with SIGNAL",
+        "Audit IG profile + source royalty-free music via KITSUNE & ECHO"
+      ],
+      "prompt": "Use SCRIBE + SIGNAL + ECHO to write 5 viral hooks, check title packaging, and pick a royalty-free backing track."
+    },
+    {
+      "id": "ops",
+      "label": "Speed Up & Secure PC",
+      "headline": "Audit bloat, tune streaming, and lock down repos",
+      "skills": [
+        "SWEEP",
+        "WARP",
+        "AEGIS",
+        "PILOT",
+        "RAZOR"
+      ],
+      "steps": [
+        "Reclaim disk space and diagnose lag safely with SWEEP",
+        "Cut RDP/Moonlight latency and token waste with WARP & RAZOR",
+        "Pass SAST, secret scans, and clean handoffs via AEGIS & PILOT"
+      ],
+      "prompt": "Use SWEEP + AEGIS + PILOT to check disk bloat safely, audit my repo for secrets/tests, and clean up workspace clutter."
+    }
+  ]
+}
