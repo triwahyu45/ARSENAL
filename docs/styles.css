@@ -45,13 +45,13 @@ img, video { max-width: 100%; display: block; }
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  contain: strict;
 }
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
   opacity: .22;
-  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 .orb-1 {
   width: 44vw; height: 44vw; max-width: 560px; max-height: 560px;
@@ -95,29 +95,25 @@ img, video { max-width: 100%; display: block; }
   100% { background-position: 260% 50%; }
 }
 
-/* TRUE SCROLL-LINKED PROGRESSIVE REVEAL (GPU-ONLY, ZERO TRANSITION LAG) */
+/* TRUE SCROLL-LINKED PROGRESSIVE REVEAL (ZERO-FEEDBACK, ZERO-JANK) */
 section[id] { scroll-margin-top: 18px; }
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 34px, 0);
-  will-change: opacity, transform;
+  transform: translate3d(0, 24px, 0);
 }
 .hero .reveal {
   opacity: 1;
   transform: none;
-  will-change: auto;
 }
 .reveal.is-settled {
   opacity: 1;
-  will-change: auto;
 }
 .reveal [data-stagger] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 16px, 0);
 }
 .reveal [data-stagger].is-settled {
   opacity: 1;
-  will-change: auto;
 }
 
 .shell {

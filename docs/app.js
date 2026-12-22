@@ -331,12 +331,24 @@ function node(tag, text, className) {
   return el;
 }
 
-/* SILKY GPU-ONLY MOTION: TRUE SCROLL-LINKED REVEAL & POINTER SPOTLIGHT */
+/* SILKY GPU-ONLY MOTION: ZERO-FEEDBACK SCROLL-LINKED REVEAL & POINTER SPOTLIGHT */
 const TILT_SELECTOR = ".card, .track-card, .support-card, .finder-card, .hero-emblem";
 let scrollRaf = 0;
+let revealCache = [];
+let cachedDocH = 0;
 
 function smoothstep(t) {
   return t * t * (3 - 2 * t);
+}
+
+function getStaticDocTop(el) {
+  let top = 0;
+  let cur = el;
+  while (cur) {
+    top += cur.offsetTop || 0;
+    cur = cur.offsetParent;
+  }
+  return top;
 }
 
 function tagStaggerTargets() {
@@ -353,87 +365,89 @@ function tagStaggerTargets() {
   }
 }
 
-function applyScrollProgress(el, progress, maxY) {
-  if (progress >= 0.999) {
-    if (!el.classList.contains("is-settled")) {
-      el.classList.add("is-settled");
-      el.style.opacity = "1";
-      el.style.transform = "";
-      el.style.willChange = "auto";
-    }
-    return;
-  }
-  el.classList.remove("is-settled");
-  const y = (1 - progress) * maxY;
-  el.style.opacity = progress.toFixed(3);
-  el.style.transform = "translate3d(0," + y.toFixed(2) + "px,0)";
-  el.style.willChange = "opacity, transform";
-}
-
-function updateScrollReveals() {
-  scrollRaf = 0;
-  const reveals = document.querySelectorAll(".reveal");
-  const staggers = document.querySelectorAll(".reveal [data-stagger]");
-  if (REDUCED) {
-    for (const el of reveals) {
-      el.classList.add("is-settled");
-      el.style.opacity = "1";
-      el.style.transform = "";
-      el.style.willChange = "auto";
-    }
-    for (const el of staggers) {
-      el.classList.add("is-settled");
-      el.style.opacity = "1";
-      el.style.transform = "";
-      el.style.willChange = "auto";
-    }
-    return;
-  }
-
-  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-  const docH = Math.max(
+function measureScrollTargets() {
+  cachedDocH = Math.max(
     document.body.scrollHeight,
     document.documentElement.scrollHeight
   );
-  const scrollBottom = window.scrollY + vh;
-  const bottomDist = docH - scrollBottom;
-  const bottomBoost = Math.max(0, Math.min(1, (64 - bottomDist) / 64));
-
-  for (const el of reveals) {
+  const items = [];
+  for (const el of document.querySelectorAll(".reveal")) {
     if (el.closest(".hero")) {
       applyScrollProgress(el, 1, 0);
       continue;
     }
-    const rect = el.getBoundingClientRect();
-    let raw = (vh * 0.96 - rect.top) / (vh * 0.42);
-    if (bottomBoost > 0 && rect.top < vh * 1.15) {
-      raw = Math.max(raw, bottomBoost);
+    items.push({ el, top: getStaticDocTop(el), maxY: 24, offset: 0 });
+  }
+  let idx = 0;
+  for (const el of document.querySelectorAll(".reveal [data-stagger]")) {
+    if (el.closest(".hero")) {
+      applyScrollProgress(el, 1, 0);
+      continue;
     }
-    const p = smoothstep(Math.max(0, Math.min(1, raw)));
-    applyScrollProgress(el, p, 34);
+    const offset = (idx % 3) * 16;
+    idx += 1;
+    items.push({ el, top: getStaticDocTop(el), maxY: 16, offset });
+  }
+  revealCache = items;
+}
+
+function applyScrollProgress(el, progress, maxY) {
+  const q = progress >= 0.999 ? 1 : progress <= 0.001 ? 0 : Math.round(progress * 500) / 500;
+  if (el._rvP === q) return;
+  el._rvP = q;
+  if (q === 1) {
+    el.classList.add("is-settled");
+    el.style.opacity = "1";
+    el.style.transform = "";
+    return;
+  }
+  el.classList.remove("is-settled");
+  const y = (1 - q) * maxY;
+  el.style.opacity = q === 0 ? "0" : q.toFixed(3);
+  el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+}
+
+function updateScrollReveals(remeasure) {
+  scrollRaf = 0;
+  if (REDUCED) {
+    for (const el of document.querySelectorAll(".reveal, .reveal [data-stagger]")) {
+      el._rvP = 1;
+      el.classList.add("is-settled");
+      el.style.opacity = "1";
+      el.style.transform = "";
+    }
+    return;
   }
 
-  let idx = 0;
-  for (const el of staggers) {
-    if (el.closest(".hero")) {
-      applyScrollProgress(el, 1, 0);
-      continue;
-    }
-    const rect = el.getBoundingClientRect();
-    const offset = (idx % 3) * 18;
-    idx += 1;
-    let raw = (vh * 0.96 - (rect.top + offset)) / (vh * 0.42);
-    if (bottomBoost > 0 && rect.top < vh * 1.15) {
+  if (remeasure === true || !revealCache.length) {
+    measureScrollTargets();
+  }
+
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  const scrollY = window.scrollY || window.pageYOffset || 0;
+  const bottomDist = cachedDocH - (scrollY + vh);
+  const bottomBoost = Math.max(0, Math.min(1, (80 - bottomDist) / 80));
+
+  for (let i = 0; i < revealCache.length; i += 1) {
+    const it = revealCache[i];
+    const relTop = it.top - scrollY;
+    let raw = (vh * 0.96 - (relTop + it.offset)) / (vh * 0.40);
+    if (bottomBoost > 0 && relTop < vh * 1.15) {
       raw = Math.max(raw, bottomBoost);
     }
     const p = smoothstep(Math.max(0, Math.min(1, raw)));
-    applyScrollProgress(el, p, 22);
+    applyScrollProgress(it.el, p, it.maxY);
   }
 }
 
 function scheduleScrollReveal() {
   if (scrollRaf) return;
-  scrollRaf = requestAnimationFrame(updateScrollReveals);
+  scrollRaf = requestAnimationFrame(() => updateScrollReveals(false));
+}
+
+function scheduleResizeReveal() {
+  if (scrollRaf) return;
+  scrollRaf = requestAnimationFrame(() => updateScrollReveals(true));
 }
 
 function resetTilt(el) {
@@ -506,10 +520,19 @@ function animateCount(el, target) {
 
 function initMotion() {
   tagStaggerTargets();
-  updateScrollReveals();
+  updateScrollReveals(true);
   if (!REDUCED) {
     window.addEventListener("scroll", scheduleScrollReveal, { passive: true });
-    window.addEventListener("resize", scheduleScrollReveal, { passive: true });
+    window.addEventListener("resize", scheduleResizeReveal, { passive: true });
+    window.addEventListener("load", scheduleResizeReveal, { passive: true });
+    if (window.ResizeObserver) {
+      let roT = 0;
+      const ro = new ResizeObserver(() => {
+        clearTimeout(roT);
+        roT = setTimeout(scheduleResizeReveal, 80);
+      });
+      ro.observe(document.body);
+    }
   }
   bindPointerSpotlight();
 
@@ -1440,7 +1463,7 @@ Promise.all([
   populateCommentTargets();
   renderCommentsFeed();
   tagStaggerTargets();
-  updateScrollReveals();
+  updateScrollReveals(true);
   loadComments();
 }).catch(() => {
   $("count").textContent = "Catalog unavailable right now. Browse the ARSENAL GitHub repository.";
