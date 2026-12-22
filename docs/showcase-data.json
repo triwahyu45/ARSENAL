@@ -8,15 +8,60 @@
       "poster": "media/arsenal.webp",
       "aspect": "9:16",
       "duration": "0:08",
-      "skills": [
-        "DIRECTOR",
-        "STUDIO",
-        "FORGE",
-        "TITAN"
-      ],
+      "skills": ["DIRECTOR", "STUDIO", "FORGE", "TITAN"],
       "input": "Project assets + 23 skill specs",
       "output": "1080×1920 vertical promo cut",
       "prompt": "Use DIRECTOR + STUDIO to storyboard and render a fast-paced promo reel highlighting our CAD, robotics, and coding skills."
+    },
+    {
+      "id": "swerve_v3",
+      "title": "Differential Swerve CAD",
+      "subtitle": "Real parametric 3D competition drivetrain assembly",
+      "poster": "media/swerve_v3.webp",
+      "aspect": "4:3",
+      "duration": "3D CAD",
+      "skills": ["FORGE", "TITAN"],
+      "input": "Gearbox ratio, bearing & clearance specs",
+      "output": "Interference-checked STEP assembly + ISO render",
+      "prompt": "Use FORGE + TITAN to design a coaxial differential swerve module with bevel-gear clearances and check interference."
+    },
+    {
+      "id": "lks_c1",
+      "title": "LKS STM32 Logic Reel",
+      "subtitle": "Hardware schematic animation + voiceover sync",
+      "video": "media/lks_c1.mp4",
+      "poster": "media/lks_c1.webp",
+      "aspect": "9:16",
+      "duration": "0:07",
+      "skills": ["TITAN", "STUDIO", "SONIC"],
+      "input": "STM32 schematic + competition logic rules",
+      "output": "60fps vertical hardware explainer reel",
+      "prompt": "Use TITAN + STUDIO + SONIC to animate STM32 GPIO/servo logic states with synced captions and voiceover."
+    },
+    {
+      "id": "the_cure",
+      "title": "3D Curved OLED Code MV",
+      "subtitle": "120fps-style syntax-glow kinetic typography MV",
+      "video": "media/the_cure.mp4",
+      "poster": "media/the_cure.webp",
+      "aspect": "9:16",
+      "duration": "0:07",
+      "skills": ["STUDIO", "SONIC"],
+      "input": "Vocal stems + IDE syntax palette",
+      "output": "Beat-locked 3D curved OLED typography MV",
+      "prompt": "Use STUDIO to animate neon syntax-highlighted lyrics inside a curved OLED IDE camera rig synced to vocal beats."
+    },
+    {
+      "id": "aina_kagami",
+      "title": "3D VRoid & VRM Character Rig",
+      "subtitle": "Full 3D exportable VRM turnaround (visual preview only)",
+      "poster": "media/aina_kagami.webp",
+      "aspect": "2:1",
+      "duration": "3D VRM",
+      "skills": ["KAGAMI"],
+      "input": "Character reference + VRoid blendshape rules",
+      "output": "Export-ready 3D VRM character & studio QA sheet",
+      "prompt": "Use KAGAMI to sculpt proportions, tune MToon cel shading, verify SpringBones, and export a Three.js-ready VRM rig."
     },
     {
       "id": "titan",

@@ -421,7 +421,7 @@
   {
     "name": "TITAN",
     "category": "Robotics, CV & RE",
-    "description": "Robotics, Edge CV & Embedded playbook covering STM32 HAL, ESP32/FreeRTOS (Omni FOC, Dual-OLED, NVS, ESP32-CAM), ROS 2, edge CV, Ackermann/Stanley, RPLidar, PID/Nav2/MuJoCo RL, Wokwi CI, Ichibot, and IDLineBot line followers. NOT for APK/BLE RE (xray).",
+    "description": "Robotics, Edge CV & Embedded playbook covering STM32 HAL, ESP32/FreeRTOS (Omni FOC, Dual-OLED, NVS, ESP32-CAM), ROS 2, edge CV, Ackermann/Stanley, RPLidar, PID/Nav2/MuJoCo RL, Wokwi CI, and competition line followers. NOT for APK/BLE RE (xray).",
     "summary": "Design, size, and verify robots and embedded systems.",
     "repo": "https://github.com/triwahyu45/TITAN",
     "skillUrl": "https://github.com/triwahyu45/TITAN/blob/main/SKILL.md",

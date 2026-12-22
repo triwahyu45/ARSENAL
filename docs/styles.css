@@ -628,7 +628,8 @@ pre::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99
   justify-content: center;
   height: clamp(240px, 56dvh, 490px);
 }
-.stage-frame video {
+.stage-frame video,
+.stage-frame img {
   width: 100%; height: 100%;
   max-width: 100%; max-height: 100%;
   min-width: 0; min-height: 0;
@@ -680,7 +681,7 @@ pre::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99
 /* PLAYLIST */
 .playlist {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
   margin-top: 14px;
   align-items: start;
@@ -1136,6 +1137,87 @@ body:has(dialog[open]) { overflow: hidden; }
 .detail-install-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .detail-links { display: flex; flex-wrap: wrap; gap: 15px; font-size: .86rem; padding-top: 4px; }
 
+/* COMMENTS SECTION & PER-SKILL COMMENTS */
+.comments-sec { padding: 50px 0; border-bottom: 1px solid var(--line); }
+.comments-layout {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.comment-form, .comment-feed-wrap {
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.comment-row-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.comment-form label, .comment-feed-head label {
+  display: grid;
+  gap: 6px;
+  font-size: .78rem;
+  color: var(--dim);
+}
+.comment-form input, .comment-form textarea {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 9px 11px;
+  resize: vertical;
+}
+.comment-submit-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.comment-status { color: var(--lime); font-size: .84rem; min-height: 1.2em; }
+.comment-feed-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.comment-gh-all { font: 700 .78rem var(--mono); color: var(--cyan); }
+.comment-feed, .detail-comment-list {
+  display: grid;
+  gap: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.comment-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  padding: 11px 13px;
+  display: grid;
+  gap: 5px;
+}
+.comment-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 700 .72rem var(--mono);
+  color: var(--dim);
+}
+.comment-tag { color: var(--cyan); }
+.comment-item p { font-size: .88rem; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.comment-empty { color: var(--dim); font-size: .88rem; line-height: 1.5; }
+.detail-comments {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
 /* RESPONSIVE */
 @media (max-width: 1220px) {
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1149,7 +1231,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .playlist-item { flex: 0 0 clamp(148px, 22vw, 186px); scroll-snap-align: start; }
 }
 @media (max-width: 900px) {
-  .hero, .theatre, .combo-panel, .support-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero, .theatre, .combo-panel, .support-grid, .comments-layout, .comment-row-top { grid-template-columns: minmax(0, 1fr); }
   .hero { padding: 34px 0 28px; gap: 22px; }
   .stats { gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sound-lounge, .showcase, .builder, .catalog, .quick { padding: 34px 0; }
@@ -1231,7 +1313,10 @@ body:has(dialog[open]) { overflow: hidden; }
   .io-box p { font-size: 1rem; line-height: 1.55; }
   .combo-steps { font-size: 1.02rem; line-height: 1.6; gap: 10px; padding-left: 22px; }
   .quick li p, .privacy, .footer p { font-size: 1rem; line-height: 1.6; }
-  .drawer > p, .drawer ul { font-size: 1.02rem; line-height: 1.62; }
+  .drawer > p, .drawer ul, .comment-item p, .comment-empty, .comment-status { font-size: 1rem; line-height: 1.58; }
+  .comment-form label, .comment-feed-head label { font-size: .92rem; }
+  .comment-form input, .comment-form textarea { font-size: 1rem; min-height: 44px; }
+  .comment-item-top, .comment-gh-all { font-size: .8125rem; }
   .prompt-card p { font-size: .94rem; line-height: 1.62; overflow-wrap: anywhere; }
 
   /* BUTTONS, PILLS, CHIPS, INPUTS (0.92-0.98rem, >=44px TAP) */

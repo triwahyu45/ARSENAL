@@ -64,7 +64,7 @@
       </div>
       <dl class="stats" aria-label="Suite highlights">
         <div><dt data-i18n="statFlagships">Flagships</dt><dd data-count="23">23</dd></div>
-        <div><dt data-i18n="statDemos">Demos</dt><dd data-count="8">8</dd></div>
+        <div><dt data-i18n="statDemos">Demos</dt><dd data-count="12">12</dd></div>
         <div><dt data-i18n="statTracks">Tracks</dt><dd data-count="37">37</dd></div>
         <div><dt data-i18n="statLicense">License</dt><dd class="accent-amber">MIT</dd></div>
       </dl>
@@ -197,6 +197,7 @@
     <div class="theatre">
       <div class="stage-frame">
         <video id="stage-video" muted loop playsinline controls preload="metadata"></video>
+        <img id="stage-image" alt="" hidden>
         <span id="stage-aspect" class="stage-badge">9:16</span>
       </div>
       <div class="stage-meta">
@@ -281,6 +282,45 @@
     <div id="filters" class="filters" aria-label="Filter by category"></div>
     <p id="count" class="count" aria-live="polite">Loading skills…</p>
     <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="comments" class="comments-sec reveal" aria-labelledby="comments-title">
+    <div class="section-head">
+      <div>
+        <p class="label label-cyan" data-decrypt="view" data-i18n="comLabel">COMMUNITY COMMENTS</p>
+        <h2 id="comments-title" data-decrypt="view" data-i18n="comTitle">Leave a comment or skill review</h2>
+      </div>
+      <p class="hint" data-i18n="comHint">Comment on the overall showcase or pick any specific skill below.</p>
+    </div>
+    <div class="comments-layout">
+      <form id="comment-form" class="comment-form" autocomplete="off">
+        <div class="comment-row-top">
+          <label><span data-i18n="comTargetLbl">Topic / Skill</span>
+            <select id="comment-skill"></select>
+          </label>
+          <label><span data-i18n="comNameLbl">Name (optional)</span>
+            <input id="comment-author" type="text" maxlength="40" placeholder="Your name">
+          </label>
+        </div>
+        <label class="comment-msg-lbl"><span data-i18n="comBodyLbl">Your Comment</span>
+          <textarea id="comment-text" rows="3" maxlength="500" placeholder="Share feedback, requests, or thoughts on any skill..." required></textarea>
+        </label>
+        <div class="comment-submit-row">
+          <button id="comment-submit-btn" class="btn primary" type="submit" data-i18n="comSubmit">💬 Post Comment on GitHub ↗</button>
+          <a class="btn ghost-support" href="https://sociabuzz.com/triwahyu45/tribe" target="_blank" rel="noopener" data-i18n="comAlt">Or quick note via SociaBuzz ↗</a>
+        </div>
+        <p id="comment-status" class="comment-status" aria-live="polite"></p>
+      </form>
+      <div class="comment-feed-wrap">
+        <div class="comment-feed-head">
+          <label><span data-i18n="comFilterLbl">Filter</span>
+            <select id="comment-filter"></select>
+          </label>
+          <a class="comment-gh-all" href="https://github.com/triwahyu45/ARSENAL/issues?q=label%3Acomment" target="_blank" rel="noopener" data-i18n="comViewAll">All threads on GitHub ↗</a>
+        </div>
+        <div id="comment-feed" class="comment-feed"></div>
+      </div>
+    </div>
   </section>
 
   <section id="start" class="quick reveal" aria-labelledby="start-title">
@@ -395,6 +435,14 @@
       <button id="copy-detail" class="btn primary tiny-btn" type="button" data-i18n="copySkillInstall">Copy Skill Install</button>
     </div>
     <pre><code id="detail-command"></code></pre>
+
+    <div class="detail-comments">
+      <div class="prompt-head">
+        <span class="mini-label" id="detail-com-head" data-i18n="detailComHead">SKILL COMMENTS</span>
+        <button id="detail-open-com" class="btn tiny-btn neon-cyan" type="button" data-i18n="detailComBtn">💬 Write Comment ↗</button>
+      </div>
+      <div id="detail-comment-list" class="detail-comment-list"></div>
+    </div>
 
     <nav class="detail-links" aria-label="Skill links">
       <a id="detail-repo" target="_blank" rel="noopener">GitHub Repo ↗</a>

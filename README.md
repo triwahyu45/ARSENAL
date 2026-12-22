@@ -160,7 +160,7 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 | **[`STACK`](https://github.com/triwahyu45/STACK)** | OSS Alternatives | Free open-source SaaS replacements, MCP connectors, local scraping stack, & No-MCP `CLI-Anything` harnesses | Varies per OSS stack |
 | **[`STUDIO`](https://github.com/triwahyu45/STUDIO)** | Video Studio | Talking-head auto-editor, 24+ 2D/2.5D mograph, 19+ 3D styles, pure-web Mobile OS MV replication kit, Remotion shorts, `rea-video` (`VIDEO.md`) shot forensics | Python 3.10+, FFmpeg, Node 18+, Playwright, `rea-video` |
 | **[`SWEEP`](https://github.com/triwahyu45/SWEEP)** | Windows Forensics | Live lag forensics (RAM/Commit/CPU/GPU), sparse-aware storage X-ray, safe tiered cache/bloat cleanup, full-SHA-256 dedup, & Explorer Quick Access repair | Windows 10/11, Python 3.10+ (stdlib), PowerShell |
-| **[`TITAN`](https://github.com/triwahyu45/TITAN)** | Robotics & CV | ROS 2/NUC, edge CV, ESP32/STM32 FreeRTOS/HAL, omni/swerve, Ichibot/LQR control, & MuJoCo/web sim physics | PlatformIO/Arduino, Python CV/RL, ROS 2 |
+| **[`TITAN`](https://github.com/triwahyu45/TITAN)** | Robotics & CV | ROS 2/NUC, edge CV, ESP32/STM32 FreeRTOS/HAL, omni/swerve, line follower LQR control, & MuJoCo/web sim physics | PlatformIO/Arduino, Python CV/RL, ROS 2 |
 | **[`WARP`](https://github.com/triwahyu45/WARP)** | Low-Latency Stream | 60 FPS GPU Windows RDP over Tailscale & Moonlight + Sunshine/VibeShine host/Wi-Fi/kernel tuning | Windows 10/11, Tailscale, Sunshine |
 | **[`XRAY`](https://github.com/triwahyu45/XRAY)** | Reverse Eng | Evidence-first APK (`jadx`/`apktool`), Frida SSL unpinning, BLE L1 roundtrips, binary firmware mapping, & REA forensics | JADX, apktool, Frida, ADB, `rea` MCP |
 

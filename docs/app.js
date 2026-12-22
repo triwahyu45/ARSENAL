@@ -48,6 +48,15 @@ const I18N = {
     supBtnSaweria: "Support on Saweria ↗",
     supStar: "⭐ Star on GitHub", supFeedback: "💬 Leave Kind Feedback / Bug Report",
     tryAgent: "TRY ASKING YOUR AGENT", includedTools: "Included tools and materials", copySkillInstall: "Copy Skill Install",
+    comLabel: "COMMUNITY COMMENTS", comTitle: "Leave a comment or skill review",
+    comHint: "Comment on the overall showcase or pick any specific skill below.",
+    comTargetLbl: "Topic / Skill", comNameLbl: "Name (optional)", comBodyLbl: "Your Comment",
+    comNamePlaceholder: "Your name", comTextPlaceholder: "Share thoughts or skill feedback...",
+    comSubmit: "💬 Post Comment on GitHub ↗", comAlt: "Or quick note via SociaBuzz ↗",
+    comFilterLbl: "Filter", comViewAll: "All threads on GitHub ↗",
+    comGeneral: "Showcase General (All)", comEmpty: "No comments yet — be the first to comment!",
+    comSavedMsg: "GitHub comment form opened! Saved a local preview for your session.",
+    detailComHead: "COMMENTS ON THIS SKILL", detailComBtn: "💬 Write Comment ↗",
     copied: "Copied ✓",
     countTpl: (m, t, d) => m ? m + " of " + t + " skills" + (d ? " with demo video" : "") : "No matching skills. Try another search or clear filters.",
   },
@@ -92,6 +101,15 @@ const I18N = {
     supBtnSaweria: "Dukung lewat Saweria ↗",
     supStar: "⭐ Beri Bintang di GitHub", supFeedback: "💬 Kirim Feedback / Laporan Bug",
     tryAgent: "COBA TANYA KE AGENTMU", includedTools: "Alat dan materi di dalamnya", copySkillInstall: "Salin Install Skill",
+    comLabel: "KOLOM KOMENTAR", comTitle: "Kirim komentar atau ulasan skill",
+    comHint: "Bisa komen soal web showcase secara umum atau pilih masing-masing skill.",
+    comTargetLbl: "Untuk / Skill", comNameLbl: "Nama (opsional)", comBodyLbl: "Isi Komentar",
+    comNamePlaceholder: "Namamu", comTextPlaceholder: "Tulis masukan atau pengalaman pakai skill...",
+    comSubmit: "💬 Kirim Komentar via GitHub ↗", comAlt: "Atau pesan cepat via SociaBuzz ↗",
+    comFilterLbl: "Filter", comViewAll: "Semua diskusi di GitHub ↗",
+    comGeneral: "Showcase Umum (Semua)", comEmpty: "Belum ada komentar di sini — jadilah yang pertama!",
+    comSavedMsg: "Halaman kirim komentar GitHub dibuka! Pratinjau tersimpan di sesimu.",
+    detailComHead: "KOMENTAR UNTUK SKILL INI", detailComBtn: "💬 Tulis Komentar ↗",
     copied: "Tersalin ✓",
     countTpl: (m, t, d) => m ? m + " dari " + t + " skill" + (d ? " dengan video demo" : "") : "Tidak ada skill yang cocok. Coba kata kunci atau filter lain.",
   }
@@ -129,6 +147,8 @@ function applyLang(lang) {
   }
   $("search").placeholder = dict.searchPlaceholder;
   if ($("queue-search")) $("queue-search").placeholder = dict.searchTracks;
+  if ($("comment-author")) $("comment-author").placeholder = dict.comNamePlaceholder;
+  if ($("comment-text")) $("comment-text").placeholder = dict.comTextPlaceholder;
   if ($("audio-cue")) $("audio-cue").textContent = dict.audioCue;
   $("lang-toggle").textContent = state.lang === "id" ? "ID · EN" : "EN · ID";
   $("lang-toggle").title = state.lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
@@ -137,7 +157,12 @@ function applyLang(lang) {
     renderTracks();
     renderQueueList();
   }
-  if (state.skills.length) renderCards();
+  if (state.skills.length) {
+    renderCards();
+    populateCommentTargets();
+    renderCommentsFeed();
+    if (state.detail) renderSkillComments(state.detail.name);
+  }
   try { localStorage.setItem("arsenal_lang", state.lang); } catch {}
 }
 
@@ -838,6 +863,7 @@ function openSkill(skill, triggerEl) {
   $("detail-doc").href = skill.skillUrl;
   $("detail-shell").value = activeShell();
   renderCommands();
+  renderSkillComments(skill.name);
   if (!dialog.open) dialog.showModal();
   $("close-detail").focus();
 }
@@ -857,13 +883,26 @@ function showClip(index, autoplay) {
   state.clipIndex = ((index % len) + len) % len;
   const clip = state.showcase[state.clipIndex];
   const video = $("stage-video");
+  const img = $("stage-image");
   video.pause();
-  video.poster = clip.poster;
-  if (video.getAttribute("src") !== clip.video) {
-    video.src = clip.video;
-    video.load();
+  if (clip.video) {
+    if (img) img.hidden = true;
+    video.hidden = false;
+    video.poster = clip.poster;
+    if (video.getAttribute("src") !== clip.video) {
+      video.src = clip.video;
+      video.load();
+    }
+    if (autoplay) video.play().catch(() => {});
+  } else {
+    video.removeAttribute("src");
+    video.hidden = true;
+    if (img) {
+      img.hidden = false;
+      img.src = clip.poster;
+      img.alt = clip.title;
+    }
   }
-  if (autoplay) video.play().catch(() => {});
   $("stage-aspect").textContent = clip.aspect;
   $("stage-subtitle").textContent = clip.subtitle;
   $("stage-title").textContent = clip.title;
@@ -1052,6 +1091,106 @@ wireCopy($("copy-detail-prompt"), $("detail-prompt"));
 wireCopy($("copy-combo-prompt"), $("combo-prompt"));
 wireCopy($("copy-combo-install"), $("combo-command"));
 $("lang-toggle").addEventListener("click", () => applyLang(state.lang === "id" ? "en" : "id"));
+
+/* COMMUNITY & PER-SKILL COMMENTS (GITHUB ISSUES + LOCAL PREVIEW) */
+let ghComments = [];
+function getLocalComments() {
+  try {
+    const raw = localStorage.getItem("arsenal_comments_preview");
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+function saveLocalComment(entry) {
+  try {
+    const list = getLocalComments();
+    list.unshift(entry);
+    localStorage.setItem("arsenal_comments_preview", JSON.stringify(list.slice(0, 20)));
+  } catch {}
+}
+function buildCommentItems(targetFilter) {
+  const all = [...getLocalComments(), ...ghComments];
+  return all.filter((c) => !targetFilter || targetFilter === "ALL" || c.target === targetFilter);
+}
+function renderCommentNodes(container, list) {
+  if (!container) return;
+  if (!list.length) {
+    container.replaceChildren(node("p", I18N[state.lang].comEmpty, "comment-empty"));
+    return;
+  }
+  container.replaceChildren(...list.slice(0, 25).map((c) => {
+    const card = node("div", "", "comment-item");
+    const top = node("div", "", "comment-item-top");
+    top.append(node("span", c.author || "Visitor"), node("span", c.target === "GENERAL" ? "SHOWCASE" : c.target, "comment-tag"));
+    card.append(top, node("p", c.body));
+    return card;
+  }));
+}
+function populateCommentTargets() {
+  const sel = $("comment-skill");
+  const flt = $("comment-filter");
+  if (!sel || !flt) return;
+  const prevSel = sel.value || "GENERAL";
+  const prevFlt = flt.value || "ALL";
+  const dict = I18N[state.lang];
+  const opts = [{ v: "GENERAL", t: dict.comGeneral }, ...state.skills.map((s) => ({ v: s.name, t: s.name }))];
+  sel.replaceChildren(...opts.map((o) => { const op = node("option", o.t); op.value = o.v; return op; }));
+  flt.replaceChildren(...[{ v: "ALL", t: dict.comGeneral }, { v: "GENERAL", t: "Showcase Only" }, ...state.skills.map((s) => ({ v: s.name, t: s.name }))].map((o) => {
+    const op = node("option", o.t); op.value = o.v; return op;
+  }));
+  sel.value = prevSel;
+  flt.value = prevFlt;
+}
+function renderCommentsFeed() {
+  const flt = $("comment-filter")?.value || "ALL";
+  renderCommentNodes($("comment-feed"), buildCommentItems(flt));
+}
+function renderSkillComments(skillName) {
+  renderCommentNodes($("detail-comment-list"), buildCommentItems(skillName));
+}
+async function loadComments() {
+  try {
+    const r = await fetch("https://api.github.com/repos/triwahyu45/ARSENAL/issues?labels=comment&state=all&per_page=40");
+    if (!r.ok) return;
+    const issues = await r.json();
+    const skillSet = new Set(state.skills.map((s) => s.name));
+    ghComments = (Array.isArray(issues) ? issues : []).map((iss) => {
+      const m = String(iss.title || "").match(/^\[Comment\]\[([^\]]+)\]/i);
+      const fromTitle = m ? m[1].toUpperCase() : "";
+      const fromLabel = (iss.labels || []).map((l) => String(l.name || "").toUpperCase()).find((n) => skillSet.has(n));
+      const target = skillSet.has(fromTitle) ? fromTitle : (fromLabel || "GENERAL");
+      return { author: iss.user?.login ? "@" + iss.user.login : "GitHub User", target, body: String(iss.body || iss.title || "").slice(0, 400) };
+    });
+    renderCommentsFeed();
+    if (state.detail) renderSkillComments(state.detail.name);
+  } catch {}
+}
+$("comment-filter")?.addEventListener("change", renderCommentsFeed);
+$("comment-form")?.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const target = $("comment-skill").value || "GENERAL";
+  const author = ($("comment-author").value || "").trim() || "Visitor";
+  const body = ($("comment-text").value || "").trim();
+  if (!body) return;
+  saveLocalComment({ target, author, body });
+  $("comment-text").value = "";
+  $("comment-status").textContent = I18N[state.lang].comSavedMsg;
+  renderCommentsFeed();
+  if (state.detail) renderSkillComments(state.detail.name);
+  const ghUrl = "https://github.com/triwahyu45/ARSENAL/issues/new?labels=comment&title="
+    + encodeURIComponent("[Comment][" + target + "] " + body.slice(0, 64))
+    + "&body=" + encodeURIComponent("From: " + author + "\nTarget: " + target + "\n\n" + body);
+  window.open(ghUrl, "_blank", "noopener");
+});
+$("detail-open-com")?.addEventListener("click", () => {
+  const target = state.detail ? state.detail.name : "GENERAL";
+  dialog.close();
+  if ($("comment-skill")) $("comment-skill").value = target;
+  if ($("comment-filter")) $("comment-filter").value = target;
+  renderCommentsFeed();
+  $("comments")?.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+  $("comment-text")?.focus();
+});
+
 applyLang(detectLang());
 initMotion();
 renderCommands();
@@ -1077,6 +1216,9 @@ Promise.all([
   showClip(0, false);
   renderMissions();
   renderCards();
+  populateCommentTargets();
+  renderCommentsFeed();
+  loadComments();
 }).catch(() => {
   $("count").textContent = "Catalog unavailable right now. Browse the ARSENAL GitHub repository.";
 });
