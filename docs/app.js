@@ -59,6 +59,16 @@ const I18N = {
     detailComHead: "COMMENTS ON THIS SKILL", detailComBtn: "💬 Write Comment ↗",
     copied: "Copied ✓",
     countTpl: (m, t, d) => m ? m + " of " + t + " skills" + (d ? " with demo video" : "") : "No matching skills. Try another search or clear filters.",
+    finderLabel: "QUICK SKILL FINDER",
+    finderTitle: "What do you want to make?",
+    finderHint: "Tap a goal below to filter the exact matching skills in the catalog.",
+    finderClear: "Show all 23",
+    finderActiveTpl: (label, n) => "Showing " + n + " skills for: " + label,
+    dirLabel: "COMPLETE INDEX",
+    dirTitle: "All 23 skills by category",
+    dirHint: "Scan every skill at a glance. Click any row to open its full drawer & install command.",
+    dirDemo: "▶ Demo",
+    dirCountTpl: (n) => n + (n === 1 ? " skill" : " skills"),
   },
   id: {
     navDemos: "Demo", navAudio: "Audio", navStacks: "Kombo", navSkills: "Skill", navSupport: "Dukung",
@@ -112,7 +122,103 @@ const I18N = {
     detailComHead: "KOMENTAR UNTUK SKILL INI", detailComBtn: "💬 Tulis Komentar ↗",
     copied: "Tersalin ✓",
     countTpl: (m, t, d) => m ? m + " dari " + t + " skill" + (d ? " dengan video demo" : "") : "Tidak ada skill yang cocok. Coba kata kunci atau filter lain.",
+    finderLabel: "PENCARI SKILL CEPAT",
+    finderTitle: "Mau bikin apa?",
+    finderHint: "Ketuk tujuan di bawah untuk langsung menyaring skill yang pas di katalog.",
+    finderClear: "Tampilkan semua 23",
+    finderActiveTpl: (label, n) => "Menampilkan " + n + " skill untuk: " + label,
+    dirLabel: "INDEKS LENGKAP",
+    dirTitle: "Daftar 23 skill per kategori",
+    dirHint: "Lihat semua skill sekilas. Klik baris mana saja untuk buka detail & perintah install.",
+    dirDemo: "▶ Demo",
+    dirCountTpl: (n) => n + " skill",
   }
+};
+
+const FINDER_GROUPS = [
+  {
+    id: "video",
+    icon: "🎬",
+    accent: "#ccff00",
+    skills: ["DIRECTOR", "STUDIO", "SAMURAI", "LENS"],
+    en: { title: "Edit & Make Videos", desc: "Storyboards, kinetic reels, deterministic MP4 & AI hybrid cinema." },
+    id: { title: "Edit / Bikin Video", desc: "Storyboard, reel kinetik, render MP4 presisi & sinema hybrid AI." },
+  },
+  {
+    id: "photo",
+    icon: "📸",
+    accent: "#00f0ff",
+    skills: ["PRISM", "LENS", "ATELIER"],
+    en: { title: "Photo & Anti-Slop Images", desc: "Optical image prompts, keyframe-first shots & Blender softbox renders." },
+    id: { title: "Foto & Gambar Anti-Slop", desc: "Prompt gambar optik anti-slop, keyframe sinematik & render softbox 3D." },
+  },
+  {
+    id: "web3d",
+    icon: "🌐",
+    accent: "#a78bfa",
+    skills: ["PRISM", "KURA", "KAGAMI"],
+    en: { title: "Web UI/UX & Interactive 3D", desc: "Modern interfaces, optimized CC0 3D props & VRoid/VRM character rigs." },
+    id: { title: "UI/UX Web & 3D", desc: "Desain web modern, aset properti 3D ringan & rig karakter VRoid/VRM." },
+  },
+  {
+    id: "writing",
+    icon: "✍️",
+    accent: "#ff7a18",
+    skills: ["SCRIBE", "SIGNAL", "KITSUNE"],
+    en: { title: "Writing, Hooks & Unslop", desc: "Humanized scripts, 0-2s hooks, YouTube packaging & safe IG ops." },
+    id: { title: "Tulisan, Hook & Unslop", desc: "Skrip natural anti-slop, hook 0-2 detik, audit YT & ops IG aman." },
+  },
+  {
+    id: "audio",
+    icon: "🎧",
+    accent: "#ffd166",
+    skills: ["SONIC", "ECHO"],
+    en: { title: "Audio, Music & SFX", desc: "Voiceovers, SFX spotting, loudness polish & royalty-free music." },
+    id: { title: "Audio, Musik & SFX", desc: "Voiceover, efek suara, mixing rapi & cari musik bebas royalti." },
+  },
+  {
+    id: "robotics",
+    icon: "🤖",
+    accent: "#6ee7b7",
+    skills: ["TITAN", "FORGE", "XRAY"],
+    en: { title: "Robotics, Embedded & CAD", desc: "Drivetrain math, STM32/ESP32, parametric CAD & authorized BLE/FW RE." },
+    id: { title: "Robotika, Embedded & CAD", desc: "Hitung motor/firmware, desain CAD parametrik & analisis BLE/firmware." },
+  },
+  {
+    id: "ops",
+    icon: "🛡️",
+    accent: "#38bdf8",
+    wide: true,
+    skills: ["AEGIS", "PILOT", "SWEEP", "WARP", "RAZOR", "STACK", "NOVA"],
+    en: { title: "Security, PC Cleanup & Token Saving", desc: "SAST/CI checks, workspace handoffs, disk cleanup, low-latency RDP, lean tokens, free OSS picks & cloud GPU planning." },
+    id: { title: "Keamanan, PC & Hemat Token", desc: "Audit keamanan/CI, rapikan repo, bersihkan disk PC, optimasi RDP, hemat token, alternatif OSS gratis & rencana GPU cloud." },
+  },
+];
+
+const DIR_SUMMARY_ID = {
+  DIRECTOR: "Rencanakan shot, storyboard 11 blok & timing edit video.",
+  SAMURAI: "Validasi scene_spec.json & render MP4 deterministik.",
+  STUDIO: "Buat video kinetik, MV sinkron beat & edit talking-head.",
+  LENS: "Forensik klip, prompt keyframe hemat kredit & loop mulus.",
+  SONIC: "Voiceover TTS, efek suara SFX, ducking & normalisasi audio.",
+  ECHO: "Cari musik bebas royalti lengkap dengan lisensi & CREDITS.txt.",
+  SCRIBE: "Tulis hook 0-2 detik, skrip natural & copywriting anti-slop.",
+  KITSUNE: "Audit profil Instagram /100 & alur balas pesan aman.",
+  SIGNAL: "Skor hook/judul YouTube, potong jeda & analisis retensi.",
+  PRISM: "Bangun UI/UX web, gerak GSAP/Three.js & prompt gambar anti-slop.",
+  ATELIER: "Render 3D PBR softbox & animasi exploded di Blender headless.",
+  KURA: "Koleksi aset properti 3D CC0 ringan & optimasi GLB.",
+  KAGAMI: "Buat avatar VRoid & periksa rig VRM untuk web/VTuber.",
+  FORGE: "Desain CAD parametrik (STEP/STL) & cek interferensi/DFM.",
+  TITAN: "Hitung motor/baterai robot, firmware STM32/ESP32 & ROS 2.",
+  XRAY: "Dokumentasi analisis APK, firmware & paket BLE berizin.",
+  NOVA: "Estimasi VRAM & rencana offload GPU cloud Colab/Kaggle.",
+  PILOT: "Rapikan repo, jaga handoff sesi & audit sebelum push.",
+  WARP: "Optimasi latensi RDP & streaming Moonlight/Sunshine 60fps.",
+  STACK: "Cari alternatif OSS gratis lokal & bandingkan lisensi.",
+  RAZOR: "Pangkas pemborosan token & konteks agent tetap akurat.",
+  AEGIS: "Jalankan tes, scan secret, SAST & hardening CI/CD.",
+  SWEEP: "Audit ruang disk, file duplikat & performa Windows aman.",
 };
 
 function detectLang() {
@@ -140,9 +246,6 @@ function applyLang(lang) {
     const key = el.dataset.i18n;
     if (dict[key]) {
       el.textContent = dict[key];
-      if (!REDUCED && el.dataset.wordRevealed === "1") {
-        animateWordReveal(el, true);
-      }
     }
   }
   $("search").placeholder = dict.searchPlaceholder;
@@ -158,11 +261,14 @@ function applyLang(lang) {
     renderQueueList();
   }
   if (state.skills.length) {
+    renderFinder();
+    renderDirectory();
     renderCards();
     populateCommentTargets();
     renderCommentsFeed();
     if (state.detail) renderSkillComments(state.detail.name);
   }
+  scheduleScrollReveal();
   try { localStorage.setItem("arsenal_lang", state.lang); } catch {}
 }
 
@@ -190,6 +296,7 @@ const state = {
   clipIndex: 0,
   missionId: "video",
   category: "All",
+  finderId: null,
   demoOnly: false,
   mode: "windows",
   detail: null,
@@ -212,101 +319,109 @@ function node(tag, text, className) {
   return el;
 }
 
-/* SILKY GPU-ONLY MOTION: SCROLL REVEAL, WORD REVEAL & POINTER SPOTLIGHT */
-const TILT_SELECTOR = ".card, .track-card, .support-card, .hero-emblem";
-const WORD_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+/* SILKY GPU-ONLY MOTION: TRUE SCROLL-LINKED REVEAL & POINTER SPOTLIGHT */
+const TILT_SELECTOR = ".card, .track-card, .support-card, .finder-card, .hero-emblem";
+let scrollRaf = 0;
 
-function wrapWords(el) {
-  if (el.children.length > 0 && !el.querySelector(".reveal-word")) return null;
-  const text = el.textContent;
-  if (!text || !text.trim()) return null;
-  const frag = document.createDocumentFragment();
-  const words = [];
-  for (const part of text.split(/(\s+)/)) {
-    if (!part) continue;
-    if (/^\s+$/.test(part)) {
-      frag.append(part);
-    } else {
-      const span = document.createElement("span");
-      span.className = "reveal-word";
-      span.textContent = part;
-      span.style.display = "inline-block";
-      span.style.willChange = "transform, opacity";
-      frag.append(span);
-      words.push(span);
-    }
+function smoothstep(t) {
+  return t * t * (3 - 2 * t);
+}
+
+function tagStaggerTargets() {
+  for (const el of document.querySelectorAll(
+    ".reveal:not(.hero .reveal) .support-card, " +
+    ".reveal:not(.hero .reveal) .finder-card, " +
+    ".reveal:not(.hero .reveal) .quick li, " +
+    ".reveal:not(.hero .reveal) .theatre, " +
+    ".reveal:not(.hero .reveal) .combo-panel, " +
+    ".reveal:not(.hero .reveal) .comments-layout, " +
+    ".reveal:not(.hero .reveal) .dir-group"
+  )) {
+    el.setAttribute("data-stagger", "1");
   }
-  if (!words.length) return null;
-  el.replaceChildren(frag);
-  return words;
 }
 
-function animateWordReveal(el, fast = false) {
-  if (REDUCED) return;
-  const words = el.querySelectorAll(".reveal-word").length
-    ? Array.from(el.querySelectorAll(".reveal-word"))
-    : wrapWords(el);
-  if (!words || !words.length) return;
-  el.dataset.wordRevealed = "1";
-  const dur = fast ? 420 : 900;
-  const step = fast ? 34 : 78;
-  const baseDelay = fast ? 0 : 180;
-  const maxDelay = fast ? 220 : 760;
-  const y = fast ? 10 : 18;
-  words.forEach((w, idx) => {
-    const delay = baseDelay + Math.min(idx * step, maxDelay);
-    w.classList.remove("word-in");
-    if (typeof w.animate === "function") {
-      w.style.opacity = "0";
-      w.style.transform = "translate3d(0," + y + "px,0)";
-      const anim = w.animate(
-        [
-          { opacity: 0, transform: "translate3d(0," + y + "px,0)" },
-          { opacity: 1, transform: "translate3d(0,0,0)" },
-        ],
-        { duration: dur, delay, easing: WORD_EASE, fill: "forwards" }
-      );
-      anim.onfinish = () => {
-        w.style.opacity = "";
-        w.style.transform = "";
-        w.style.willChange = "";
-        w.classList.add("word-in");
-        anim.cancel();
-      };
-    } else {
-      w.style.opacity = "1";
-      w.style.transform = "translate3d(0,0,0)";
-      w.style.willChange = "";
-      w.classList.add("word-in");
+function applyScrollProgress(el, progress, maxY) {
+  if (progress >= 0.999) {
+    if (!el.classList.contains("is-settled")) {
+      el.classList.add("is-settled");
+      el.style.opacity = "1";
+      el.style.transform = "";
+      el.style.willChange = "auto";
     }
-  });
+    return;
+  }
+  el.classList.remove("is-settled");
+  const y = (1 - progress) * maxY;
+  el.style.opacity = progress.toFixed(3);
+  el.style.transform = "translate3d(0," + y.toFixed(2) + "px,0)";
+  el.style.willChange = "opacity, transform";
 }
 
-function pulseWordHover(el) {
-  if (REDUCED || el.dataset.wordHovering === "1") return;
-  const words = el.querySelectorAll(".reveal-word");
-  const targets = words.length ? words : [el];
-  el.dataset.wordHovering = "1";
-  let done = 0;
-  targets.forEach((t, idx) => {
-    if (typeof t.animate !== "function") {
-      done += 1;
-      return;
+function updateScrollReveals() {
+  scrollRaf = 0;
+  const reveals = document.querySelectorAll(".reveal");
+  const staggers = document.querySelectorAll(".reveal [data-stagger]");
+  if (REDUCED) {
+    for (const el of reveals) {
+      el.classList.add("is-settled");
+      el.style.opacity = "1";
+      el.style.transform = "";
+      el.style.willChange = "auto";
     }
-    const anim = t.animate(
-      [
-        { opacity: 1, transform: "translate3d(0,0,0)" },
-        { opacity: 0.72, transform: "translate3d(0,-2px,0)" },
-        { opacity: 1, transform: "translate3d(0,0,0)" },
-      ],
-      { duration: 300, delay: Math.min(idx * 18, 120), easing: WORD_EASE }
-    );
-    anim.onfinish = () => {
-      done += 1;
-      if (done >= targets.length) el.dataset.wordHovering = "0";
-    };
-  });
-  setTimeout(() => { el.dataset.wordHovering = "0"; }, 500);
+    for (const el of staggers) {
+      el.classList.add("is-settled");
+      el.style.opacity = "1";
+      el.style.transform = "";
+      el.style.willChange = "auto";
+    }
+    return;
+  }
+
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  const docH = Math.max(
+    document.body.scrollHeight,
+    document.documentElement.scrollHeight
+  );
+  const scrollBottom = window.scrollY + vh;
+  const bottomDist = docH - scrollBottom;
+  const bottomBoost = Math.max(0, Math.min(1, (64 - bottomDist) / 64));
+
+  for (const el of reveals) {
+    if (el.closest(".hero")) {
+      applyScrollProgress(el, 1, 0);
+      continue;
+    }
+    const rect = el.getBoundingClientRect();
+    let raw = (vh * 0.96 - rect.top) / (vh * 0.42);
+    if (bottomBoost > 0 && rect.top < vh * 1.15) {
+      raw = Math.max(raw, bottomBoost);
+    }
+    const p = smoothstep(Math.max(0, Math.min(1, raw)));
+    applyScrollProgress(el, p, 34);
+  }
+
+  let idx = 0;
+  for (const el of staggers) {
+    if (el.closest(".hero")) {
+      applyScrollProgress(el, 1, 0);
+      continue;
+    }
+    const rect = el.getBoundingClientRect();
+    const offset = (idx % 3) * 18;
+    idx += 1;
+    let raw = (vh * 0.96 - (rect.top + offset)) / (vh * 0.42);
+    if (bottomBoost > 0 && rect.top < vh * 1.15) {
+      raw = Math.max(raw, bottomBoost);
+    }
+    const p = smoothstep(Math.max(0, Math.min(1, raw)));
+    applyScrollProgress(el, p, 22);
+  }
+}
+
+function scheduleScrollReveal() {
+  if (scrollRaf) return;
+  scrollRaf = requestAnimationFrame(updateScrollReveals);
 }
 
 function resetTilt(el) {
@@ -359,88 +474,37 @@ function bindPointerSpotlight() {
   window.addEventListener("blur", clearActive, { passive: true });
 }
 
+function animateCount(el, target) {
+  if (!el || !Number.isFinite(target)) return;
+  el.dataset.count = String(target);
+  if (REDUCED) {
+    el.textContent = String(target);
+    return;
+  }
+  const start = performance.now();
+  const dur = 520;
+  const tick = (now) => {
+    const t = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = String(t < 1 ? Math.round(target * eased) : target);
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
 function initMotion() {
-  // Staggered scroll-reveal sections: start empty on scroll-in, then rise & fade in smoothly
-  const reveals = document.querySelectorAll(".reveal");
-  if (REDUCED || !("IntersectionObserver" in window)) {
-    for (const el of reveals) el.classList.add("is-visible", "in-view");
-  } else {
-    const heroReveals = document.querySelectorAll(".hero .reveal");
-    setTimeout(() => {
-      for (const el of heroReveals) el.classList.add("is-visible", "in-view");
-    }, 120);
-
-    const ro = new IntersectionObserver((entries) => {
-      let batchIdx = 0;
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        const el = e.target;
-        if (el.closest(".hero")) { ro.unobserve(el); continue; }
-        const delay = 140 + Math.min(batchIdx * 120, 360);
-        batchIdx += 1;
-        setTimeout(() => {
-          el.classList.add("is-visible", "in-view");
-        }, delay);
-        ro.unobserve(el);
-      }
-    }, { threshold: 0.01, rootMargin: "0px 0px -12% 0px" });
-    for (const el of reveals) {
-      if (!el.closest(".hero")) ro.observe(el);
-    }
+  tagStaggerTargets();
+  updateScrollReveals();
+  if (!REDUCED) {
+    window.addEventListener("scroll", scheduleScrollReveal, { passive: true });
+    window.addEventListener("resize", scheduleScrollReveal, { passive: true });
   }
-
-  // Slow cinematic word-reveal: pre-hide below-the-fold text so it enters empty, then glides in word by word
-  const viewWordEls = document.querySelectorAll("[data-reveal-words], [data-decrypt='view'], [data-decrypt='both']");
-  if (!REDUCED && "IntersectionObserver" in window) {
-    for (const el of viewWordEls) {
-      if (el.closest(".hero") || el.closest("header")) continue;
-      const pre = wrapWords(el);
-      if (pre) {
-        for (const w of pre) {
-          w.style.opacity = "0";
-          w.style.transform = "translate3d(0,18px,0)";
-        }
-      }
-    }
-    const wo = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        animateWordReveal(e.target, false);
-        wo.unobserve(e.target);
-      }
-    }, { threshold: 0.01, rootMargin: "0px 0px -14% 0px" });
-    for (const el of viewWordEls) {
-      if (el.closest(".hero") || el.closest("header")) {
-        setTimeout(() => animateWordReveal(el, false), 160);
-      } else {
-        wo.observe(el);
-      }
-    }
-  }
-  if (hoverFine && !REDUCED) {
-    for (const el of document.querySelectorAll("[data-decrypt='hover'], [data-decrypt='both']")) {
-      el.addEventListener("pointerenter", () => pulseWordHover(el));
-    }
-  }
-
-  // Lightweight desktop spotlight & gentle tilt
   bindPointerSpotlight();
 
-  // Crisp 600ms cubic ease-out hero stat count-up
-  if (!REDUCED) {
-    for (const dd of document.querySelectorAll("[data-count]")) {
-      const target = Number(dd.dataset.count);
-      if (!Number.isFinite(target)) continue;
-      const start = performance.now();
-      const dur = 600;
-      const tick = (now) => {
-        const t = Math.min((now - start) / dur, 1);
-        const eased = 1 - Math.pow(1 - t, 3);
-        dd.textContent = String(t < 1 ? Math.round(target * eased) : target);
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
+  // Crisp 520ms cubic ease-out hero stat count-up for initial known stats
+  for (const dd of document.querySelectorAll("[data-count]")) {
+    const target = Number(dd.dataset.count);
+    if (Number.isFinite(target)) animateCount(dd, target);
   }
 }
 
@@ -917,7 +981,17 @@ function showClip(index, autoplay) {
 }
 
 function renderPlaylist() {
-  $("playlist").replaceChildren(...state.showcase.map((clip, idx) => {
+  const pl = $("playlist");
+  const len = state.showcase.length;
+  let cols = 7;
+  if (len <= 6 && len > 0) cols = len;
+  else if (len === 12) cols = 6;
+  else if (len === 15) cols = 5;
+  else if (len === 14 || len === 13) cols = 7;
+  else if (len % 6 === 0) cols = 6;
+  pl.style.setProperty("--pl-cols", String(cols));
+
+  pl.replaceChildren(...state.showcase.map((clip, idx) => {
     const btn = node("button", "", "playlist-item");
     btn.type = "button";
     btn.dataset.idx = String(idx);
@@ -965,16 +1039,112 @@ function renderActiveMission() {
   renderCommands();
 }
 
+function selectFinderGroup(groupId) {
+  state.finderId = state.finderId === groupId ? null : groupId;
+  state.category = "All";
+  state.demoOnly = false;
+  $("search").value = "";
+  $("demo-only").setAttribute("aria-pressed", "false");
+  for (const item of filters.children) {
+    item.setAttribute("aria-pressed", String(item.textContent === "All"));
+  }
+  renderFinder();
+  renderCards();
+  if (state.finderId) {
+    $("catalog")?.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+  }
+  scheduleScrollReveal();
+}
+
+function renderFinder() {
+  const grid = $("finder-grid");
+  if (!grid) return;
+  const lang = state.lang;
+  grid.replaceChildren(...FINDER_GROUPS.map((g) => {
+    const copy = g[lang] || g.en;
+    const btn = node("button", "", "finder-card" + (g.wide ? " finder-card-wide" : "") + (state.finderId === g.id ? " is-selected" : ""));
+    btn.type = "button";
+    btn.dataset.finder = g.id;
+    btn.setAttribute("role", "listitem");
+    btn.setAttribute("aria-pressed", String(state.finderId === g.id));
+    btn.style.setProperty("--fc", g.accent);
+
+    const top = node("span", "", "finder-card-top");
+    const icon = node("span", g.icon, "finder-icon");
+    icon.setAttribute("aria-hidden", "true");
+    const textWrap = node("span", "", "finder-copy");
+    textWrap.append(node("strong", copy.title, "finder-title"), node("span", copy.desc, "finder-desc"));
+    top.append(icon, textWrap);
+
+    const pills = node("span", "", "finder-pills");
+    for (const sName of g.skills) {
+      pills.append(node("span", sName, "finder-pill"));
+    }
+
+    btn.append(top, pills);
+    btn.addEventListener("click", () => selectFinderGroup(g.id));
+    return btn;
+  }));
+}
+
+function renderDirectory() {
+  const grid = $("directory-grid");
+  if (!grid || !state.skills.length) return;
+  const dict = I18N[state.lang];
+  const groups = categories.slice(1).map((cat) => ({
+    cat,
+    items: state.skills.filter((s) => s.category === cat),
+  })).filter((g) => g.items.length > 0);
+
+  grid.replaceChildren(...groups.map(({ cat, items }) => {
+    const box = node("div", "", "dir-group");
+    const head = node("div", "", "dir-group-head");
+    head.append(node("strong", cat), node("span", dict.dirCountTpl(items.length), "dir-count"));
+    const list = node("div", "", "dir-list");
+    for (const skill of items) {
+      const row = node("button", "", "dir-row");
+      row.type = "button";
+      row.dataset.skill = skill.name;
+      const purpose = state.lang === "id" ? (DIR_SUMMARY_ID[skill.name] || skill.summary) : skill.summary;
+      row.append(
+        node("span", skill.name, "dir-name"),
+        node("span", purpose, "dir-purpose"),
+        node("span", skill.video ? dict.dirDemo : "↗", "dir-demo-dot")
+      );
+      row.addEventListener("click", () => openSkill(skill, row));
+      list.append(row);
+    }
+    box.append(head, list);
+    return box;
+  }));
+  tagStaggerTargets();
+}
+
 function renderCards() {
   const terms = $("search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const activeFinder = state.finderId ? FINDER_GROUPS.find((g) => g.id === state.finderId) : null;
+  const finderSet = activeFinder ? new Set(activeFinder.skills) : null;
+
   const matches = state.skills.filter((skill) => {
+    if (finderSet && !finderSet.has(skill.name)) return false;
     if (state.demoOnly && !skill.video) return false;
     const haystack = [skill.name, skill.category, skill.description, skill.prompt || "", ...skill.tools].join(" ").toLowerCase();
     return (state.category === "All" || skill.category === state.category) && terms.every((t) => haystack.includes(t));
   });
 
+  const bar = $("finder-active-bar");
+  if (bar) {
+    if (activeFinder) {
+      const fLabel = (activeFinder[state.lang] || activeFinder.en).title;
+      $("finder-active-text").textContent = I18N[state.lang].finderActiveTpl(fLabel, matches.length);
+      bar.hidden = false;
+    } else {
+      bar.hidden = true;
+    }
+  }
+
   $("cards").replaceChildren(...matches.map((skill) => {
-    const card = node("button", "", "card");
+    const card = node("button", "", "card" + (finderSet && finderSet.has(skill.name) ? " is-highlighted" : ""));
     card.type = "button";
     card.setAttribute("aria-label", skill.name + " skill details");
 
@@ -1036,12 +1206,22 @@ for (const category of categories) {
   button.type = "button";
   button.setAttribute("aria-pressed", String(category === "All"));
   button.addEventListener("click", () => {
+    state.finderId = null;
     state.category = category;
     for (const item of filters.children) item.setAttribute("aria-pressed", String(item === button));
+    renderFinder();
     renderCards();
+    scheduleScrollReveal();
   });
   filters.append(button);
 }
+
+$("finder-clear")?.addEventListener("click", () => {
+  state.finderId = null;
+  renderFinder();
+  renderCards();
+  scheduleScrollReveal();
+});
 
 for (const tab of document.querySelectorAll("[data-mode]")) {
   tab.addEventListener("click", () => {
@@ -1054,14 +1234,24 @@ for (const tab of document.querySelectorAll("[data-mode]")) {
 }
 
 $("demo-only").addEventListener("click", () => {
+  state.finderId = null;
   state.demoOnly = !state.demoOnly;
   $("demo-only").setAttribute("aria-pressed", String(state.demoOnly));
+  renderFinder();
   renderCards();
+  scheduleScrollReveal();
 });
 for (const id of ["target", "single-skill", "single-shell", "detail-shell"]) {
   $(id).addEventListener("change", renderCommands);
 }
-$("search").addEventListener("input", renderCards);
+$("search").addEventListener("input", () => {
+  if (state.finderId) {
+    state.finderId = null;
+    renderFinder();
+  }
+  renderCards();
+  scheduleScrollReveal();
+});
 $("prev-clip").addEventListener("click", () => showClip(state.clipIndex - 1, true));
 $("next-clip").addEventListener("click", () => showClip(state.clipIndex + 1, true));
 $("close-detail").addEventListener("click", () => dialog.close());
@@ -1192,6 +1382,7 @@ $("detail-open-com")?.addEventListener("click", () => {
 });
 
 applyLang(detectLang());
+renderFinder();
 initMotion();
 renderCommands();
 playTrack(0, false, true);
@@ -1205,6 +1396,9 @@ Promise.all([
   state.missions = extra.missions || [];
   state.tracks = extra.tracks || [];
   $("single-skill").replaceChildren(...skills.map((s) => node("option", s.name)));
+  animateCount($("stat-flagships"), state.skills.length);
+  animateCount($("stat-demos"), state.showcase.length);
+  animateCount($("stat-tracks"), state.tracks.length);
   renderCommands();
   renderTracks();
   if (!userPaused && audio.paused && !audio.dataset.trackId) {
@@ -1214,10 +1408,14 @@ Promise.all([
   }
   renderPlaylist();
   showClip(0, false);
+  renderFinder();
   renderMissions();
   renderCards();
+  renderDirectory();
   populateCommentTargets();
   renderCommentsFeed();
+  tagStaggerTargets();
+  updateScrollReveals();
   loadComments();
 }).catch(() => {
   $("count").textContent = "Catalog unavailable right now. Browse the ARSENAL GitHub repository.";

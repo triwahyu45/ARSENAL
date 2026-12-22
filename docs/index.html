@@ -63,9 +63,9 @@
         <a class="btn cta-support" href="#support-hub" data-i18n="ctaSupport">♥ Support &amp; Donate</a>
       </div>
       <dl class="stats" aria-label="Suite highlights">
-        <div><dt data-i18n="statFlagships">Flagships</dt><dd data-count="23">23</dd></div>
-        <div><dt data-i18n="statDemos">Demos</dt><dd data-count="12">12</dd></div>
-        <div><dt data-i18n="statTracks">Tracks</dt><dd data-count="37">37</dd></div>
+        <div><dt data-i18n="statFlagships">Flagships</dt><dd id="stat-flagships" data-count="23">23</dd></div>
+        <div><dt data-i18n="statDemos">Demos</dt><dd id="stat-demos">—</dd></div>
+        <div><dt data-i18n="statTracks">Tracks</dt><dd id="stat-tracks" data-count="37">37</dd></div>
         <div><dt data-i18n="statLicense">License</dt><dd class="accent-amber">MIT</dd></div>
       </dl>
     </div>
@@ -189,7 +189,7 @@
       </div>
       <div class="stage-nav">
         <button id="prev-clip" class="btn icon-btn" type="button" aria-label="Previous demo">←</button>
-        <span id="clip-counter" class="clip-counter">1 / 8</span>
+        <span id="clip-counter" class="clip-counter">— / —</span>
         <button id="next-clip" class="btn icon-btn" type="button" aria-label="Next demo">→</button>
       </div>
     </div>
@@ -226,6 +226,17 @@
     </div>
 
     <div id="playlist" class="playlist" role="list" aria-label="Output demo playlist"></div>
+  </section>
+
+  <section id="finder" class="finder-sec reveal" aria-labelledby="finder-title">
+    <div class="section-head">
+      <div>
+        <p class="label label-cyan" data-i18n="finderLabel">QUICK SKILL FINDER</p>
+        <h2 id="finder-title" data-i18n="finderTitle">What do you want to make?</h2>
+      </div>
+      <p class="hint" data-i18n="finderHint">Tap a goal below to filter the exact matching skills in the catalog.</p>
+    </div>
+    <div id="finder-grid" class="finder-grid" role="list" aria-label="Quick skill finder goals"></div>
   </section>
 
   <section id="builder" class="builder reveal" aria-labelledby="builder-title">
@@ -280,8 +291,23 @@
       </div>
     </div>
     <div id="filters" class="filters" aria-label="Filter by category"></div>
+    <div id="finder-active-bar" class="finder-active-bar" hidden>
+      <span id="finder-active-text"></span>
+      <button id="finder-clear" class="btn tiny-btn" type="button" data-i18n="finderClear">Show all 23</button>
+    </div>
     <p id="count" class="count" aria-live="polite">Loading skills…</p>
     <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="directory" class="dir-sec reveal" aria-labelledby="dir-title">
+    <div class="section-head">
+      <div>
+        <p class="label label-amber" data-i18n="dirLabel">COMPLETE INDEX</p>
+        <h2 id="dir-title" data-i18n="dirTitle">All 23 skills by category</h2>
+      </div>
+      <p class="hint" data-i18n="dirHint">Scan every skill at a glance. Click any row to open its full drawer &amp; install command.</p>
+    </div>
+    <div id="directory-grid" class="dir-grid"></div>
   </section>
 
   <section id="comments" class="comments-sec reveal" aria-labelledby="comments-title">

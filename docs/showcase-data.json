@@ -174,6 +174,38 @@
       "input": "Shot table + terrain layout",
       "output": "Greybox 3D camera previs pass",
       "prompt": "Use DIRECTOR to block camera motion, terrain depth, and timing as a fast 16:9 previs pass before final render."
+    },
+    {
+      "id": "soraya_loop",
+      "title": "Editorial Kinetic PMV",
+      "subtitle": "Contact-sheet transitions & beat-locked lyric motion",
+      "video": "media/soraya_loop.mp4",
+      "poster": "media/soraya_loop.webp",
+      "aspect": "4:5",
+      "duration": "0:07",
+      "skills": [
+        "STUDIO",
+        "DIRECTOR",
+        "LENS"
+      ],
+      "input": "Reference PMV pacing + photos + audio track",
+      "output": "Beat-synced 4:5 editorial kinetic montage",
+      "prompt": "Use STUDIO + DIRECTOR + LENS to build a beat-locked editorial contact-sheet montage with crisp typography and smooth frame pacing."
+    },
+    {
+      "id": "prism_ui",
+      "title": "ESP32 OLED Web Simulator",
+      "subtitle": "Interactive browser UI, anti-slop layout & Playwright QA",
+      "poster": "media/prism_ui.webp",
+      "aspect": "2:1",
+      "duration": "WEB UI",
+      "skills": [
+        "PRISM",
+        "TITAN"
+      ],
+      "input": "Hardware simulator brief + dark editorial design spec",
+      "output": "Responsive web tool with zero-CLS Playwright QA",
+      "prompt": "Use PRISM to craft a dark editorial interactive ESP32-OLED web UI with live simulator preview and desktop+mobile Playwright checks."
     }
   ],
   "missions": [
