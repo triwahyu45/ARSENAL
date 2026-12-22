@@ -178,7 +178,7 @@ function node(tag, text, className) {
 
 /* SILKY GPU-ONLY MOTION: SCROLL REVEAL, WORD REVEAL & POINTER SPOTLIGHT */
 const TILT_SELECTOR = ".card, .track-card, .support-card, .hero-emblem";
-const WORD_EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+const WORD_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 function wrapWords(el) {
   if (el.children.length > 0 && !el.querySelector(".reveal-word")) return null;
@@ -207,15 +207,18 @@ function wrapWords(el) {
 
 function animateWordReveal(el, fast = false) {
   if (REDUCED) return;
-  const words = wrapWords(el);
-  if (!words) return;
+  const words = el.querySelectorAll(".reveal-word").length
+    ? Array.from(el.querySelectorAll(".reveal-word"))
+    : wrapWords(el);
+  if (!words || !words.length) return;
   el.dataset.wordRevealed = "1";
-  const dur = fast ? 260 : 420;
-  const step = fast ? 22 : 34;
-  const maxDelay = fast ? 140 : 240;
-  const y = fast ? 7 : 11;
+  const dur = fast ? 420 : 900;
+  const step = fast ? 34 : 78;
+  const baseDelay = fast ? 0 : 180;
+  const maxDelay = fast ? 220 : 760;
+  const y = fast ? 10 : 18;
   words.forEach((w, idx) => {
-    const delay = Math.min(idx * step, maxDelay);
+    const delay = baseDelay + Math.min(idx * step, maxDelay);
     w.classList.remove("word-in");
     if (typeof w.animate === "function") {
       w.style.opacity = "0";
@@ -321,40 +324,62 @@ function bindPointerSpotlight() {
 }
 
 function initMotion() {
-  // Staggered scroll-reveal sections
+  // Staggered scroll-reveal sections: start empty on scroll-in, then rise & fade in smoothly
   const reveals = document.querySelectorAll(".reveal");
   if (REDUCED || !("IntersectionObserver" in window)) {
     for (const el of reveals) el.classList.add("is-visible", "in-view");
   } else {
+    const heroReveals = document.querySelectorAll(".hero .reveal");
+    setTimeout(() => {
+      for (const el of heroReveals) el.classList.add("is-visible", "in-view");
+    }, 120);
+
     const ro = new IntersectionObserver((entries) => {
       let batchIdx = 0;
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         const el = e.target;
-        const delay = Math.min(batchIdx * 65, 260);
+        if (el.closest(".hero")) { ro.unobserve(el); continue; }
+        const delay = 140 + Math.min(batchIdx * 120, 360);
         batchIdx += 1;
-        if (delay > 0) {
-          el.style.transitionDelay = delay + "ms";
-          setTimeout(() => { el.style.transitionDelay = ""; }, delay + 600);
-        }
-        el.classList.add("is-visible", "in-view");
+        setTimeout(() => {
+          el.classList.add("is-visible", "in-view");
+        }, delay);
         ro.unobserve(el);
       }
-    }, { threshold: 0.05, rootMargin: "0px 0px 40px 0px" });
-    for (const el of reveals) ro.observe(el);
+    }, { threshold: 0.01, rootMargin: "0px 0px -12% 0px" });
+    for (const el of reveals) {
+      if (!el.closest(".hero")) ro.observe(el);
+    }
   }
 
-  // Crisp word-reveal for headings & labels (keeps textContent / i18n intact)
+  // Slow cinematic word-reveal: pre-hide below-the-fold text so it enters empty, then glides in word by word
   const viewWordEls = document.querySelectorAll("[data-reveal-words], [data-decrypt='view'], [data-decrypt='both']");
   if (!REDUCED && "IntersectionObserver" in window) {
+    for (const el of viewWordEls) {
+      if (el.closest(".hero") || el.closest("header")) continue;
+      const pre = wrapWords(el);
+      if (pre) {
+        for (const w of pre) {
+          w.style.opacity = "0";
+          w.style.transform = "translate3d(0,18px,0)";
+        }
+      }
+    }
     const wo = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         animateWordReveal(e.target, false);
         wo.unobserve(e.target);
       }
-    }, { threshold: 0.15 });
-    for (const el of viewWordEls) wo.observe(el);
+    }, { threshold: 0.01, rootMargin: "0px 0px -14% 0px" });
+    for (const el of viewWordEls) {
+      if (el.closest(".hero") || el.closest("header")) {
+        setTimeout(() => animateWordReveal(el, false), 160);
+      } else {
+        wo.observe(el);
+      }
+    }
   }
   if (hoverFine && !REDUCED) {
     for (const el of document.querySelectorAll("[data-decrypt='hover'], [data-decrypt='both']")) {
