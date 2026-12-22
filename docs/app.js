@@ -163,44 +163,7 @@ const filters = $("filters");
 const dialog = $("detail");
 const audio = $("bg-audio");
 let previousFocus = null;
-let audioCtx = null;
-let analyser = null;
-let vizRaf = 0;
 let userPaused = false;
-const trackBlobCache = new Map();
-const TRACK_CACHE_NAME = "arsenal-audio-v1";
-
-function cacheTrackInBackground(src) {
-  if (trackBlobCache.has(src) || !("caches" in window)) return;
-  caches.open(TRACK_CACHE_NAME).then(async (cache) => {
-    const existing = await cache.match(src);
-    if (existing) {
-      const blob = await existing.blob();
-      trackBlobCache.set(src, URL.createObjectURL(blob));
-      return;
-    }
-    const resp = await fetch(src);
-    if (resp.ok) cache.put(src, resp).catch(() => {});
-  }).catch(() => {});
-}
-
-async function resolveFastTrackUrl(src) {
-  if (trackBlobCache.has(src)) return trackBlobCache.get(src);
-  if ("caches" in window) {
-    try {
-      const cache = await caches.open(TRACK_CACHE_NAME);
-      const cached = await cache.match(src);
-      if (cached) {
-        const blob = await cached.blob();
-        const url = URL.createObjectURL(blob);
-        trackBlobCache.set(src, url);
-        return url;
-      }
-    } catch {}
-  }
-  // Never block playback waiting for full MP3 download: stream directly & cache silently!
-  return src;
-}
 
 if (isTouch || navigator.connection?.saveData) {
   $("stage-video").preload = "none";
@@ -420,48 +383,12 @@ function initMotion() {
   }
 }
 
-/* SOUNDTRACK JUKEBOX & WEB AUDIO VISUALIZER */
+/* SOUNDTRACK JUKEBOX */
 function fmtTime(sec) {
   if (!isFinite(sec) || sec < 0) return "0:00";
   const m = Math.floor(sec / 60);
   const s = Math.floor(sec % 60);
   return m + ":" + String(s).padStart(2, "0");
-}
-
-function setupAnalyser() {
-  if (analyser) return;
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return;
-  try {
-    audioCtx = new AC();
-    const src = audioCtx.createMediaElementSource(audio);
-    analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 64;
-    src.connect(analyser);
-    analyser.connect(audioCtx.destination);
-  } catch {
-    analyser = null;
-  }
-}
-
-function driveViz() {
-  cancelAnimationFrame(vizRaf);
-  const bars = $("dock-viz").children;
-  if (!analyser || audio.paused) {
-    for (const b of bars) b.style.height = "";
-    return;
-  }
-  const bins = new Uint8Array(analyser.frequencyBinCount);
-  const loop = () => {
-    if (audio.paused) return;
-    analyser.getByteFrequencyData(bins);
-    for (let i = 0; i < bars.length; i++) {
-      const v = bins[i * 2 + 1] || 0;
-      bars[i].style.height = Math.max(4, Math.round((v / 255) * 24)) + "px";
-    }
-    vizRaf = requestAnimationFrame(loop);
-  };
-  vizRaf = requestAnimationFrame(loop);
 }
 
 function syncAudioUI() {
@@ -480,10 +407,7 @@ function syncAudioUI() {
     if ($("dock-count")) $("dock-count").textContent = (state.trackIndex + 1) + " / " + state.tracks.length;
     $("dock-time").textContent = fmtTime(audio.currentTime) + " / " + (isFinite(audio.duration) ? fmtTime(audio.duration) : tr.duration);
   }
-  const viz = $("dock-viz");
-  viz.classList.toggle("anim", playing && !analyser);
-  if (playing && analyser) driveViz();
-  else cancelAnimationFrame(vizRaf);
+  $("dock-viz").classList.toggle("anim", playing && !loading && audio.readyState >= 2);
 
   for (const card of $("track-grid").children) {
     const isCurrent = Number(card.dataset.idx) === state.trackIndex;
@@ -557,6 +481,8 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
   const nextIdx = ((index % len) + len) % len;
   if (toggleIfSame && nextIdx === state.trackIndex && !audio.paused && audio.dataset.trackId) {
     userPaused = true;
+    ++playReqId;
+    state.trackLoading = false;
     clearUnlockListeners();
     hideCue();
     audio.pause();
@@ -575,63 +501,43 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
   syncAudioUI();
   scrollRailToActive($("track-grid"), ".track-card.is-active");
 
-  const startPlayback = (resolvedUrl) => {
-    if (reqId !== playReqId) return;
-    if (audio.dataset.trackId !== tr.id || audio.getAttribute("src") !== resolvedUrl) {
-      audio.dataset.trackId = tr.id;
-      audio.src = resolvedUrl;
-      audio.load();
-    }
-    if (!fromAuto) {
-      setupAnalyser();
-      if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
-    }
-    const p = audio.play();
-    if (p && typeof p.then === "function") {
-      p.then(() => {
-        if (reqId !== playReqId) return;
-        state.trackLoading = false;
-        clearUnlockListeners();
-        hideCue();
-        if (fromAuto) {
-          setupAnalyser();
-          if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
+  // Keep the native media stream and call play() in the same user gesture.
+  if (audio.dataset.trackId !== tr.id || audio.getAttribute("src") !== tr.src) {
+    audio.dataset.trackId = tr.id;
+    audio.src = tr.src;
+  }
+  const p = audio.play();
+  if (p && typeof p.then === "function") {
+    p.then(() => {
+      if (reqId !== playReqId) return;
+      state.trackLoading = false;
+      clearUnlockListeners();
+      hideCue();
+      syncAudioUI();
+    }).catch(() => {
+      if (reqId !== playReqId) return;
+      state.trackLoading = false;
+      syncAudioUI();
+      if (fromAuto) {
+        showCue();
+        if (!unlockCleanup) {
+          const onGesture = (ev) => {
+            if (userPaused) { clearUnlockListeners(); hideCue(); return; }
+            const t = ev.target;
+            if (t && t.closest && t.closest("#dock-play, #hero-play-btn, .track-card, .queue-row, #dock-prev, #dock-next, #dock-mute, #dock-queue, #dock-info-btn, #audio-cue")) {
+              return;
+            }
+            if (!audio.paused) { clearUnlockListeners(); hideCue(); return; }
+            playTrack(state.trackIndex, false, false);
+          };
+          const events = ["click", "touchend", "keydown"];
+          for (const evName of events) document.addEventListener(evName, onGesture, { passive: true });
+          unlockCleanup = () => {
+            for (const evName of events) document.removeEventListener(evName, onGesture);
+          };
         }
-        cacheTrackInBackground(tr.src);
-        syncAudioUI();
-      }).catch(() => {
-        if (reqId !== playReqId) return;
-        state.trackLoading = false;
-        syncAudioUI();
-        if (fromAuto) {
-          showCue();
-          if (!unlockCleanup) {
-            const onGesture = (ev) => {
-              if (userPaused) { clearUnlockListeners(); hideCue(); return; }
-              const t = ev.target;
-              if (t && t.closest && t.closest("#dock-play, #hero-play-btn, .track-card, .queue-row, #dock-prev, #dock-next, #dock-mute, #dock-queue, #dock-info-btn, #audio-cue")) {
-                return;
-              }
-              if (!audio.paused) { clearUnlockListeners(); hideCue(); return; }
-              playTrack(state.trackIndex, false, false);
-            };
-            const events = ["click", "touchend", "keydown"];
-            for (const evName of events) document.addEventListener(evName, onGesture, { passive: true });
-            unlockCleanup = () => {
-              for (const evName of events) document.removeEventListener(evName, onGesture);
-            };
-          }
-        }
-      });
-    }
-  };
-
-  if (audio.dataset.trackId === tr.id && audio.getAttribute("src")) {
-    startPlayback(audio.getAttribute("src"));
-  } else if (trackBlobCache.has(tr.src)) {
-    startPlayback(trackBlobCache.get(tr.src));
-  } else {
-    resolveFastTrackUrl(tr.src).then(startPlayback).catch(() => startPlayback(tr.src));
+      }
+    });
   }
 }
 
