@@ -2,16 +2,29 @@
   "showcase": [
     {
       "id": "arsenal",
-      "title": "ARSENAL Suite Promo",
-      "subtitle": "3D differential swerve + multi-skill reel",
+      "title": "ARSENAL Suite Promo (v14)",
+      "subtitle": "Latest 3D differential swerve + complex multi-skill reel",
       "video": "media/arsenal.mp4",
       "poster": "media/arsenal.webp",
       "aspect": "9:16",
       "duration": "0:08",
       "skills": ["DIRECTOR", "STUDIO", "FORGE", "TITAN"],
       "input": "Project assets + 23 skill specs",
-      "output": "1080×1920 vertical promo cut",
+      "output": "1080×1920 vertical promo cut (v14)",
       "prompt": "Use DIRECTOR + STUDIO to storyboard and render a fast-paced promo reel highlighting our CAD, robotics, and coding skills."
+    },
+    {
+      "id": "dilarang_bersuara",
+      "title": "Dilarang Bersuara (Part 01 v10)",
+      "subtitle": "Newest complex narrative 9:16 motion & audio storytelling",
+      "video": "media/dilarang_bersuara.mp4",
+      "poster": "media/dilarang_bersuara.webp",
+      "aspect": "9:16",
+      "duration": "0:08",
+      "skills": ["DIRECTOR", "STUDIO", "SONIC"],
+      "input": "Story script + custom sound design + visual scenes",
+      "output": "9:16 vertical narrative motion reel (v10)",
+      "prompt": "Use DIRECTOR + STUDIO + SONIC to produce a moody vertical narrative reel with layered motion, pacing cuts, and synced sound."
     },
     {
       "id": "swerve_v3",
