@@ -347,7 +347,7 @@ function tagStaggerTargets() {
     ".reveal:not(.hero .reveal) .dir-group"
   )) {
     el.setAttribute("data-stagger", "1");
-    el.style.setProperty("--sd", ((idx % 3) * 70) + "ms");
+    el.style.setProperty("--sd", ((idx % 3) * 110 + 90) + "ms");
     idx += 1;
   }
 }
@@ -371,7 +371,7 @@ function ensureRevealObserver() {
         target.classList.remove("is-scrolled-above");
       }
     }
-  }, { root: null, rootMargin: "10px 0px 10px 0px", threshold: [0, 0.05] });
+  }, { root: null, rootMargin: "0px 0px -16% 0px", threshold: [0, 0.06] });
 }
 
 function updateScrollReveals() {
@@ -392,7 +392,7 @@ function updateScrollReveals() {
       continue;
     }
     const rect = el.getBoundingClientRect();
-    if (rect.top < vh - 20 && rect.bottom > 0) {
+    if (rect.top < vh * 0.84 && rect.bottom > 0) {
       el.classList.add("is-revealed");
       el.classList.remove("is-scrolled-above");
     } else if (rect.bottom <= 0) {

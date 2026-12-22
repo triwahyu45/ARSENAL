@@ -99,8 +99,8 @@ img, video { max-width: 100%; display: block; }
 section[id] { scroll-margin-top: 18px; }
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 32px, 0) scale(0.985);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 38px, 0) scale(0.97);
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 .hero .reveal,
@@ -110,13 +110,13 @@ section[id] { scroll-margin-top: 18px; }
 }
 .reveal.is-scrolled-above {
   opacity: 0;
-  transform: translate3d(0, -28px, 0) scale(0.985);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, -28px, 0) scale(0.98);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal [data-stagger] {
   opacity: 0;
-  transform: translate3d(0, 24px, 0) scale(0.985);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 30px, 0) scale(0.96);
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--sd, 0ms);
   will-change: opacity, transform;
 }
@@ -126,7 +126,7 @@ section[id] { scroll-margin-top: 18px; }
 }
 .reveal [data-stagger].is-scrolled-above {
   opacity: 0;
-  transform: translate3d(0, -20px, 0) scale(0.985);
+  transform: translate3d(0, -22px, 0) scale(0.97);
   transition-delay: 0ms;
 }
 
