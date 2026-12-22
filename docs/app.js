@@ -331,27 +331,12 @@ function node(tag, text, className) {
   return el;
 }
 
-/* SILKY GPU-ONLY MOTION: ZERO-FEEDBACK SCROLL-LINKED REVEAL & POINTER SPOTLIGHT */
+/* NATIVE 60FPS INTERSECTION-OBSERVER REVEAL (ZERO SCROLL-EVENT JANK) */
 const TILT_SELECTOR = ".card, .track-card, .support-card, .finder-card, .hero-emblem";
-let scrollRaf = 0;
-let revealCache = [];
-let cachedDocH = 0;
-
-function smoothstep(t) {
-  return t * t * (3 - 2 * t);
-}
-
-function getStaticDocTop(el) {
-  let top = 0;
-  let cur = el;
-  while (cur) {
-    top += cur.offsetTop || 0;
-    cur = cur.offsetParent;
-  }
-  return top;
-}
+let revealObserver = null;
 
 function tagStaggerTargets() {
+  let idx = 0;
   for (const el of document.querySelectorAll(
     ".reveal:not(.hero .reveal) .support-card, " +
     ".reveal:not(.hero .reveal) .finder-card, " +
@@ -362,92 +347,48 @@ function tagStaggerTargets() {
     ".reveal:not(.hero .reveal) .dir-group"
   )) {
     el.setAttribute("data-stagger", "1");
-  }
-}
-
-function measureScrollTargets() {
-  cachedDocH = Math.max(
-    document.body.scrollHeight,
-    document.documentElement.scrollHeight
-  );
-  const items = [];
-  for (const el of document.querySelectorAll(".reveal")) {
-    if (el.closest(".hero")) {
-      applyScrollProgress(el, 1, 0);
-      continue;
-    }
-    items.push({ el, top: getStaticDocTop(el), maxY: 24, offset: 0 });
-  }
-  let idx = 0;
-  for (const el of document.querySelectorAll(".reveal [data-stagger]")) {
-    if (el.closest(".hero")) {
-      applyScrollProgress(el, 1, 0);
-      continue;
-    }
-    const offset = (idx % 3) * 16;
+    el.style.setProperty("--sd", ((idx % 3) * 70) + "ms");
     idx += 1;
-    items.push({ el, top: getStaticDocTop(el), maxY: 16, offset });
   }
-  revealCache = items;
 }
 
-function applyScrollProgress(el, progress, maxY) {
-  const q = progress >= 0.999 ? 1 : progress <= 0.001 ? 0 : Math.round(progress * 500) / 500;
-  if (el._rvP === q) return;
-  el._rvP = q;
-  if (q === 1) {
-    el.classList.add("is-settled");
-    el.style.opacity = "1";
-    el.style.transform = "";
-    return;
-  }
-  el.classList.remove("is-settled");
-  const y = (1 - q) * maxY;
-  el.style.opacity = q === 0 ? "0" : q.toFixed(3);
-  el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
-}
-
-function updateScrollReveals(remeasure) {
-  scrollRaf = 0;
-  if (REDUCED) {
-    for (const el of document.querySelectorAll(".reveal, .reveal [data-stagger]")) {
-      el._rvP = 1;
-      el.classList.add("is-settled");
-      el.style.opacity = "1";
-      el.style.transform = "";
+function ensureRevealObserver() {
+  if (revealObserver || !("IntersectionObserver" in window)) return;
+  revealObserver = new IntersectionObserver((entries) => {
+    for (let i = 0; i < entries.length; i += 1) {
+      const en = entries[i];
+      if (!en.isIntersecting) continue;
+      en.target.classList.add("is-in");
+      revealObserver.unobserve(en.target);
     }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
+}
+
+function updateScrollReveals() {
+  const all = document.querySelectorAll(".reveal, .reveal [data-stagger]");
+  if (REDUCED || !("IntersectionObserver" in window)) {
+    for (const el of all) el.classList.add("is-in");
     return;
   }
-
-  if (remeasure === true || !revealCache.length) {
-    measureScrollTargets();
-  }
-
+  ensureRevealObserver();
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-  const scrollY = window.scrollY || window.pageYOffset || 0;
-  const bottomDist = cachedDocH - (scrollY + vh);
-  const bottomBoost = Math.max(0, Math.min(1, (80 - bottomDist) / 80));
-
-  for (let i = 0; i < revealCache.length; i += 1) {
-    const it = revealCache[i];
-    const relTop = it.top - scrollY;
-    let raw = (vh * 0.96 - (relTop + it.offset)) / (vh * 0.40);
-    if (bottomBoost > 0 && relTop < vh * 1.15) {
-      raw = Math.max(raw, bottomBoost);
+  for (const el of all) {
+    if (el.closest(".hero")) {
+      el.classList.add("is-in");
+      continue;
     }
-    const p = smoothstep(Math.max(0, Math.min(1, raw)));
-    applyScrollProgress(it.el, p, it.maxY);
+    if (el.classList.contains("is-in")) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh * 0.94) {
+      el.classList.add("is-in");
+    } else {
+      revealObserver.observe(el);
+    }
   }
 }
 
 function scheduleScrollReveal() {
-  if (scrollRaf) return;
-  scrollRaf = requestAnimationFrame(() => updateScrollReveals(false));
-}
-
-function scheduleResizeReveal() {
-  if (scrollRaf) return;
-  scrollRaf = requestAnimationFrame(() => updateScrollReveals(true));
+  updateScrollReveals();
 }
 
 function resetTilt(el) {
@@ -520,20 +461,7 @@ function animateCount(el, target) {
 
 function initMotion() {
   tagStaggerTargets();
-  updateScrollReveals(true);
-  if (!REDUCED) {
-    window.addEventListener("scroll", scheduleScrollReveal, { passive: true });
-    window.addEventListener("resize", scheduleResizeReveal, { passive: true });
-    window.addEventListener("load", scheduleResizeReveal, { passive: true });
-    if (window.ResizeObserver) {
-      let roT = 0;
-      const ro = new ResizeObserver(() => {
-        clearTimeout(roT);
-        roT = setTimeout(scheduleResizeReveal, 80);
-      });
-      ro.observe(document.body);
-    }
-  }
+  updateScrollReveals();
   bindPointerSpotlight();
 
   // Crisp 520ms cubic ease-out hero stat count-up for initial known stats
@@ -1463,7 +1391,7 @@ Promise.all([
   populateCommentTargets();
   renderCommentsFeed();
   tagStaggerTargets();
-  updateScrollReveals(true);
+  updateScrollReveals();
   loadComments();
 }).catch(() => {
   $("count").textContent = "Catalog unavailable right now. Browse the ARSENAL GitHub repository.";
