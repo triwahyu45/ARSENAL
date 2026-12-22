@@ -230,6 +230,17 @@
       "group": "daerah"
     },
     {
+      "id": "ayo_senyumlah_cover",
+      "title": "Ayo Senyumlah (Band + Gamelan Cover)",
+      "artist": "ARSENAL Orchestra",
+      "tag": "BAND + GAMELAN COVER",
+      "duration": "5:17",
+      "src": "audio/ayo_senyumlah_cover.mp3",
+      "accent": "#00f0ff",
+      "note": "Cover orkestra band (gitar, bass, drum, piano) dipadu suling, saron, bonang, kendang & gong.",
+      "group": "band"
+    },
+    {
       "id": "ampar_pisang",
       "title": "Ampar-ampar Pisang",
       "artist": "Kalimantan Selatan",

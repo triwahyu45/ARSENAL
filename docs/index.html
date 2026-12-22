@@ -65,7 +65,7 @@
       <dl class="stats" aria-label="Suite highlights">
         <div><dt data-i18n="statFlagships">Flagships</dt><dd data-count="23">23</dd></div>
         <div><dt data-i18n="statDemos">Demos</dt><dd data-count="8">8</dd></div>
-        <div><dt data-i18n="statTracks">Tracks</dt><dd data-count="36">36</dd></div>
+        <div><dt data-i18n="statTracks">Tracks</dt><dd data-count="37">37</dd></div>
         <div><dt data-i18n="statLicense">License</dt><dd class="accent-amber">MIT</dd></div>
       </dl>
     </div>
@@ -168,14 +168,14 @@
     </div>
     <div class="track-toolbar">
       <div id="track-filters" class="filters track-filters" role="group" aria-label="Filter music">
-        <button type="button" data-tgroup="all" aria-pressed="true" data-i18n="tfAll">All (36)</button>
+        <button type="button" data-tgroup="all" aria-pressed="true" data-i18n="tfAll">All (37)</button>
         <button type="button" data-tgroup="daerah" aria-pressed="false" data-i18n="tfDaerah">Regional (31)</button>
-        <button type="button" data-tgroup="band" aria-pressed="false" data-i18n="tfBand">Full Band (5)</button>
+        <button type="button" data-tgroup="band" aria-pressed="false" data-i18n="tfBand">Full Band (6)</button>
       </div>
       <div class="track-actions">
         <button id="rail-prev" class="btn icon-btn rail-arrow" type="button" aria-label="Scroll songs left">‹</button>
         <button id="rail-next" class="btn icon-btn rail-arrow" type="button" aria-label="Scroll songs right">›</button>
-        <button id="open-queue-btn" class="btn neon-cyan queue-open-btn" type="button" data-i18n="openQueue">☰ All 36</button>
+        <button id="open-queue-btn" class="btn neon-cyan queue-open-btn" type="button" data-i18n="openQueue">☰ All 37</button>
       </div>
     </div>
     <div id="track-grid" class="track-rail" role="list" aria-label="Audio tracks"></div>
@@ -312,7 +312,7 @@
 <!-- Floating persistent audio dock -->
 <button id="audio-cue" class="audio-cue" type="button" hidden>♪ Tap to play Gundul Pacul</button>
 <aside id="audio-dock" class="audio-dock" aria-label="ARSENAL soundtrack player">
-  <audio id="bg-audio" preload="none"></audio>
+  <audio id="bg-audio" src="audio/gundul_pacul.mp3" preload="auto"></audio>
   <button id="dock-prev" class="dock-icon dock-nav" type="button" aria-label="Previous track">⏮</button>
   <button id="dock-play" class="dock-play" type="button" aria-label="Play soundtrack">▶</button>
   <button id="dock-next" class="dock-icon dock-nav" type="button" aria-label="Next track">⏭</button>
@@ -321,7 +321,7 @@
       <strong id="dock-title">Gundul Pacul</strong>
       <span id="dock-time" class="dock-time">0:00 / 1:16</span>
     </div>
-    <span class="dock-sub"><span id="dock-count" class="dock-count">1 / 36</span> <span id="dock-sub-hint" data-i18n="tapQueue">· Tap for list · swipe to skip</span></span>
+    <span class="dock-sub"><span id="dock-count" class="dock-count">1 / 37</span> <span id="dock-sub-hint" data-i18n="tapQueue">· Tap for list · swipe to skip</span></span>
   </button>
   <div id="dock-viz" class="eq-bars" aria-hidden="true">
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -336,7 +336,7 @@
     <div class="queue-head">
       <div>
         <p class="label label-amber" data-i18n="soundLabel">ORIGINAL AUDIO LAB</p>
-        <h2 id="queue-title" data-i18n="queueTitle">Song List (36)</h2>
+        <h2 id="queue-title" data-i18n="queueTitle">Song List (37)</h2>
       </div>
       <button id="close-queue" class="btn icon-btn" type="button" aria-label="Close song list">×</button>
     </div>
@@ -346,9 +346,9 @@
         <input id="queue-search" type="search" placeholder="Search song title..." aria-label="Search songs">
       </label>
       <div id="queue-filters" class="filters queue-filters" role="group" aria-label="Filter song list">
-        <button type="button" data-qgroup="all" aria-pressed="true" data-i18n="tfAll">All (36)</button>
+        <button type="button" data-qgroup="all" aria-pressed="true" data-i18n="tfAll">All (37)</button>
         <button type="button" data-qgroup="daerah" aria-pressed="false" data-i18n="tfDaerah">Regional (31)</button>
-        <button type="button" data-qgroup="band" aria-pressed="false" data-i18n="tfBand">Full Band (5)</button>
+        <button type="button" data-qgroup="band" aria-pressed="false" data-i18n="tfBand">Full Band (6)</button>
       </div>
     </div>
     <div id="queue-list" class="queue-list" role="list"></div>

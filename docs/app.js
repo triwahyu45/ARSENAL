@@ -15,8 +15,8 @@ const I18N = {
     ctaDemos: "Watch real demos ↓", ctaPlay: "♪ Play Soundtrack", ctaPause: "⏸ Pause Soundtrack", ctaSupport: "♥ Support & Donate",
     audioCue: "♪ Tap: play Gundul Pacul",
     statFlagships: "Flagships", statDemos: "Demos", statTracks: "Tracks", statLicense: "License",
-    tfAll: "All (36)", tfDaerah: "Regional (31)", tfBand: "Full Band (5)",
-    openQueue: "☰ All 36", queueTitle: "Song List (36)", searchTracks: "Search song title...",
+    tfAll: "All (37)", tfDaerah: "Regional (31)", tfBand: "Full Band (6)",
+    openQueue: "☰ All 37", queueTitle: "Song List (37)", searchTracks: "Search song title...",
     tapQueue: "· Tap for list · swipe to skip", queueEmpty: "No songs match your search.",
     installTitle: "Install ARSENAL", targetLabel: "Target", tabSingle: "Single Skill",
     gitReq: "Git required · free & open source", copyInstall: "Copy Install",
@@ -59,8 +59,8 @@ const I18N = {
     ctaDemos: "Lihat demo asli ↓", ctaPlay: "♪ Putar Musik", ctaPause: "⏸ Jeda Musik", ctaSupport: "♥ Dukung & Donasi",
     audioCue: "♪ Ketuk: putar Gundul Pacul",
     statFlagships: "Flagship", statDemos: "Demo", statTracks: "Lagu", statLicense: "Lisensi",
-    tfAll: "Semua (36)", tfDaerah: "Lagu Daerah (31)", tfBand: "Musik Band (5)",
-    openQueue: "☰ Semua 36", queueTitle: "Daftar Lagu (36)", searchTracks: "Cari judul lagu...",
+    tfAll: "Semua (37)", tfDaerah: "Lagu Daerah (31)", tfBand: "Musik Band (6)",
+    openQueue: "☰ Semua 37", queueTitle: "Daftar Lagu (37)", searchTracks: "Cari judul lagu...",
     tapQueue: "· Ketuk buat daftar · geser buat ganti", queueEmpty: "Lagu tidak ditemukan.",
     installTitle: "Install ARSENAL", targetLabel: "Agent", tabSingle: "1 Skill",
     gitReq: "Perlu Git · gratis & open source", copyInstall: "Salin Perintah",
@@ -146,7 +146,18 @@ const state = {
   skills: [],
   showcase: [],
   missions: [],
-  tracks: [],
+  tracks: [
+    {
+      id: "gundul_pacul",
+      title: "Gundul Pacul",
+      artist: "Jawa Tengah",
+      tag: "JAWA TENGAH",
+      duration: "1:16",
+      src: "audio/gundul_pacul.mp3",
+      accent: "#ff7a18",
+      group: "daerah",
+    },
+  ],
   trackGroup: "all",
   queueGroup: "all",
   trackLoading: false,
@@ -498,6 +509,24 @@ function showCue() {
   }
 }
 
+function ensureUnlockListeners() {
+  if (unlockCleanup || userPaused || !audio.paused) return;
+  const onGesture = (ev) => {
+    if (userPaused) { clearUnlockListeners(); hideCue(); return; }
+    const t = ev.target;
+    if (t && t.closest && t.closest("#dock-play, #hero-play-btn, .track-card, .queue-row, #dock-prev, #dock-next, #dock-mute, #dock-queue, #dock-info-btn, #audio-cue")) {
+      return;
+    }
+    if (!audio.paused) { clearUnlockListeners(); hideCue(); return; }
+    playTrack(state.trackIndex, false, true);
+  };
+  const events = ["pointerdown", "touchend", "click", "keydown"];
+  for (const evName of events) window.addEventListener(evName, onGesture, { passive: true, capture: true });
+  unlockCleanup = () => {
+    for (const evName of events) window.removeEventListener(evName, onGesture, { capture: true });
+  };
+}
+
 let playReqId = 0;
 
 function playTrack(index, toggleIfSame = false, fromAuto = false) {
@@ -516,8 +545,6 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
   }
   if (!fromAuto) {
     userPaused = false;
-    clearUnlockListeners();
-    hideCue();
   }
   state.trackIndex = nextIdx;
   state.trackLoading = true;
@@ -527,14 +554,15 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
   scrollRailToActive($("track-grid"), ".track-card.is-active");
 
   // Keep the native media stream and call play() in the same user gesture.
-  if (audio.dataset.trackId !== tr.id || audio.getAttribute("src") !== tr.src) {
-    audio.dataset.trackId = tr.id;
+  if (audio.getAttribute("src") !== tr.src) {
     audio.src = tr.src;
   }
+  audio.dataset.trackId = tr.id;
   const p = audio.play();
   if (p && typeof p.then === "function") {
     p.then(() => {
       if (reqId !== playReqId) return;
+      userPaused = false;
       state.trackLoading = false;
       clearUnlockListeners();
       hideCue();
@@ -543,24 +571,9 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
       if (reqId !== playReqId) return;
       state.trackLoading = false;
       syncAudioUI();
-      if (fromAuto) {
+      if (fromAuto && !userPaused) {
         showCue();
-        if (!unlockCleanup) {
-          const onGesture = (ev) => {
-            if (userPaused) { clearUnlockListeners(); hideCue(); return; }
-            const t = ev.target;
-            if (t && t.closest && t.closest("#dock-play, #hero-play-btn, .track-card, .queue-row, #dock-prev, #dock-next, #dock-mute, #dock-queue, #dock-info-btn, #audio-cue")) {
-              return;
-            }
-            if (!audio.paused) { clearUnlockListeners(); hideCue(); return; }
-            playTrack(state.trackIndex, false, false);
-          };
-          const events = ["click", "touchend", "keydown"];
-          for (const evName of events) document.addEventListener(evName, onGesture, { passive: true });
-          unlockCleanup = () => {
-            for (const evName of events) document.removeEventListener(evName, onGesture);
-          };
-        }
+        ensureUnlockListeners();
       }
     });
   }
@@ -1042,6 +1055,7 @@ $("lang-toggle").addEventListener("click", () => applyLang(state.lang === "id" ?
 applyLang(detectLang());
 initMotion();
 renderCommands();
+playTrack(0, false, true);
 
 Promise.all([
   fetch("skills-data.json").then((r) => { if (!r.ok) throw new Error("skills"); return r.json(); }),
@@ -1054,7 +1068,11 @@ Promise.all([
   $("single-skill").replaceChildren(...skills.map((s) => node("option", s.name)));
   renderCommands();
   renderTracks();
-  playTrack(0, false, true);
+  if (!userPaused && audio.paused && !audio.dataset.trackId) {
+    playTrack(0, false, true);
+  } else {
+    syncAudioUI();
+  }
   renderPlaylist();
   showClip(0, false);
   renderMissions();
