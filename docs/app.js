@@ -51,7 +51,7 @@ const I18N = {
     supBtnQris: "Show QRIS Code ⤢",
     qrisTitle: "Direct QRIS",
     qrisSub: "DETRONICS ID - ELECTRONICS · Scan with any bank or e-wallet app.",
-    qrisCopy: "Copy NMID", qrisDownload: "⬇ Download QRIS",
+    qrisCopy: "Copy NMID", qrisDownload: "⬇ Download QRIS", qrisZoom: "⤢ Zoom QRIS",
     supStar: "⭐ Star on GitHub", supFeedback: "💬 Leave Kind Feedback / Bug Report",
     tryAgent: "TRY ASKING YOUR AGENT", includedTools: "Included tools and materials", copySkillInstall: "Copy Skill Install",
     comLabel: "COMMUNITY COMMENTS", comTitle: "Leave a comment or skill review",
@@ -120,7 +120,7 @@ const I18N = {
     supBtnQris: "Lihat Kode QRIS ⤢",
     qrisTitle: "QRIS Langsung",
     qrisSub: "DETRONICS ID - ELECTRONICS · Scan pakai m-Banking atau e-wallet mana saja.",
-    qrisCopy: "Salin NMID", qrisDownload: "⬇ Unduh QRIS",
+    qrisCopy: "Salin NMID", qrisDownload: "⬇ Unduh QRIS", qrisZoom: "⤢ Perbesar QRIS",
     supStar: "⭐ Beri Bintang di GitHub", supFeedback: "💬 Kirim Feedback / Laporan Bug",
     tryAgent: "COBA TANYA KE AGENTMU", includedTools: "Alat dan materi di dalamnya", copySkillInstall: "Salin Install Skill",
     comLabel: "KOLOM KOMENTAR", comTitle: "Kirim komentar atau ulasan skill",
@@ -355,35 +355,51 @@ function tagStaggerTargets() {
 function ensureRevealObserver() {
   if (revealObserver || !("IntersectionObserver" in window)) return;
   revealObserver = new IntersectionObserver((entries) => {
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
     for (let i = 0; i < entries.length; i += 1) {
       const en = entries[i];
-      if (!en.isIntersecting) continue;
-      en.target.classList.add("is-in");
-      revealObserver.unobserve(en.target);
+      const target = en.target;
+      const rect = en.boundingClientRect;
+      if (en.isIntersecting || (rect.top < vh && rect.bottom > 0)) {
+        target.classList.add("is-revealed");
+        target.classList.remove("is-scrolled-above");
+      } else if (rect.bottom <= 0) {
+        target.classList.remove("is-revealed");
+        target.classList.add("is-scrolled-above");
+      } else if (rect.top >= vh) {
+        target.classList.remove("is-revealed");
+        target.classList.remove("is-scrolled-above");
+      }
     }
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
+  }, { root: null, rootMargin: "10px 0px 10px 0px", threshold: [0, 0.05] });
 }
 
 function updateScrollReveals() {
   const all = document.querySelectorAll(".reveal, .reveal [data-stagger]");
   if (REDUCED || !("IntersectionObserver" in window)) {
-    for (const el of all) el.classList.add("is-in");
+    for (const el of all) {
+      el.classList.add("is-revealed");
+      el.classList.remove("is-scrolled-above");
+    }
     return;
   }
   ensureRevealObserver();
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
   for (const el of all) {
     if (el.closest(".hero")) {
-      el.classList.add("is-in");
+      el.classList.add("is-revealed");
+      el.classList.remove("is-scrolled-above");
       continue;
     }
-    if (el.classList.contains("is-in")) continue;
     const rect = el.getBoundingClientRect();
-    if (rect.top < vh * 0.94) {
-      el.classList.add("is-in");
-    } else {
-      revealObserver.observe(el);
+    if (rect.top < vh - 20 && rect.bottom > 0) {
+      el.classList.add("is-revealed");
+      el.classList.remove("is-scrolled-above");
+    } else if (rect.bottom <= 0) {
+      el.classList.remove("is-revealed");
+      el.classList.add("is-scrolled-above");
     }
+    revealObserver.observe(el);
   }
 }
 
@@ -1356,6 +1372,7 @@ qrisDialog?.addEventListener("click", (e) => {
   if (e.target === qrisDialog) qrisDialog.close();
 });
 $("qris-copy-nmid")?.addEventListener("click", () => copyText("ID1026581652942", $("qris-copy-nmid")));
+$("qris-inline-copy")?.addEventListener("click", () => copyText("ID1026581652942", $("qris-inline-copy")));
 
 applyLang(detectLang());
 renderFinder();
