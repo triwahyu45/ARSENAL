@@ -46,6 +46,12 @@ const I18N = {
     supBtnTrakteer: "Treat a Coffee on Trakteer ↗",
     supSaweriaPay: "QRIS · GoPay · DANA · OVO · ShopeePay · Virtual Account",
     supBtnSaweria: "Support on Saweria ↗",
+    supQrisBadge: "🇮🇩 INDONESIA · 0% FEE",
+    supQrisPay: "Scan directly with any bank or e-wallet (GoPay, DANA, OVO, ShopeePay, m-Banking) — no login needed.",
+    supBtnQris: "Show QRIS Code ⤢",
+    qrisTitle: "Direct QRIS",
+    qrisSub: "DETRONICS ID - ELECTRONICS · Scan with any bank or e-wallet app.",
+    qrisCopy: "Copy NMID", qrisDownload: "⬇ Download QRIS",
     supStar: "⭐ Star on GitHub", supFeedback: "💬 Leave Kind Feedback / Bug Report",
     tryAgent: "TRY ASKING YOUR AGENT", includedTools: "Included tools and materials", copySkillInstall: "Copy Skill Install",
     comLabel: "COMMUNITY COMMENTS", comTitle: "Leave a comment or skill review",
@@ -109,6 +115,12 @@ const I18N = {
     supBtnTrakteer: "Traktir Kopi di Trakteer ↗",
     supSaweriaPay: "QRIS · GoPay · DANA · OVO · ShopeePay · Virtual Account",
     supBtnSaweria: "Dukung lewat Saweria ↗",
+    supQrisBadge: "🇮🇩 INDONESIA · TANPA POTONGAN",
+    supQrisPay: "Scan langsung dari semua m-Banking & e-wallet (GoPay, DANA, OVO, ShopeePay) — tanpa login.",
+    supBtnQris: "Lihat Kode QRIS ⤢",
+    qrisTitle: "QRIS Langsung",
+    qrisSub: "DETRONICS ID - ELECTRONICS · Scan pakai m-Banking atau e-wallet mana saja.",
+    qrisCopy: "Salin NMID", qrisDownload: "⬇ Unduh QRIS",
     supStar: "⭐ Beri Bintang di GitHub", supFeedback: "💬 Kirim Feedback / Laporan Bug",
     tryAgent: "COBA TANYA KE AGENTMU", includedTools: "Alat dan materi di dalamnya", copySkillInstall: "Salin Install Skill",
     comLabel: "KOLOM KOMENTAR", comTitle: "Kirim komentar atau ulasan skill",
@@ -1380,6 +1392,19 @@ $("detail-open-com")?.addEventListener("click", () => {
   $("comments")?.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
   $("comment-text")?.focus();
 });
+
+const qrisDialog = $("qris-dialog");
+document.querySelectorAll("[data-open-qris]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (dialog?.open) dialog.close();
+    qrisDialog?.showModal();
+  });
+});
+$("qris-close")?.addEventListener("click", () => qrisDialog?.close());
+qrisDialog?.addEventListener("click", (e) => {
+  if (e.target === qrisDialog) qrisDialog.close();
+});
+$("qris-copy-nmid")?.addEventListener("click", () => copyText("ID1026581652942", $("qris-copy-nmid")));
 
 applyLang(detectLang());
 renderFinder();
