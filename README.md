@@ -18,9 +18,15 @@ All **24 Flagship Skills** follow a clean **1-Word UPPERCASE** convention. Tooli
 >
 > | Platform | Best For | Payment Methods |
 > | :--- | :--- | :--- |
+> | **Direct QRIS** | **Indonesia · 0% Fee (Scan below)** | All m-Banking & E-Wallets (GoPay · DANA · OVO · ShopeePay) |
 > | [**🌍 SociaBuzz TRIBE**](https://sociabuzz.com/triwahyu45/tribe) | **International / Global** (Recommended) | PayPal · Visa · Mastercard · Amex · UnionPay · Apple Pay · Google Pay |
 > | [**🇮🇩 Trakteer**](https://trakteer.id/triwahyu45) | **Indonesia** | QRIS · GoPay · DANA · OVO · Bank Transfer |
 > | [**🇮🇩 Saweria**](https://saweria.co/triwahyu45) | **Indonesia** | QRIS · E-Wallet · Virtual Account |
+>
+> <p align="center">
+>   <img src="https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/docs/assets/qris-detronics.png" width="240" alt="Direct QRIS DETRONICS ID - ELECTRONICS NMID ID1026581652942" /><br />
+>   <sub><b>DETRONICS ID - ELECTRONICS</b> · NMID: <code>ID1026581652942</code> · 0% Fee Direct QRIS (Indonesia)</sub>
+> </p>
 >
 > [![Support Global on SociaBuzz](https://img.shields.io/badge/Global_Support-SociaBuzz_TRIBE-7c3aed?style=for-the-badge)](https://sociabuzz.com/triwahyu45/tribe)
 > [![Trakteer Indonesia](https://img.shields.io/badge/Indonesia-Trakteer-be1e2d?style=for-the-badge)](https://trakteer.id/triwahyu45)
@@ -236,6 +242,7 @@ Core flagships include zero-dependency Python 3.10+ CLI checks (all offline-test
 
 All ARSENAL skills are **free and open source under the MIT License**. Maintaining 23+ real-world workflows, CLI tools, tests, and guides takes significant time and effort — if this toolkit helps your projects, please consider supporting or leaving kind feedback:
 
+- **Direct QRIS (Indonesia · 0% Fee):** Scan QRIS above — **DETRONICS ID - ELECTRONICS** · NMID: `ID1026581652942` ([Download PNG](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/docs/assets/qris-detronics.png))
 - **🌍 Global / International (PayPal, Visa, Mastercard, Apple/Google Pay):** [SociaBuzz TRIBE — triwahyu45](https://sociabuzz.com/triwahyu45/tribe)
 - **🇮🇩 Indonesia (QRIS, GoPay, DANA, OVO, Bank):** [Trakteer — triwahyu45](https://trakteer.id/triwahyu45)
 - **🇮🇩 Indonesia (QRIS, E-Wallet, VA):** [Saweria — triwahyu45](https://saweria.co/triwahyu45)
