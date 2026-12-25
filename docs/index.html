@@ -13,6 +13,12 @@
 <script src="app.js" defer></script>
 </head>
 <body>
+<div class="aurora-bg" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+
 <header class="top shell">
   <a class="brand" href="#top" aria-label="ARSENAL home">
     <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2 31 29h-7L16 14l-8 15H1L16 2Zm0 19 4 8h-8l4-8Z"/></svg>
@@ -40,17 +46,24 @@
       </p>
       <div class="headline-row">
         <div class="hero-emblem" aria-hidden="true">
-          <svg viewBox="0 0 120 120" width="96" height="96" fill="none">
-            <circle cx="60" cy="60" r="54" stroke="rgba(240,245,250,0.14)" stroke-width="1.5"/>
-            <polygon points="60,12 102,36 102,84 60,108 18,84 18,36" fill="#11151a" stroke="#c8f542" stroke-width="2"/>
-            <path fill="#f3f6f9" d="M60 30 87 82H75L60 52 45 82H33L60 30Zm0 36 9 16H51l9-16Z"/>
+          <svg viewBox="0 0 120 120" width="120" height="120" fill="none">
+            <defs>
+              <linearGradient id="arsGrad" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ccff00"/>
+                <stop offset="52%" stop-color="#00f0ff"/>
+                <stop offset="100%" stop-color="#ff7a18"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="54" stroke="url(#arsGrad)" stroke-width="2" stroke-dasharray="10 6" opacity="0.72" class="emblem-ring"/>
+            <polygon points="60,10 104,35 104,85 60,110 16,85 16,35" fill="#0b161b" stroke="url(#arsGrad)" stroke-width="3"/>
+            <path fill="url(#arsGrad)" d="M60 27 89 83H76L60 51 44 83H31L60 27Zm0 38 10 18H50l10-18Z"/>
           </svg>
         </div>
         <h1 id="headline"><span class="accent-text" data-i18n="heroEm">24 free</span> <span data-i18n="heroRest">skills built for real outputs</span></h1>
       </div>
       <p class="lede" data-i18n="heroLede">Watch finished clips made with ARSENAL, play original generated soundtracks, pick a workflow combo, and install only what your agent needs.</p>
       <div class="actions">
-        <a class="btn primary" href="#showcase">
+        <a class="btn primary glow-lime" href="#showcase">
           <span data-i18n="ctaDemos">Watch demos</span>
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
         </a>
@@ -137,7 +150,7 @@
             <button id="qris-inline-copy" class="btn tiny-btn" type="button" data-i18n="qrisCopy">Copy NMID</button>
           </div>
           <div class="qris-inline-actions">
-            <a class="btn primary" href="assets/qris-detronics.png" download="QRIS-DETRONICS-ID.png">
+            <a class="btn primary glow-lime" href="assets/qris-detronics.png" download="QRIS-DETRONICS-ID.png">
               <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-i18n="qrisDownload">Download QRIS</span>
             </a>
@@ -150,9 +163,14 @@
       </div>
 
       <div class="support-grid">
-        <a class="support-card" href="https://sociabuzz.com/triwahyu45/tribe" target="_blank" rel="noopener">
-          <span class="sup-badge" data-i18n="supGlobalBadge">Global · Recommended</span>
-          <strong>SociaBuzz TRIBE</strong>
+        <a class="support-card sup-global" href="https://sociabuzz.com/triwahyu45/tribe" target="_blank" rel="noopener">
+          <div class="sup-head-row">
+            <span class="sup-logo"><img src="assets/brands/sociabuzz.png" alt="SociaBuzz logo" width="38" height="38" loading="lazy"></span>
+            <div class="sup-head-copy">
+              <span class="sup-badge" data-i18n="supGlobalBadge">Global · Recommended</span>
+              <strong>SociaBuzz TRIBE</strong>
+            </div>
+          </div>
           <p data-i18n="supGlobalPay">PayPal · Visa · Mastercard · Amex · UnionPay · Apple Pay · Google Pay</p>
           <span class="sup-cta">
             <span data-i18n="supBtnGlobal">Support globally</span>
@@ -160,9 +178,14 @@
           </span>
         </a>
 
-        <a class="support-card" href="https://trakteer.id/triwahyu45" target="_blank" rel="noopener">
-          <span class="sup-badge" data-i18n="supIdBadge">Indonesia</span>
-          <strong>Trakteer</strong>
+        <a class="support-card sup-trakteer" href="https://trakteer.id/triwahyu45" target="_blank" rel="noopener">
+          <div class="sup-head-row">
+            <span class="sup-logo"><img src="assets/brands/trakteer.png" alt="Trakteer logo" width="38" height="38" loading="lazy"></span>
+            <div class="sup-head-copy">
+              <span class="sup-badge" data-i18n="supIdBadge">Indonesia</span>
+              <strong>Trakteer</strong>
+            </div>
+          </div>
           <p data-i18n="supTrakteerPay">QRIS · GoPay · DANA · OVO · Bank transfer (international cards limited)</p>
           <span class="sup-cta">
             <span data-i18n="supBtnTrakteer">Support on Trakteer</span>
@@ -170,9 +193,14 @@
           </span>
         </a>
 
-        <a class="support-card" href="https://saweria.co/triwahyu45" target="_blank" rel="noopener">
-          <span class="sup-badge" data-i18n="supIdBadge2">Indonesia</span>
-          <strong>Saweria</strong>
+        <a class="support-card sup-saweria" href="https://saweria.co/triwahyu45" target="_blank" rel="noopener">
+          <div class="sup-head-row">
+            <span class="sup-logo"><img src="assets/brands/saweria.png" alt="Saweria logo" width="38" height="38" loading="lazy"></span>
+            <div class="sup-head-copy">
+              <span class="sup-badge" data-i18n="supIdBadge2">Indonesia</span>
+              <strong>Saweria</strong>
+            </div>
+          </div>
           <p data-i18n="supSaweriaPay">QRIS · GoPay · DANA · OVO · ShopeePay · Virtual account</p>
           <span class="sup-cta">
             <span data-i18n="supBtnSaweria">Support on Saweria</span>
@@ -244,7 +272,7 @@
     <div class="theatre">
       <div class="stage-frame">
         <video id="stage-video" muted loop playsinline controls preload="metadata"></video>
-        <img id="stage-image" alt="" hidden>
+        <img id="stage-image" width="960" height="540" alt="" hidden>
         <span id="stage-aspect" class="stage-badge">9:16</span>
       </div>
       <div class="stage-meta">
@@ -384,7 +412,7 @@
           <textarea id="comment-text" rows="3" maxlength="500" placeholder="Share feedback, requests, or thoughts on any skill..." required></textarea>
         </label>
         <div class="comment-submit-row">
-          <button id="comment-submit-btn" class="btn primary" type="submit">
+          <button id="comment-submit-btn" class="btn primary glow-lime" type="submit">
             <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span data-i18n="comSubmit">Post on GitHub</span>
           </button>
@@ -585,7 +613,7 @@
       <button id="qris-copy-nmid" class="btn tiny-btn" type="button" data-i18n="qrisCopy">Copy NMID</button>
     </div>
     <div class="qris-actions">
-      <a class="btn primary" href="assets/qris-detronics.png" download="QRIS-DETRONICS-ID.png">
+      <a class="btn primary glow-lime" href="assets/qris-detronics.png" download="QRIS-DETRONICS-ID.png">
         <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span data-i18n="qrisDownload">Download QRIS</span>
       </a>
