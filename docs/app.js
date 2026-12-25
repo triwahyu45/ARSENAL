@@ -306,6 +306,45 @@ function detectLang() {
   return "en";
 }
 
+function makeFlagSvg(code) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 16");
+  svg.setAttribute("class", "flag-ico");
+  svg.setAttribute("aria-hidden", "true");
+  const add = (tag, attrs) => {
+    const el = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    svg.append(el);
+  };
+  if (code === "id") {
+    add("rect", { width: 24, height: 8, fill: "#ce1126" });
+    add("rect", { y: 8, width: 24, height: 8, fill: "#f8fafc" });
+  } else {
+    // Crisp Union Jack (UK) for English — renders identically on Windows/macOS/mobile
+    add("rect", { width: 24, height: 16, fill: "#012169" });
+    add("path", { d: "M0 0 L24 16 M24 0 L0 16", stroke: "#ffffff", "stroke-width": 3.2 });
+    add("path", { d: "M0 0 L24 16 M24 0 L0 16", stroke: "#c8102e", "stroke-width": 1.6 });
+    add("path", { d: "M12 0 V16 M0 8 H24", stroke: "#ffffff", "stroke-width": 5.2 });
+    add("path", { d: "M12 0 V16 M0 8 H24", stroke: "#c8102e", "stroke-width": 3 });
+  }
+  return svg;
+}
+
+function renderLangToggle(active) {
+  const btn = $("lang-toggle");
+  if (!btn) return;
+  const makeOpt = (code, label) => {
+    const opt = document.createElement("span");
+    opt.className = "lang-opt" + (active === code ? " is-active" : "");
+    opt.append(makeFlagSvg(code), node("span", label));
+    return opt;
+  };
+  btn.replaceChildren(makeOpt("id", "ID"), makeOpt("en", "EN"));
+  btn.setAttribute("aria-label", active === "id" ? "Bahasa Indonesia aktif. Klik untuk ganti ke English" : "English active. Click to switch to Bahasa Indonesia");
+  btn.title = active === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
+}
+
 function applyLang(lang) {
   state.lang = lang === "id" ? "id" : "en";
   document.documentElement.lang = state.lang;
@@ -319,8 +358,7 @@ function applyLang(lang) {
   if ($("comment-author")) $("comment-author").placeholder = dict.comNamePlaceholder;
   if ($("comment-text")) $("comment-text").placeholder = dict.comTextPlaceholder;
   if ($("audio-cue")) setIconLabel($("audio-cue"), "music", dict.audioCue, "ico ico-sm");
-  $("lang-toggle").textContent = state.lang === "id" ? "ID / EN" : "EN / ID";
-  $("lang-toggle").title = state.lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
+  renderLangToggle(state.lang);
   syncAudioUI();
   if (state.tracks.length) {
     renderTracks();
