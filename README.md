@@ -7,13 +7,13 @@
 
 Central index, routing benchmarks (`evals/evals.json`), auto-distill/eval pipelines, and one-click installers for **Antigravity**, **OpenCode**, **Claude Code**, and **OpenAI Codex**.
 
-All **24 Flagship Skills** follow a clean **1-Word UPPERCASE** convention. Tooling varies by skill and may require paid services, network access, or installed applications; check each skill's requirements. Skills include task-specific evaluations and self-audit workflows where applicable.
+All **24 Flagship Skills** (plus the `ARSENAL` router hub) follow a clean **1-Word UPPERCASE** convention. Tooling varies by skill and may require paid services, network access, or installed applications; check each skill's requirements. Skills include task-specific evaluations and self-audit workflows where applicable.
 
 **[🚀 Open the Interactive Launcher (Demos + Audio + Prompts)](https://triwahyu45.github.io/ARSENAL/)** · **[⭐ Star this repo](https://github.com/triwahyu45/ARSENAL)**
 
 > ### ❤️ Support This Free Project & Share Feedback
 >
-> Building, testing, documenting, and maintaining **23+ local-first AI agent skills** from scratch takes real time, hardware, and late nights — yet everything here stays **100% free & MIT licensed**.
+> Building, testing, documenting, and maintaining **24 local-first AI agent skills** from scratch takes real time, hardware, and late nights — yet everything here stays **100% free & MIT licensed**.
 > If ARSENAL saved you hours of work, **even a small coffee/tip genuinely helps me keep building and improving it** — and kind feedback, bug reports, or a GitHub Star mean just as much!
 >
 > | Platform | Best For | Payment Methods |
@@ -42,16 +42,17 @@ Choose a name to see examples and requirements, or **ZIP** to download that skil
 | A–Z | | |
 | :--- | :--- | :--- |
 | [**AEGIS**](https://github.com/triwahyu45/AEGIS) · [ZIP](https://codeload.github.com/triwahyu45/AEGIS/zip/refs/heads/main) | [**ARSENAL**](https://github.com/triwahyu45/ARSENAL) · [ZIP](https://codeload.github.com/triwahyu45/ARSENAL/zip/refs/heads/main) | [**ATELIER**](https://github.com/triwahyu45/ATELIER) · [ZIP](https://codeload.github.com/triwahyu45/ATELIER/zip/refs/heads/main) |
-| [**DIRECTOR**](https://github.com/triwahyu45/DIRECTOR) · [ZIP](https://codeload.github.com/triwahyu45/DIRECTOR/zip/refs/heads/main) | [**ECHO**](https://github.com/triwahyu45/ECHO) · [ZIP](https://codeload.github.com/triwahyu45/ECHO/zip/refs/heads/main) | [**FORGE**](https://github.com/triwahyu45/FORGE) · [ZIP](https://codeload.github.com/triwahyu45/FORGE/zip/refs/heads/main) |
-| [**KAGAMI**](https://github.com/triwahyu45/KAGAMI) · [ZIP](https://codeload.github.com/triwahyu45/KAGAMI/zip/refs/heads/main) | [**KITSUNE**](https://github.com/triwahyu45/KITSUNE) · [ZIP](https://codeload.github.com/triwahyu45/KITSUNE/zip/refs/heads/main) | [**KURA**](https://github.com/triwahyu45/KURA) · [ZIP](https://codeload.github.com/triwahyu45/KURA/zip/refs/heads/main) |
-| [**LENS**](https://github.com/triwahyu45/LENS) · [ZIP](https://codeload.github.com/triwahyu45/LENS/zip/refs/heads/main) | [**NOVA**](https://github.com/triwahyu45/NOVA) · [ZIP](https://codeload.github.com/triwahyu45/NOVA/zip/refs/heads/main) | [**PILOT**](https://github.com/triwahyu45/PILOT) · [ZIP](https://codeload.github.com/triwahyu45/PILOT/zip/refs/heads/main) |
-| [**PRISM**](https://github.com/triwahyu45/PRISM) · [ZIP](https://codeload.github.com/triwahyu45/PRISM/zip/refs/heads/main) | [**RAZOR**](https://github.com/triwahyu45/RAZOR) · [ZIP](https://codeload.github.com/triwahyu45/RAZOR/zip/refs/heads/main) | [**SAMURAI**](https://github.com/triwahyu45/SAMURAI) · [ZIP](https://codeload.github.com/triwahyu45/SAMURAI/zip/refs/heads/main) |
-| [**SCRIBE**](https://github.com/triwahyu45/SCRIBE) · [ZIP](https://codeload.github.com/triwahyu45/SCRIBE/zip/refs/heads/main) | [**SIGNAL**](https://github.com/triwahyu45/SIGNAL) · [ZIP](https://codeload.github.com/triwahyu45/SIGNAL/zip/refs/heads/main) | [**SONIC**](https://github.com/triwahyu45/SONIC) · [ZIP](https://codeload.github.com/triwahyu45/SONIC/zip/refs/heads/main) |
-| [**STACK**](https://github.com/triwahyu45/STACK) · [ZIP](https://codeload.github.com/triwahyu45/STACK/zip/refs/heads/main) | [**STUDIO**](https://github.com/triwahyu45/STUDIO) · [ZIP](https://codeload.github.com/triwahyu45/STUDIO/zip/refs/heads/main) | [**SWEEP**](https://github.com/triwahyu45/SWEEP) · [ZIP](https://codeload.github.com/triwahyu45/SWEEP/zip/refs/heads/main) |
-| [**TITAN**](https://github.com/triwahyu45/TITAN) · [ZIP](https://codeload.github.com/triwahyu45/TITAN/zip/refs/heads/main) | [**WARP**](https://github.com/triwahyu45/WARP) · [ZIP](https://codeload.github.com/triwahyu45/WARP/zip/refs/heads/main) | [**XRAY**](https://github.com/triwahyu45/XRAY) · [ZIP](https://codeload.github.com/triwahyu45/XRAY/zip/refs/heads/main) |
+| [**DIRECTOR**](https://github.com/triwahyu45/DIRECTOR) · [ZIP](https://codeload.github.com/triwahyu45/DIRECTOR/zip/refs/heads/main) | [**ECHO**](https://github.com/triwahyu45/ECHO) · [ZIP](https://codeload.github.com/triwahyu45/ECHO/zip/refs/heads/main) | [**FOLIO**](https://github.com/triwahyu45/FOLIO) · [ZIP](https://codeload.github.com/triwahyu45/FOLIO/zip/refs/heads/main) |
+| [**FORGE**](https://github.com/triwahyu45/FORGE) · [ZIP](https://codeload.github.com/triwahyu45/FORGE/zip/refs/heads/main) | [**KAGAMI**](https://github.com/triwahyu45/KAGAMI) · [ZIP](https://codeload.github.com/triwahyu45/KAGAMI/zip/refs/heads/main) | [**KITSUNE**](https://github.com/triwahyu45/KITSUNE) · [ZIP](https://codeload.github.com/triwahyu45/KITSUNE/zip/refs/heads/main) |
+| [**KURA**](https://github.com/triwahyu45/KURA) · [ZIP](https://codeload.github.com/triwahyu45/KURA/zip/refs/heads/main) | [**LENS**](https://github.com/triwahyu45/LENS) · [ZIP](https://codeload.github.com/triwahyu45/LENS/zip/refs/heads/main) | [**NOVA**](https://github.com/triwahyu45/NOVA) · [ZIP](https://codeload.github.com/triwahyu45/NOVA/zip/refs/heads/main) |
+| [**PILOT**](https://github.com/triwahyu45/PILOT) · [ZIP](https://codeload.github.com/triwahyu45/PILOT/zip/refs/heads/main) | [**PRISM**](https://github.com/triwahyu45/PRISM) · [ZIP](https://codeload.github.com/triwahyu45/PRISM/zip/refs/heads/main) | [**RAZOR**](https://github.com/triwahyu45/RAZOR) · [ZIP](https://codeload.github.com/triwahyu45/RAZOR/zip/refs/heads/main) |
+| [**SAMURAI**](https://github.com/triwahyu45/SAMURAI) · [ZIP](https://codeload.github.com/triwahyu45/SAMURAI/zip/refs/heads/main) | [**SCRIBE**](https://github.com/triwahyu45/SCRIBE) · [ZIP](https://codeload.github.com/triwahyu45/SCRIBE/zip/refs/heads/main) | [**SIGNAL**](https://github.com/triwahyu45/SIGNAL) · [ZIP](https://codeload.github.com/triwahyu45/SIGNAL/zip/refs/heads/main) |
+| [**SONIC**](https://github.com/triwahyu45/SONIC) · [ZIP](https://codeload.github.com/triwahyu45/SONIC/zip/refs/heads/main) | [**STACK**](https://github.com/triwahyu45/STACK) · [ZIP](https://codeload.github.com/triwahyu45/STACK/zip/refs/heads/main) | [**STUDIO**](https://github.com/triwahyu45/STUDIO) · [ZIP](https://codeload.github.com/triwahyu45/STUDIO/zip/refs/heads/main) |
+| [**SWEEP**](https://github.com/triwahyu45/SWEEP) · [ZIP](https://codeload.github.com/triwahyu45/SWEEP/zip/refs/heads/main) | [**TITAN**](https://github.com/triwahyu45/TITAN) · [ZIP](https://codeload.github.com/triwahyu45/TITAN/zip/refs/heads/main) | [**WARP**](https://github.com/triwahyu45/WARP) · [ZIP](https://codeload.github.com/triwahyu45/WARP/zip/refs/heads/main) |
+| [**XRAY**](https://github.com/triwahyu45/XRAY) · [ZIP](https://codeload.github.com/triwahyu45/XRAY/zip/refs/heads/main) | | |
 
 <details>
-<summary><strong>View all 24 previews (A–Z)</strong></summary>
+<summary><strong>View all 25 previews (A–Z)</strong></summary>
 
 <table>
 <tr>
@@ -62,37 +63,42 @@ Choose a name to see examples and requirements, or **ZIP** to download that skil
 <tr>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/DIRECTOR"><img src="assets/social-previews/director.jpg" width="245" alt="DIRECTOR"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/ECHO"><img src="assets/social-previews/echo.jpg" width="245" alt="ECHO"></a></td>
-<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/FORGE"><img src="assets/social-previews/forge.jpg" width="245" alt="FORGE"></a></td>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/FOLIO"><img src="assets/social-previews/folio.jpg" width="245" alt="FOLIO"></a></td>
 </tr>
 <tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/FORGE"><img src="assets/social-previews/forge.jpg" width="245" alt="FORGE"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/KAGAMI"><img src="assets/social-previews/kagami.jpg" width="245" alt="KAGAMI"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/KITSUNE"><img src="assets/social-previews/kitsune.jpg" width="245" alt="KITSUNE"></a></td>
-<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/KURA"><img src="assets/social-previews/kura.jpg" width="245" alt="KURA"></a></td>
 </tr>
 <tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/KURA"><img src="assets/social-previews/kura.jpg" width="245" alt="KURA"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/LENS"><img src="assets/social-previews/lens.jpg" width="245" alt="LENS"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/NOVA"><img src="assets/social-previews/nova.jpg" width="245" alt="NOVA"></a></td>
-<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/PILOT"><img src="assets/social-previews/pilot.jpg" width="245" alt="PILOT"></a></td>
 </tr>
 <tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/PILOT"><img src="assets/social-previews/pilot.jpg" width="245" alt="PILOT"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/PRISM"><img src="assets/social-previews/prism.jpg" width="245" alt="PRISM"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/RAZOR"><img src="assets/social-previews/razor.jpg" width="245" alt="RAZOR"></a></td>
-<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SAMURAI"><img src="assets/social-previews/samurai.jpg" width="245" alt="SAMURAI"></a></td>
 </tr>
 <tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SAMURAI"><img src="assets/social-previews/samurai.jpg" width="245" alt="SAMURAI"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SCRIBE"><img src="assets/social-previews/scribe.jpg" width="245" alt="SCRIBE"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SIGNAL"><img src="assets/social-previews/signal.jpg" width="245" alt="SIGNAL"></a></td>
-<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SONIC"><img src="assets/social-previews/sonic.jpg" width="245" alt="SONIC"></a></td>
 </tr>
 <tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SONIC"><img src="assets/social-previews/sonic.jpg" width="245" alt="SONIC"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/STACK"><img src="assets/social-previews/stack.jpg" width="245" alt="STACK"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/STUDIO"><img src="assets/social-previews/studio.jpg" width="245" alt="STUDIO"></a></td>
-<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SWEEP"><img src="assets/social-previews/sweep.jpg" width="245" alt="SWEEP"></a></td>
 </tr>
 <tr>
+<td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/SWEEP"><img src="assets/social-previews/sweep.jpg" width="245" alt="SWEEP"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/TITAN"><img src="assets/showcase/showcase_titan.jpg" width="245" alt="TITAN"></a></td>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/WARP"><img src="assets/social-previews/warp.jpg" width="245" alt="WARP"></a></td>
+</tr>
+<tr>
 <td width="33%" align="center" valign="top"><a href="https://github.com/triwahyu45/XRAY"><img src="assets/social-previews/xray.jpg" width="245" alt="XRAY"></a></td>
+<td width="33%" align="center" valign="top"></td>
+<td width="33%" align="center" valign="top"></td>
 </tr>
 </table>
 
@@ -150,6 +156,7 @@ bash install.sh --target claude --skills all   # targets: antigravity | opencode
 | **[`ATELIER`](https://github.com/triwahyu45/ATELIER)** | Blender 3D Studio | Headless Blender 4.5+/5.x `bpy` PBR sets, CAD-to-Blender cutaways, 60fps NumPy trajectories | Blender 4.5+/5.x, Python/NumPy |
 | **[`DIRECTOR`](https://github.com/triwahyu45/DIRECTOR)** | Video Direction | Treatment, 11-block shot blueprint, `timeline.json`, `scene_spec.json`, & 3-pass critic `fix_card.json` | Sibling [`SAMURAI`](https://github.com/triwahyu45/SAMURAI) CLI |
 | **[`ECHO`](https://github.com/triwahyu45/ECHO)** | Royalty-Free Music | Zero-key non-copyright audio vault CLI: YouTube Audio Library (`yt-dlp`), Openverse (5.2M+), Internet Archive PD/CC0, Wikimedia + `CREDITS.txt` | Python 3.10+ (stdlib), optional `yt-dlp`/FFmpeg |
+| **[`FOLIO`](https://github.com/triwahyu45/FOLIO)** | Docs & Precision Vector | Faithful DOCX/PPTX/XLSX template cloning, Typst/LaTeX/Playwright A4 print handouts & certificates, deterministic raster-to-SVG logo tracing | Python 3.10+, `python-docx`/`openpyxl`, OpenCV/Pillow, Typst/LaTeX |
 | **[`FORGE`](https://github.com/triwahyu45/FORGE)** | 3D CAD & FEM | FreeCAD 1.1 XML-RPC/FEM, Inventor 2026/2027 COM/MCP, `build123d`/`cadgen` 4-layer CAD, STEP interference QA, & FDM DFM | FreeCAD 1.1 / Inventor, `uvx`, `freecad-mcp` |
 | **[`KAGAMI`](https://github.com/triwahyu45/KAGAMI)** | 3D & VRoid Rig | `.vroid` binary Protobuf/UV/BrushHair, NINGYO v2.0 automation, Three.js 60fps cel-shaded VRM 0.0/1.0 clamps, WebCodecs | Python 3.10+, Three.js, [`NINGYO`](https://github.com/triwahyu45/NINGYO) |
 | **[`KITSUNE`](https://github.com/triwahyu45/KITSUNE)** | Social Autopilot | Meta official Instagram Messaging API + cautious manual-assist MuMu Player 12 ADB ops, `/100` profile audit, & rate-limit gates | Meta API or MuMu Player 12 + ADB |
@@ -229,6 +236,7 @@ Core flagships include zero-dependency Python 3.10+ CLI checks (all offline-test
 | DIRECTOR | director/scripts/validate_shotlist.py | Exact frame math (duration * fps), gaps/overlaps, static holds, 0-3s hook |
 | PRISM | prism/scripts/ui_audit.py | HTML/CSS/SVG hygiene, duplicate IDs, CLS risk, mobile overflow, HTTP scripts |
 | `PRISM` | `prism/scripts/img_prompt_lint.py` | Anti-slop optical image prompt linter (7-slot anchors, buzzword ban, pink-elephant check) |
+| `FOLIO` | `folio/scripts/trace_svg.py` | Deterministic raster-to-SVG contour tracer preserving exact geometry and hex layers |
 | SCRIBE | scribe/scripts/copy_lint.py | EN/ID anti-AI-slop, causal beat connectors, burstiness & hook length |
 | KITSUNE | kitsune/scripts/ig_profile_lint.py | Bio clarity /100, caption/hashtag limits, DM burst safety |
 | KAGAMI | kagami/scripts/vrm_check.py | glTF 2.0 / VRM 0.x & 1.0 header, humanoid bones, expressions & license meta |
@@ -240,7 +248,7 @@ Core flagships include zero-dependency Python 3.10+ CLI checks (all offline-test
 
 ## Support & Feedback
 
-All ARSENAL skills are **free and open source under the MIT License**. Maintaining 23+ real-world workflows, CLI tools, tests, and guides takes significant time and effort — if this toolkit helps your projects, please consider supporting or leaving kind feedback:
+All ARSENAL skills are **free and open source under the MIT License**. Maintaining 24 real-world workflows, CLI tools, tests, and guides takes significant time and effort — if this toolkit helps your projects, please consider supporting or leaving kind feedback:
 
 - **Direct QRIS (Indonesia · 0% Fee):** Scan QRIS above — **DETRONICS ID - ELECTRONICS** · NMID: `ID1026581652942` ([Download PNG](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/docs/assets/qris-detronics.png))
 - **🌍 Global / International (PayPal, Visa, Mastercard, Apple/Google Pay):** [SociaBuzz TRIBE — triwahyu45](https://sociabuzz.com/triwahyu45/tribe)

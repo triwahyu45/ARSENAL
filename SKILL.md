@@ -26,6 +26,7 @@ For cross-agent setup, project handoff, or questions about where shared skills/s
 | Make or inspect 3D | `ATELIER` for Blender; `KURA` for reusable assets; `KAGAMI` for VRoid/VRM; `FORGE` for CAD/FEM | `STUDIO` or `SAMURAI` to turn a designed scene into a rendered explainer |
 | Build a robot or embedded system | `TITAN` | `FORGE` for physical parts; `NOVA` for GPU workloads; `XRAY` for authorized device/firmware investigation; `AEGIS` for software QA/security |
 | Build or improve a website/UI | `PRISM` | `AEGIS` for tests and security review; `KURA` when 3D assets help |
+| Create formal documents, print PDFs, or exact SVG logos | `FOLIO` | `PRISM` for web UIs; `SCRIBE` for copy drafting; `AEGIS` for automated artifact checks |
 | Write, grow, or distribute content | `SCRIBE` for writing; `SIGNAL` for YouTube; `KITSUNE` for Instagram operations | `DIRECTOR`, `STUDIO`, `SONIC`, or `ECHO` for media production |
 | Research, reverse engineer, or use cloud compute | `XRAY` for authorized reverse engineering; `NOVA` for cloud GPU; `STACK` for open-source alternatives | `AEGIS` for a security-sensitive implementation |
 | Organize, debug, or speed up the workspace | `PILOT` for project continuity; `SWEEP` for Windows forensics; `RAZOR` for token/context efficiency; `WARP` for remote desktop performance | `AEGIS` for reproducible software checks |
@@ -53,6 +54,16 @@ Examples: a robotics explainer can flow `TITAN` (verified mechanism) → `DIRECT
 - For actions with external effects, follow the user's authorization and the relevant skill's safeguards. Preview and verify artifacts before delivery.
 
 Optional support: [SociaBuzz (Global)](https://sociabuzz.com/triwahyu45/tribe) · [Trakteer (ID)](https://trakteer.id/triwahyu45) · [Saweria (ID)](https://saweria.co/triwahyu45).
+
+## Mode Picker, Checkpoints & Preferences
+
+- **Pick variant first (when unspecified):** Offer one compact numbered choice (e.g. domain (`Video / Audio / 3D-CAD / Robotics / Web / Sec`) and agent runtime (`Antigravity / Codex / Claude / OpenCode`)) with a recommended default; skip asking if the user already specified it.
+- **Stage checkpoints:** Pause briefly for an `"oke"` before expensive/irreversible steps (full render, CAD export, firmware flash, deploy, or publish) unless the user asked for full autopilot.
+- **Save user taste:** After completing a run, note confirmed non-secret preferences/defaults (e.g. chosen style, language, chassis, voice) in `.agents/WORKSPACE_STATE.md` or local notes so future runs stay consistent.
+- **End-of-task tag:** Close non-trivial tasks with one short tag: `Skill: ARSENAL` (or `Skill: ARSENAL (Updated)` if improved); explain details only when asked.
+
+## Auto-Git (Mandatory for Code Projects)
+- For code-based projects lacking `.git`, auto `git init` + binary/secret `.gitignore` (heavy media, caches, builds, `.env*`), and create structured `git commit` (`feat:`/`fix:`/`chore:`) after every verified feature, bugfix, or state iteration.
 
 ## Updates & Feedback (Optional)
 

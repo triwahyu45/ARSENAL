@@ -9,7 +9,7 @@
       "aspect": "9:16",
       "duration": "0:08",
       "skills": ["DIRECTOR", "STUDIO", "FORGE", "TITAN"],
-      "input": "Project assets + 23 skill specs",
+      "input": "Project assets + 24 skill specs",
       "output": "1080×1920 vertical promo cut (v14)",
       "prompt": "Use DIRECTOR + STUDIO to storyboard and render a fast-paced promo reel highlighting our CAD, robotics, and coding skills."
     },

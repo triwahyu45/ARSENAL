@@ -308,6 +308,34 @@
     "prompt": "Use PRISM to build a dark obsidian interactive landing page with crisp mobile layout, and verify zero console errors."
   },
   {
+    "name": "FOLIO",
+    "category": "Design & Web",
+    "description": "Formal document and precision vector suite: faithful DOCX/PPTX/XLSX template cloning without corrupting originals, Typst/LaTeX/Playwright A4 print reports and certificates, and deterministic raster-to-SVG logo tracing (zero AI hallucination).",
+    "summary": "Clone office templates, lay out A4 print reports, and trace exact SVGs.",
+    "repo": "https://github.com/triwahyu45/FOLIO",
+    "skillUrl": "https://github.com/triwahyu45/FOLIO/blob/main/SKILL.md",
+    "image": "assets/folio.webp",
+    "tags": [
+      "Scripts",
+      "Templates",
+      "Evals"
+    ],
+    "tools": [
+      "scripts/trace_svg.py"
+    ],
+    "materials": [
+      "Reference guides (references/)",
+      "A4 starter templates (templates/)",
+      "Evaluation fixtures (evals/)"
+    ],
+    "flow": [
+      "Template / logo raster",
+      "Exact clone or contour trace",
+      "Print-ready doc / clean SVG"
+    ],
+    "prompt": "Use FOLIO to clone this DOCX report template faithfully for the new month, lay out a clean A4 handout, or trace this PNG logo into a layered exact SVG."
+  },
+  {
     "name": "ATELIER",
     "category": "3D, VRoid & CAD",
     "description": "Headless Blender 4.5+/5.x 3D PBR & bpy Python cinema studio for virtual softbox sets, CAD-to-Blender cutaway/exploded shading, and 60fps NumPy trajectories. Use when rendering photorealistic PBR 3D scenes or CAD animations in Blender. Do NOT use for parametric CAD modeling (use forge) or real-time browser Three.js apps (use prism).",

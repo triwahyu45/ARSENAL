@@ -6,143 +6,205 @@ const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
+/* INLINE SVG ICON SYSTEM (zero innerHTML, zero emojis) */
+const SVG_NS = "http://www.w3.org/2000/svg";
+const ICON_DEFS = {
+  play: { fill: true, paths: [{ d: "M8 5.14v13.72c0 .79.87 1.27 1.54.84l10.67-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14Z" }] },
+  pause: { fill: true, paths: [{ tag: "rect", x: "6", y: "4.5", width: "4.5", height: "15", rx: "1" }, { tag: "rect", x: "13.5", y: "4.5", width: "4.5", height: "15", rx: "1" }] },
+  spinner: { paths: [{ d: "M21 12a9 9 0 1 1-6.219-8.56" }], spin: true },
+  music: { paths: [{ d: "M9 18V5l12-2v13" }, { tag: "circle", cx: "6", cy: "18", r: "3" }, { tag: "circle", cx: "18", cy: "16", r: "3" }] },
+  volume: { paths: [{ d: "M11 5 6 9H2v6h4l5 4V5Z" }, { d: "M15.54 8.46a5 5 0 0 1 0 7.07" }, { d: "M19.07 4.93a10 10 0 0 1 0 14.14" }] },
+  mute: { paths: [{ d: "M11 5 6 9H2v6h4l5 4V5Z" }, { d: "m22 9-6 6" }, { d: "m16 9 6 6" }] },
+  check: { paths: [{ d: "M20 6 9 17l-5-5" }] },
+  ext: { paths: [{ d: "M7 17 17 7" }, { d: "M7 7h10v10" }] },
+  film: { paths: [{ tag: "rect", x: "2", y: "4", width: "20", height: "16", rx: "2" }, { d: "m10 9 5 3-5 3V9Z" }] },
+  camera: { paths: [{ d: "M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z" }, { tag: "circle", cx: "12", cy: "13", r: "3" }] },
+  globe: { paths: [{ tag: "circle", cx: "12", cy: "12", r: "10" }, { d: "M2 12h20" }, { d: "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" }] },
+  pen: { paths: [{ d: "M12 20h9" }, { d: "M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" }] },
+  headphones: { paths: [{ d: "M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" }] },
+  cpu: { paths: [{ tag: "rect", x: "5", y: "5", width: "14", height: "14", rx: "2" }, { tag: "rect", x: "9", y: "9", width: "6", height: "6" }, { d: "M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" }] },
+  shield: { paths: [{ d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" }] },
+  file: { paths: [{ d: "M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2Z" }, { d: "M14 2v6h6" }] },
+};
+
+function makeIcon(name, sizeClass = "ico") {
+  const def = ICON_DEFS[name] || ICON_DEFS.ext;
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("class", sizeClass + (def.spin ? " ico-spin" : ""));
+  if (def.fill) {
+    svg.setAttribute("fill", "currentColor");
+  } else {
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.85");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+  }
+  for (const spec of def.paths) {
+    const el = document.createElementNS(SVG_NS, spec.tag || "path");
+    for (const [k, v] of Object.entries(spec)) {
+      if (k !== "tag") el.setAttribute(k, String(v));
+    }
+    svg.append(el);
+  }
+  return svg;
+}
+
+function setIconLabel(btn, iconName, text, sizeClass = "ico ico-sm") {
+  if (!btn) return;
+  btn.replaceChildren(makeIcon(iconName, sizeClass), node("span", text));
+}
+
+function setBtnIcon(btn, iconName, sizeClass = "ico") {
+  if (!btn) return;
+  btn.replaceChildren(makeIcon(iconName, sizeClass));
+}
+
 const I18N = {
   en: {
     navDemos: "Demos", navAudio: "Audio", navStacks: "Stacks", navSkills: "Skills", navSupport: "Support",
-    heroBadge: "OPEN SOURCE · LOCAL-FIRST AGENT SKILLS",
-    heroEm: "23 free", heroRest: "skills built for real outputs",
-    heroLede: "Watch finished clips made with ARSENAL, play our original generated soundtracks, pick a workflow combo, and install only what your agent needs.",
-    ctaDemos: "Watch real demos ↓", ctaPlay: "♪ Play Soundtrack", ctaPause: "⏸ Pause Soundtrack", ctaSupport: "♥ Support & Donate",
-    audioCue: "♪ Tap: play Gundul Pacul",
+    heroBadge: "Open source · Local-first agent skills",
+    heroEm: "24 free", heroRest: "skills built for real outputs",
+    heroLede: "Watch finished clips made with ARSENAL, play original generated soundtracks, pick a workflow combo, and install only what your agent needs.",
+    ctaDemos: "Watch demos", ctaPlay: "Play soundtrack", ctaPause: "Pause soundtrack", ctaSupport: "Support",
+    audioCue: "Tap to play Gundul Pacul",
     statFlagships: "Flagships", statDemos: "Demos", statTracks: "Tracks", statLicense: "License",
-    tfAll: "All (37)", tfDaerah: "Regional (31)", tfBand: "Full Band (6)",
-    openQueue: "☰ All 37", queueTitle: "Song List (37)", searchTracks: "Search song title...",
+    stripCount: "24 flagship skills",
+    stripMit: "MIT licensed",
+    stripTracks: "37 original tracks",
+    stripPriv: "Zero telemetry",
+    tfAll: "All (37)", tfDaerah: "Regional (31)", tfBand: "Full band (6)",
+    openQueue: "All 37", queueTitle: "Song list (37)", searchTracks: "Search song title...",
     tapQueue: "· Tap for list · swipe to skip", queueEmpty: "No songs match your search.",
-    installTitle: "Install ARSENAL", targetLabel: "Target", tabSingle: "Single Skill",
-    gitReq: "Git required · free & open source", copyInstall: "Copy Install",
-    soundLabel: "ORIGINAL AUDIO LAB", soundTitle: "Listen while you explore",
-    soundHint: "Generated & composed in-house with our audio workflow — tap play to turn on the vibe.",
-    showLabel: "REAL OUTPUTS", showTitle: "See it in action",
-    ioInput: "INPUT", ioOutput: "OUTPUT", skillsUsed: "SKILLS USED",
-    examplePrompt: "EXAMPLE PROMPT", copyPrompt: "Copy Prompt",
-    buildLabel: "WORKFLOW COMBOS", buildTitle: "What do you want to build?",
-    buildHint: "Pick a goal to get the exact skill combo, prompt, and install command.",
-    comboSkills: "COMBO SKILLS", starterPrompt: "STARTER PROMPT",
-    installCombo: "INSTALL THIS COMBO", copyCombo: "Copy Combo",
-    catLabel: "THE CATALOG", catTitle: "Explore all 23 skills",
-    searchPlaceholder: "Search skills or tools ( / )", hasDemo: "▶ Has demo",
-    startLabel: "QUICK START", startTitle: "From install to first output",
-    s1Title: "Install", s1Body: "Pick your agent and shell above (or grab a mission combo), then run the command in your terminal.",
+    installTitle: "Install ARSENAL", targetLabel: "Target", tabSingle: "Single skill",
+    gitReq: "Git required · Free and open source", copyInstall: "Copy install",
+    soundLabel: "Original audio lab", soundTitle: "Listen while you explore",
+    soundHint: "Scroll sideways to browse, tap any track to play, or open the full queue.",
+    showLabel: "Real outputs", showTitle: "See it in action",
+    ioInput: "Input", ioOutput: "Output", skillsUsed: "Skills used",
+    examplePrompt: "Example prompt", copyPrompt: "Copy prompt",
+    buildLabel: "Workflow combos", buildTitle: "Start from a workflow combo",
+    buildHint: "Pick a pipeline to get the ordered skill list, prompt, and install command.",
+    comboSkills: "Combo skills", starterPrompt: "Starter prompt",
+    installCombo: "Install this combo", copyCombo: "Copy combo",
+    catLabel: "The catalog", catTitle: "Explore all 24 skills",
+    searchPlaceholder: "Search skills or tools ( / )", hasDemo: "Has demo",
+    startLabel: "Quick start", startTitle: "From install to first output",
+    s1Title: "Install", s1Body: "Pick your agent and shell above (or grab a workflow combo), then run the command in your terminal.",
     s2Title: "Ask with a prompt", s2Body: "Copy any starter prompt from the demos or skill drawers into Antigravity, OpenCode, Claude Code, or Codex.",
-    s3Title: "Updates & privacy", s3Body: "Optional read-only update check runs at most once every 7 days. Zero telemetry; feedback is strictly opt-in.",
+    s3Title: "Updates and privacy", s3Body: "Optional read-only update check runs at most once every 7 days. Zero telemetry; feedback is strictly opt-in.",
     privacyLine: "Every release passes a local secret scan and SkillSpector audit before pushing to GitHub.",
-    supLabel: "SUPPORT THE CREATOR", supTitle: "Built from scratch. Free forever.",
-    supNote: "Honestly, building, testing, documenting, and maintaining 23+ real-world AI skills takes huge time, hardware, and sleepless nights. Everything stays 100% free & MIT licensed — if ARSENAL helps your work, even a small coffee/tip truly keeps me going and funds future updates. Kind feedback and a GitHub Star mean the world too!",
-    supGlobalBadge: "🌍 GLOBAL · RECOMMENDED",
+    supLabel: "Support the project", supTitle: "Built from scratch. Free forever.",
+    supNote: "Building, testing, documenting, and maintaining 24 local-first AI agent skills takes real time and hardware. Everything stays free under the MIT license. If ARSENAL saves you time, a small coffee helps fund updates. Feedback and a GitHub Star help just as much.",
+    supGlobalBadge: "Global · Recommended",
     supGlobalPay: "PayPal · Visa · Mastercard · Amex · UnionPay · Apple Pay · Google Pay",
-    supBtnGlobal: "Support Globally ↗",
-    supIdBadge: "🇮🇩 INDONESIA", supIdBadge2: "🇮🇩 INDONESIA",
-    supTrakteerPay: "QRIS · GoPay · DANA · OVO · Bank Transfer (international cards limited)",
-    supBtnTrakteer: "Treat a Coffee on Trakteer ↗",
-    supSaweriaPay: "QRIS · GoPay · DANA · OVO · ShopeePay · Virtual Account",
-    supBtnSaweria: "Support on Saweria ↗",
-    supQrisBadge: "🇮🇩 INDONESIA · 0% FEE",
-    supQrisPay: "Scan directly with any bank or e-wallet (GoPay, DANA, OVO, ShopeePay, m-Banking) — no login needed.",
-    supBtnQris: "Show QRIS Code ⤢",
+    supBtnGlobal: "Support globally",
+    supIdBadge: "Indonesia", supIdBadge2: "Indonesia",
+    supTrakteerPay: "QRIS · GoPay · DANA · OVO · Bank transfer (international cards limited)",
+    supBtnTrakteer: "Support on Trakteer",
+    supSaweriaPay: "QRIS · GoPay · DANA · OVO · ShopeePay · Virtual account",
+    supBtnSaweria: "Support on Saweria",
+    supQrisBadge: "Indonesia · 0% fee",
+    supQrisPay: "Scan directly with any bank or e-wallet app (GoPay, DANA, OVO, ShopeePay, m-Banking). No login needed.",
     qrisTitle: "Direct QRIS",
     qrisSub: "DETRONICS ID - ELECTRONICS · Scan with any bank or e-wallet app.",
-    qrisCopy: "Copy NMID", qrisDownload: "⬇ Download QRIS", qrisZoom: "⤢ Zoom QRIS",
-    supStar: "⭐ Star on GitHub", supFeedback: "💬 Leave Kind Feedback / Bug Report",
-    tryAgent: "TRY ASKING YOUR AGENT", includedTools: "Included tools and materials", copySkillInstall: "Copy Skill Install",
-    comLabel: "COMMUNITY COMMENTS", comTitle: "Leave a comment or skill review",
+    qrisCopy: "Copy NMID", qrisDownload: "Download QRIS", qrisZoom: "Zoom QRIS",
+    supStar: "Star on GitHub", supFeedback: "Send feedback or bug report",
+    tryAgent: "Try asking your agent", includedTools: "Included tools and materials", copySkillInstall: "Copy skill install",
+    comLabel: "Community comments", comTitle: "Leave a comment or skill review",
     comHint: "Comment on the overall showcase or pick any specific skill below.",
-    comTargetLbl: "Topic / Skill", comNameLbl: "Name (optional)", comBodyLbl: "Your Comment",
+    comTargetLbl: "Topic / skill", comNameLbl: "Name (optional)", comBodyLbl: "Your comment",
     comNamePlaceholder: "Your name", comTextPlaceholder: "Share thoughts or skill feedback...",
-    comSubmit: "💬 Post Comment on GitHub ↗", comAlt: "Or quick note via SociaBuzz ↗",
-    comFilterLbl: "Filter", comViewAll: "All threads on GitHub ↗",
-    comGeneral: "Showcase General (All)", comEmpty: "No comments yet — be the first to comment!",
-    comSavedMsg: "GitHub comment form opened! Saved a local preview for your session.",
-    detailComHead: "COMMENTS ON THIS SKILL", detailComBtn: "💬 Write Comment ↗",
-    copied: "Copied ✓",
+    comSubmit: "Post on GitHub", comAlt: "Note via SociaBuzz",
+    comFilterLbl: "Filter", comViewAll: "All threads on GitHub",
+    comGeneral: "Showcase general (all)", comEmpty: "No comments yet. Be the first to comment.",
+    comSavedMsg: "GitHub comment form opened. Saved a local preview for your session.",
+    detailComHead: "Comments on this skill", detailComBtn: "Write comment",
+    copied: "Copied",
     countTpl: (m, t, d) => m ? m + " of " + t + " skills" + (d ? " with demo video" : "") : "No matching skills. Try another search or clear filters.",
-    finderLabel: "QUICK SKILL FINDER",
+    finderLabel: "Quick skill finder",
     finderTitle: "What do you want to make?",
-    finderHint: "Tap a goal below to filter the exact matching skills in the catalog.",
-    finderClear: "Show all 23",
+    finderHint: "Select a goal below to filter the matching skills in the catalog.",
+    finderClear: "Show all 24",
     finderActiveTpl: (label, n) => "Showing " + n + " skills for: " + label,
-    dirLabel: "COMPLETE INDEX",
-    dirTitle: "All 23 skills by category",
-    dirHint: "Scan every skill at a glance. Click any row to open its full drawer & install command.",
-    dirDemo: "▶ Demo",
+    dirLabel: "Complete index",
+    dirTitle: "All 24 skills by category",
+    dirHint: "Scan every skill at a glance. Click any row to open its drawer and install command.",
+    dirDemo: "Demo",
     dirCountTpl: (n) => n + (n === 1 ? " skill" : " skills"),
   },
   id: {
     navDemos: "Demo", navAudio: "Audio", navStacks: "Kombo", navSkills: "Skill", navSupport: "Dukung",
-    heroBadge: "OPEN SOURCE · SKILL AGENT LOKAL",
-    heroEm: "23 skill", heroRest: "gratis buat hasil nyata",
+    heroBadge: "Open source · Skill agent lokal",
+    heroEm: "24 skill", heroRest: "gratis buat hasil nyata",
     heroLede: "Tonton hasil video asli ARSENAL, putar musik soundtrack karya sendiri, pilih paket kombo sesuai kebutuhan, lalu install cuma skill yang kamu pakai.",
-    ctaDemos: "Lihat demo asli ↓", ctaPlay: "♪ Putar Musik", ctaPause: "⏸ Jeda Musik", ctaSupport: "♥ Dukung & Donasi",
-    audioCue: "♪ Ketuk: putar Gundul Pacul",
+    ctaDemos: "Lihat demo", ctaPlay: "Putar musik", ctaPause: "Jeda musik", ctaSupport: "Dukung",
+    audioCue: "Ketuk untuk putar Gundul Pacul",
     statFlagships: "Flagship", statDemos: "Demo", statTracks: "Lagu", statLicense: "Lisensi",
-    tfAll: "Semua (37)", tfDaerah: "Lagu Daerah (31)", tfBand: "Musik Band (6)",
-    openQueue: "☰ Semua 37", queueTitle: "Daftar Lagu (37)", searchTracks: "Cari judul lagu...",
+    stripCount: "24 skill flagship",
+    stripMit: "Lisensi MIT",
+    stripTracks: "37 lagu orisinal",
+    stripPriv: "Nol telemetri",
+    tfAll: "Semua (37)", tfDaerah: "Lagu daerah (31)", tfBand: "Musik band (6)",
+    openQueue: "Semua 37", queueTitle: "Daftar lagu (37)", searchTracks: "Cari judul lagu...",
     tapQueue: "· Ketuk buat daftar · geser buat ganti", queueEmpty: "Lagu tidak ditemukan.",
-    installTitle: "Install ARSENAL", targetLabel: "Agent", tabSingle: "1 Skill",
-    gitReq: "Perlu Git · gratis & open source", copyInstall: "Salin Perintah",
-    soundLabel: "LAB AUDIO ASLI", soundTitle: "Dengerin musik sambil eksplor",
-    soundHint: "Musik dibuat & digenerate sendiri dengan alur audio kami — klik play biar web nggak sepi.",
-    showLabel: "HASIL ASLI", showTitle: "Lihat saat dipakai",
-    ioInput: "MASUKAN", ioOutput: "HASIL", skillsUsed: "SKILL DIPAKAI",
-    examplePrompt: "CONTOH PROMPT", copyPrompt: "Salin Prompt",
-    buildLabel: "KOMBO WORKFLOW", buildTitle: "Kamu mau bikin apa?",
-    buildHint: "Pilih tujuan buat langsung dapat urutan skill, contoh prompt, dan perintah install gabungan.",
-    comboSkills: "SKILL DALAM KOMBO", starterPrompt: "PROMPT AWAL",
-    installCombo: "INSTALL KOMBO INI", copyCombo: "Salin Kombo",
-    catLabel: "KATALOG SKILL", catTitle: "Jelajahi semua 23 skill",
-    searchPlaceholder: "Cari skill atau alat ( / )", hasDemo: "▶ Ada demo",
-    startLabel: "MULAI CEPAT", startTitle: "Dari install sampai hasil pertama",
+    installTitle: "Install ARSENAL", targetLabel: "Agent", tabSingle: "1 skill",
+    gitReq: "Perlu Git · Gratis dan open source", copyInstall: "Salin perintah",
+    soundLabel: "Lab audio asli", soundTitle: "Dengerin musik sambil eksplor",
+    soundHint: "Geser ke samping untuk mencari, ketuk lagu untuk memutar, atau buka daftar lengkap.",
+    showLabel: "Hasil asli", showTitle: "Lihat saat dipakai",
+    ioInput: "Masukan", ioOutput: "Hasil", skillsUsed: "Skill dipakai",
+    examplePrompt: "Contoh prompt", copyPrompt: "Salin prompt",
+    buildLabel: "Kombo workflow", buildTitle: "Mulai dari kombo alur kerja",
+    buildHint: "Pilih tujuan untuk dapat urutan skill, contoh prompt, dan perintah install gabungan.",
+    comboSkills: "Skill dalam kombo", starterPrompt: "Prompt awal",
+    installCombo: "Install kombo ini", copyCombo: "Salin kombo",
+    catLabel: "Katalog skill", catTitle: "Jelajahi semua 24 skill",
+    searchPlaceholder: "Cari skill atau alat ( / )", hasDemo: "Ada demo",
+    startLabel: "Mulai cepat", startTitle: "Dari install sampai hasil pertama",
     s1Title: "Install", s1Body: "Pilih agent dan shell di atas (atau pakai kombo), lalu jalankan perintahnya di terminal.",
     s2Title: "Pakai prompt", s2Body: "Salin contoh prompt dari demo atau detail skill ke Antigravity, OpenCode, Claude Code, atau Codex.",
-    s3Title: "Update & privasi", s3Body: "Cek update opsional hanya baca maksimal 7 hari sekali. Nol telemetri; feedback cuma jalan kalau kamu izinkan.",
+    s3Title: "Update dan privasi", s3Body: "Cek update opsional hanya baca maksimal 7 hari sekali. Nol telemetri; feedback cuma jalan jika diizinkan.",
     privacyLine: "Setiap rilis melewati scan secret lokal dan audit SkillSpector sebelum dipush ke GitHub.",
-    supLabel: "DUKUNG PEMBUATNYA", supTitle: "Dibikin dari nol. Tetap gratis.",
-    supNote: "Jujur, bikin, menguji, merapikan, dan update 23+ skill AI ini butuh banyak waktu, perangkat, dan begadang. Semua tetap aku bagikan 100% gratis & open source (MIT) — kalau ARSENAL membantu kerjaanmu, traktir kopi/donasi kecil aja sudah sangat berarti buat terus lanjut update. Feedback positif & bintang di GitHub juga sangat aku harapkan!",
-    supGlobalBadge: "🌍 GLOBAL · INTERNASIONAL",
+    supLabel: "Dukung pembuatnya", supTitle: "Dibikin dari nol. Tetap gratis.",
+    supNote: "Membangun, menguji, merapikan, dan memperbarui 24 skill AI ini butuh banyak waktu dan perangkat. Semuanya tetap gratis di bawah lisensi MIT. Jika ARSENAL membantu pekerjaanmu, dukungan kecil sangat membantu pembaruan berikutnya. Feedback dan bintang di GitHub juga berarti besar.",
+    supGlobalBadge: "Global · Direkomendasikan",
     supGlobalPay: "PayPal · Visa · Mastercard · Amex · UnionPay · Apple Pay · Google Pay",
-    supBtnGlobal: "Dukung dari Luar Negeri ↗",
-    supIdBadge: "🇮🇩 INDONESIA", supIdBadge2: "🇮🇩 INDONESIA",
-    supTrakteerPay: "QRIS · GoPay · DANA · OVO · Transfer Bank (kartu luar negeri terbatas)",
-    supBtnTrakteer: "Traktir Kopi di Trakteer ↗",
-    supSaweriaPay: "QRIS · GoPay · DANA · OVO · ShopeePay · Virtual Account",
-    supBtnSaweria: "Dukung lewat Saweria ↗",
-    supQrisBadge: "🇮🇩 INDONESIA · TANPA POTONGAN",
-    supQrisPay: "Scan langsung dari semua m-Banking & e-wallet (GoPay, DANA, OVO, ShopeePay) — tanpa login.",
-    supBtnQris: "Lihat Kode QRIS ⤢",
-    qrisTitle: "QRIS Langsung",
+    supBtnGlobal: "Dukung dari luar negeri",
+    supIdBadge: "Indonesia", supIdBadge2: "Indonesia",
+    supTrakteerPay: "QRIS · GoPay · DANA · OVO · Transfer bank (kartu luar negeri terbatas)",
+    supBtnTrakteer: "Dukung lewat Trakteer",
+    supSaweriaPay: "QRIS · GoPay · DANA · OVO · ShopeePay · Virtual account",
+    supBtnSaweria: "Dukung lewat Saweria",
+    supQrisBadge: "Indonesia · 0% potongan",
+    supQrisPay: "Scan langsung dari semua m-Banking dan e-wallet (GoPay, DANA, OVO, ShopeePay). Tanpa login.",
+    qrisTitle: "QRIS langsung",
     qrisSub: "DETRONICS ID - ELECTRONICS · Scan pakai m-Banking atau e-wallet mana saja.",
-    qrisCopy: "Salin NMID", qrisDownload: "⬇ Unduh QRIS", qrisZoom: "⤢ Perbesar QRIS",
-    supStar: "⭐ Beri Bintang di GitHub", supFeedback: "💬 Kirim Feedback / Laporan Bug",
-    tryAgent: "COBA TANYA KE AGENTMU", includedTools: "Alat dan materi di dalamnya", copySkillInstall: "Salin Install Skill",
-    comLabel: "KOLOM KOMENTAR", comTitle: "Kirim komentar atau ulasan skill",
-    comHint: "Bisa komen soal web showcase secara umum atau pilih masing-masing skill.",
-    comTargetLbl: "Untuk / Skill", comNameLbl: "Nama (opsional)", comBodyLbl: "Isi Komentar",
+    qrisCopy: "Salin NMID", qrisDownload: "Unduh QRIS", qrisZoom: "Perbesar QRIS",
+    supStar: "Beri bintang di GitHub", supFeedback: "Kirim feedback / laporan bug",
+    tryAgent: "Coba tanya ke agentmu", includedTools: "Alat dan materi di dalamnya", copySkillInstall: "Salin install skill",
+    comLabel: "Kolom komentar", comTitle: "Kirim komentar atau ulasan skill",
+    comHint: "Bisa berkomentar soal showcase secara umum atau pilih masing-masing skill.",
+    comTargetLbl: "Untuk / skill", comNameLbl: "Nama (opsional)", comBodyLbl: "Isi komentar",
     comNamePlaceholder: "Namamu", comTextPlaceholder: "Tulis masukan atau pengalaman pakai skill...",
-    comSubmit: "💬 Kirim Komentar via GitHub ↗", comAlt: "Atau pesan cepat via SociaBuzz ↗",
-    comFilterLbl: "Filter", comViewAll: "Semua diskusi di GitHub ↗",
-    comGeneral: "Showcase Umum (Semua)", comEmpty: "Belum ada komentar di sini — jadilah yang pertama!",
-    comSavedMsg: "Halaman kirim komentar GitHub dibuka! Pratinjau tersimpan di sesimu.",
-    detailComHead: "KOMENTAR UNTUK SKILL INI", detailComBtn: "💬 Tulis Komentar ↗",
-    copied: "Tersalin ✓",
+    comSubmit: "Kirim via GitHub", comAlt: "Pesan lewat SociaBuzz",
+    comFilterLbl: "Filter", comViewAll: "Semua diskusi di GitHub",
+    comGeneral: "Showcase umum (semua)", comEmpty: "Belum ada komentar. Jadilah yang pertama.",
+    comSavedMsg: "Halaman kirim komentar GitHub dibuka. Pratinjau tersimpan di sesimu.",
+    detailComHead: "Komentar untuk skill ini", detailComBtn: "Tulis komentar",
+    copied: "Tersalin",
     countTpl: (m, t, d) => m ? m + " dari " + t + " skill" + (d ? " dengan video demo" : "") : "Tidak ada skill yang cocok. Coba kata kunci atau filter lain.",
-    finderLabel: "PENCARI SKILL CEPAT",
+    finderLabel: "Pencari skill cepat",
     finderTitle: "Mau bikin apa?",
     finderHint: "Ketuk tujuan di bawah untuk langsung menyaring skill yang pas di katalog.",
-    finderClear: "Tampilkan semua 23",
+    finderClear: "Tampilkan semua 24",
     finderActiveTpl: (label, n) => "Menampilkan " + n + " skill untuk: " + label,
-    dirLabel: "INDEKS LENGKAP",
-    dirTitle: "Daftar 23 skill per kategori",
-    dirHint: "Lihat semua skill sekilas. Klik baris mana saja untuk buka detail & perintah install.",
-    dirDemo: "▶ Demo",
+    dirLabel: "Indeks lengkap",
+    dirTitle: "Daftar 24 skill per kategori",
+    dirHint: "Lihat semua skill sekilas. Klik baris mana saja untuk buka detail dan perintah install.",
+    dirDemo: "Demo",
     dirCountTpl: (n) => n + " skill",
   }
 };
@@ -150,87 +212,81 @@ const I18N = {
 const FINDER_GROUPS = [
   {
     id: "video",
-    icon: "🎬",
-    accent: "#ccff00",
+    icon: "film",
     skills: ["DIRECTOR", "STUDIO", "SAMURAI", "LENS"],
-    en: { title: "Edit & Make Videos", desc: "Storyboards, kinetic reels, deterministic MP4 & AI hybrid cinema." },
-    id: { title: "Edit / Bikin Video", desc: "Storyboard, reel kinetik, render MP4 presisi & sinema hybrid AI." },
+    en: { title: "Edit and make videos", desc: "Storyboards, kinetic reels, deterministic MP4, and AI hybrid cinema." },
+    id: { title: "Edit dan bikin video", desc: "Storyboard, reel kinetik, render MP4 presisi, dan sinema hybrid AI." },
   },
   {
     id: "photo",
-    icon: "📸",
-    accent: "#00f0ff",
+    icon: "camera",
     skills: ["PRISM", "LENS", "ATELIER"],
-    en: { title: "Photo & Anti-Slop Images", desc: "Optical image prompts, keyframe-first shots & Blender softbox renders." },
-    id: { title: "Foto & Gambar Anti-Slop", desc: "Prompt gambar optik anti-slop, keyframe sinematik & render softbox 3D." },
+    en: { title: "Photo and anti-slop images", desc: "Optical image prompts, keyframe-first shots, and Blender softbox renders." },
+    id: { title: "Foto dan gambar anti-slop", desc: "Prompt gambar optik anti-slop, keyframe sinematik, dan render softbox 3D." },
   },
   {
     id: "web3d",
-    icon: "🌐",
-    accent: "#a78bfa",
+    icon: "globe",
     skills: ["PRISM", "KURA", "KAGAMI"],
-    en: { title: "Web UI/UX & Interactive 3D", desc: "Modern interfaces, optimized CC0 3D props & VRoid/VRM character rigs." },
-    id: { title: "UI/UX Web & 3D", desc: "Desain web modern, aset properti 3D ringan & rig karakter VRoid/VRM." },
+    en: { title: "Web UI/UX and interactive 3D", desc: "Clean interfaces, optimized CC0 3D props, and VRoid/VRM character rigs." },
+    id: { title: "UI/UX web dan 3D interaktif", desc: "Desain web modern, aset properti 3D ringan, dan rig karakter VRoid/VRM." },
   },
   {
     id: "writing",
-    icon: "✍️",
-    accent: "#ff7a18",
-    skills: ["SCRIBE", "SIGNAL", "KITSUNE"],
-    en: { title: "Writing, Hooks & Unslop", desc: "Humanized scripts, 0-2s hooks, YouTube packaging & safe IG ops." },
-    id: { title: "Tulisan, Hook & Unslop", desc: "Skrip natural anti-slop, hook 0-2 detik, audit YT & ops IG aman." },
+    icon: "pen",
+    skills: ["SCRIBE", "SIGNAL", "KITSUNE", "FOLIO"],
+    en: { title: "Writing, docs, and vectors", desc: "Humanized scripts, hooks, office templates, A4 print layouts, and exact SVG tracing." },
+    id: { title: "Tulisan, dokumen, dan vektor", desc: "Skrip natural, hook, cloning template kantor, handout A4, dan tracing SVG presisi." },
   },
   {
     id: "audio",
-    icon: "🎧",
-    accent: "#ffd166",
+    icon: "headphones",
     skills: ["SONIC", "ECHO"],
-    en: { title: "Audio, Music & SFX", desc: "Voiceovers, SFX spotting, loudness polish & royalty-free music." },
-    id: { title: "Audio, Musik & SFX", desc: "Voiceover, efek suara, mixing rapi & cari musik bebas royalti." },
+    en: { title: "Audio, music, and SFX", desc: "Voiceovers, SFX spotting, loudness polish, and royalty-free music." },
+    id: { title: "Audio, musik, dan SFX", desc: "Voiceover, efek suara, mixing rapi, dan cari musik bebas royalti." },
   },
   {
     id: "robotics",
-    icon: "🤖",
-    accent: "#6ee7b7",
+    icon: "cpu",
     skills: ["TITAN", "FORGE", "XRAY"],
-    en: { title: "Robotics, Embedded & CAD", desc: "Drivetrain math, STM32/ESP32, parametric CAD & authorized BLE/FW RE." },
-    id: { title: "Robotika, Embedded & CAD", desc: "Hitung motor/firmware, desain CAD parametrik & analisis BLE/firmware." },
+    en: { title: "Robotics, embedded, and CAD", desc: "Drivetrain math, STM32/ESP32, parametric CAD, and authorized BLE/FW RE." },
+    id: { title: "Robotika, embedded, dan CAD", desc: "Hitung motor/firmware, desain CAD parametrik, dan analisis BLE/firmware." },
   },
   {
     id: "ops",
-    icon: "🛡️",
-    accent: "#38bdf8",
+    icon: "shield",
     wide: true,
     skills: ["AEGIS", "PILOT", "SWEEP", "WARP", "RAZOR", "STACK", "NOVA"],
-    en: { title: "Security, PC Cleanup & Token Saving", desc: "SAST/CI checks, workspace handoffs, disk cleanup, low-latency RDP, lean tokens, free OSS picks & cloud GPU planning." },
-    id: { title: "Keamanan, PC & Hemat Token", desc: "Audit keamanan/CI, rapikan repo, bersihkan disk PC, optimasi RDP, hemat token, alternatif OSS gratis & rencana GPU cloud." },
+    en: { title: "Security, PC cleanup, and token saving", desc: "SAST/CI checks, workspace handoffs, disk cleanup, low-latency RDP, lean tokens, free OSS picks, and cloud GPU planning." },
+    id: { title: "Keamanan, PC, dan hemat token", desc: "Audit keamanan/CI, rapikan repo, bersihkan disk PC, optimasi RDP, hemat token, alternatif OSS gratis, dan rencana GPU cloud." },
   },
 ];
 
 const DIR_SUMMARY_ID = {
-  DIRECTOR: "Rencanakan shot, storyboard 11 blok & timing edit video.",
-  SAMURAI: "Validasi scene_spec.json & render MP4 deterministik.",
-  STUDIO: "Buat video kinetik, MV sinkron beat & edit talking-head.",
-  LENS: "Forensik klip, prompt keyframe hemat kredit & loop mulus.",
-  SONIC: "Voiceover TTS, efek suara SFX, ducking & normalisasi audio.",
-  ECHO: "Cari musik bebas royalti lengkap dengan lisensi & CREDITS.txt.",
-  SCRIBE: "Tulis hook 0-2 detik, skrip natural & copywriting anti-slop.",
-  KITSUNE: "Audit profil Instagram /100 & alur balas pesan aman.",
-  SIGNAL: "Skor hook/judul YouTube, potong jeda & analisis retensi.",
-  PRISM: "Bangun UI/UX web, gerak GSAP/Three.js & prompt gambar anti-slop.",
-  ATELIER: "Render 3D PBR softbox & animasi exploded di Blender headless.",
-  KURA: "Koleksi aset properti 3D CC0 ringan & optimasi GLB.",
-  KAGAMI: "Buat avatar VRoid & periksa rig VRM untuk web/VTuber.",
-  FORGE: "Desain CAD parametrik (STEP/STL) & cek interferensi/DFM.",
-  TITAN: "Hitung motor/baterai robot, firmware STM32/ESP32 & ROS 2.",
-  XRAY: "Dokumentasi analisis APK, firmware & paket BLE berizin.",
-  NOVA: "Estimasi VRAM & rencana offload GPU cloud Colab/Kaggle.",
-  PILOT: "Rapikan repo, jaga handoff sesi & audit sebelum push.",
-  WARP: "Optimasi latensi RDP & streaming Moonlight/Sunshine 60fps.",
-  STACK: "Cari alternatif OSS gratis lokal & bandingkan lisensi.",
-  RAZOR: "Pangkas pemborosan token & konteks agent tetap akurat.",
-  AEGIS: "Jalankan tes, scan secret, SAST & hardening CI/CD.",
-  SWEEP: "Audit ruang disk, file duplikat & performa Windows aman.",
+  DIRECTOR: "Rencanakan shot, storyboard 11 blok, dan timing edit video.",
+  SAMURAI: "Validasi scene_spec.json dan render MP4 deterministik.",
+  STUDIO: "Buat video kinetik, MV sinkron beat, dan edit talking-head.",
+  LENS: "Forensik klip, prompt keyframe hemat kredit, dan loop mulus.",
+  SONIC: "Voiceover TTS, efek suara SFX, ducking, dan normalisasi audio.",
+  ECHO: "Cari musik bebas royalti lengkap dengan lisensi dan CREDITS.txt.",
+  SCRIBE: "Tulis hook 0-2 detik, skrip natural, dan copywriting anti-slop.",
+  KITSUNE: "Audit profil Instagram /100 dan alur balas pesan aman.",
+  SIGNAL: "Skor hook/judul YouTube, potong jeda, dan analisis retensi.",
+  PRISM: "Bangun UI/UX web, gerak GSAP/Three.js, dan prompt gambar anti-slop.",
+  FOLIO: "Cloning template DOCX/PPTX/XLSX, dokumen cetak A4, dan tracing SVG presisi.",
+  ATELIER: "Render 3D PBR softbox dan animasi exploded di Blender headless.",
+  KURA: "Koleksi aset properti 3D CC0 ringan dan optimasi GLB.",
+  KAGAMI: "Buat avatar VRoid dan periksa rig VRM untuk web/VTuber.",
+  FORGE: "Desain CAD parametrik (STEP/STL) dan cek interferensi/DFM.",
+  TITAN: "Hitung motor/baterai robot, firmware STM32/ESP32, dan ROS 2.",
+  XRAY: "Dokumentasi analisis APK, firmware, dan paket BLE berizin.",
+  NOVA: "Estimasi VRAM dan rencana offload GPU cloud Colab/Kaggle.",
+  PILOT: "Rapikan repo, jaga handoff sesi, dan audit sebelum push.",
+  WARP: "Optimasi latensi RDP dan streaming Moonlight/Sunshine 60fps.",
+  STACK: "Cari alternatif OSS gratis lokal dan bandingkan lisensi.",
+  RAZOR: "Pangkas pemborosan token dan konteks agent tetap akurat.",
+  AEGIS: "Jalankan tes, scan secret, SAST, dan hardening CI/CD.",
+  SWEEP: "Audit ruang disk, file duplikat, dan performa Windows aman.",
 };
 
 function detectLang() {
@@ -256,16 +312,14 @@ function applyLang(lang) {
   const dict = I18N[state.lang];
   for (const el of document.querySelectorAll("[data-i18n]")) {
     const key = el.dataset.i18n;
-    if (dict[key]) {
-      el.textContent = dict[key];
-    }
+    if (dict[key]) el.textContent = dict[key];
   }
   $("search").placeholder = dict.searchPlaceholder;
   if ($("queue-search")) $("queue-search").placeholder = dict.searchTracks;
   if ($("comment-author")) $("comment-author").placeholder = dict.comNamePlaceholder;
   if ($("comment-text")) $("comment-text").placeholder = dict.comTextPlaceholder;
-  if ($("audio-cue")) $("audio-cue").textContent = dict.audioCue;
-  $("lang-toggle").textContent = state.lang === "id" ? "ID · EN" : "EN · ID";
+  if ($("audio-cue")) setIconLabel($("audio-cue"), "music", dict.audioCue, "ico ico-sm");
+  $("lang-toggle").textContent = state.lang === "id" ? "ID / EN" : "EN / ID";
   $("lang-toggle").title = state.lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
   syncAudioUI();
   if (state.tracks.length) {
@@ -294,10 +348,9 @@ const state = {
       id: "gundul_pacul",
       title: "Gundul Pacul",
       artist: "Jawa Tengah",
-      tag: "JAWA TENGAH",
+      tag: "Jawa Tengah",
       duration: "1:16",
       src: "audio/gundul_pacul.mp3",
-      accent: "#ff7a18",
       group: "daerah",
     },
   ],
@@ -331,8 +384,7 @@ function node(tag, text, className) {
   return el;
 }
 
-/* NATIVE 60FPS INTERSECTION-OBSERVER REVEAL (ZERO SCROLL-EVENT JANK) */
-const TILT_SELECTOR = ".card, .track-card, .support-card, .finder-card, .hero-emblem";
+/* NATIVE 60FPS INTERSECTION-OBSERVER REVEAL */
 let revealObserver = null;
 
 function tagStaggerTargets() {
@@ -347,7 +399,7 @@ function tagStaggerTargets() {
     ".reveal:not(.hero .reveal) .dir-group"
   )) {
     el.setAttribute("data-stagger", "1");
-    el.style.setProperty("--sd", ((idx % 3) * 110 + 90) + "ms");
+    el.style.setProperty("--sd", ((idx % 3) * 100 + 80) + "ms");
     idx += 1;
   }
 }
@@ -407,56 +459,6 @@ function scheduleScrollReveal() {
   updateScrollReveals();
 }
 
-function resetTilt(el) {
-  if (!el) return;
-  el.style.removeProperty("--mx");
-  el.style.removeProperty("--my");
-  el.style.removeProperty("--rx");
-  el.style.removeProperty("--ry");
-}
-
-function bindPointerSpotlight() {
-  if (!hoverFine || REDUCED) return;
-  let activeEl = null;
-  let rafId = 0;
-  let pending = null;
-
-  const flush = () => {
-    rafId = 0;
-    if (!pending) return;
-    const { el, x, y } = pending;
-    pending = null;
-    if (!el.isConnected) return;
-    const rect = el.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const px = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
-    const py = Math.max(0, Math.min(1, (y - rect.top) / rect.height));
-    el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-    el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-    el.style.setProperty("--rx", ((px - 0.5) * 5).toFixed(2) + "deg");
-    el.style.setProperty("--ry", ((0.5 - py) * 5).toFixed(2) + "deg");
-  };
-
-  document.addEventListener("pointermove", (ev) => {
-    if (ev.pointerType && ev.pointerType !== "mouse" && ev.pointerType !== "pen") return;
-    const target = ev.target?.closest?.(TILT_SELECTOR) || null;
-    if (activeEl && activeEl !== target) resetTilt(activeEl);
-    activeEl = target;
-    if (!target) return;
-    pending = { el: target, x: ev.clientX, y: ev.clientY };
-    if (!rafId) rafId = requestAnimationFrame(flush);
-  }, { passive: true });
-
-  const clearActive = () => {
-    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    pending = null;
-    resetTilt(activeEl);
-    activeEl = null;
-  };
-  document.documentElement.addEventListener("pointerleave", clearActive, { passive: true });
-  window.addEventListener("blur", clearActive, { passive: true });
-}
-
 function animateCount(el, target) {
   if (!el || !Number.isFinite(target)) return;
   el.dataset.count = String(target);
@@ -478,21 +480,30 @@ function animateCount(el, target) {
 function initMotion() {
   tagStaggerTargets();
   updateScrollReveals();
-  bindPointerSpotlight();
-
-  // Crisp 520ms cubic ease-out hero stat count-up for initial known stats
   for (const dd of document.querySelectorAll("[data-count]")) {
     const target = Number(dd.dataset.count);
     if (Number.isFinite(target)) animateCount(dd, target);
   }
 }
 
-/* SOUNDTRACK JUKEBOX */
+/* SOUNDTRACK JUKEBOX (NATIVE <audio>, ZERO AudioContext) */
 function fmtTime(sec) {
   if (!isFinite(sec) || sec < 0) return "0:00";
   const m = Math.floor(sec / 60);
   const s = Math.floor(sec % 60);
   return m + ":" + String(s).padStart(2, "0");
+}
+
+function formatTag(tag) {
+  if (!tag) return "";
+  const s = String(tag);
+  if (s !== s.toUpperCase()) return s;
+  return s.toLowerCase().replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+}
+
+function trackIconState(loading, playing) {
+  if (loading) return "spinner";
+  return playing ? "pause" : "play";
 }
 
 function syncAudioUI() {
@@ -503,9 +514,9 @@ function syncAudioUI() {
   const dock = $("audio-dock");
   dock.classList.toggle("is-playing", playing);
   dock.classList.toggle("is-loading", loading);
-  $("dock-play").textContent = loading ? "…" : (playing ? "⏸" : "▶");
+  setBtnIcon($("dock-play"), trackIconState(loading, playing), "ico");
   $("dock-play").setAttribute("aria-label", playing ? "Pause soundtrack" : "Play soundtrack");
-  $("hero-play-btn").textContent = playing ? dict.ctaPause : dict.ctaPlay;
+  setIconLabel($("hero-play-btn"), trackIconState(loading, playing), playing ? dict.ctaPause : dict.ctaPlay, "ico ico-sm");
   if (tr) {
     $("dock-title").textContent = tr.title;
     if ($("dock-count")) $("dock-count").textContent = (state.trackIndex + 1) + " / " + state.tracks.length;
@@ -516,11 +527,12 @@ function syncAudioUI() {
   for (const card of $("track-grid").children) {
     const isCurrent = Number(card.dataset.idx) === state.trackIndex;
     const isPlaying = isCurrent && playing;
+    const isLoading = isCurrent && loading;
     card.classList.toggle("is-active", isCurrent);
     card.classList.toggle("is-playing", isPlaying);
-    card.classList.toggle("is-loading", isCurrent && loading);
+    card.classList.toggle("is-loading", isLoading);
     const btn = card.querySelector(".track-play");
-    if (btn) btn.textContent = isCurrent && loading ? "…" : (isPlaying ? "⏸" : "▶");
+    if (btn) setBtnIcon(btn, trackIconState(isLoading, isPlaying), "ico ico-sm");
   }
   const queueList = $("queue-list");
   if (queueList) {
@@ -528,10 +540,11 @@ function syncAudioUI() {
       if (!row.dataset?.idx) continue;
       const isCurrent = Number(row.dataset.idx) === state.trackIndex;
       const isPlaying = isCurrent && playing;
+      const isLoading = isCurrent && loading;
       row.classList.toggle("is-active", isCurrent);
       row.classList.toggle("is-playing", isPlaying);
       const dot = row.querySelector(".queue-play-dot");
-      if (dot) dot.textContent = isCurrent && loading ? "…" : (isPlaying ? "⏸" : "▶");
+      if (dot) setBtnIcon(dot, trackIconState(isLoading, isPlaying), "ico ico-xs");
     }
   }
 }
@@ -572,7 +585,7 @@ function hideCue() {
 function showCue() {
   const cue = $("audio-cue");
   if (cue && !userPaused && audio.paused) {
-    cue.textContent = I18N[state.lang].audioCue;
+    setIconLabel(cue, "music", I18N[state.lang].audioCue, "ico ico-sm");
     cue.hidden = false;
   }
 }
@@ -611,9 +624,7 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
     syncAudioUI();
     return;
   }
-  if (!fromAuto) {
-    userPaused = false;
-  }
+  if (!fromAuto) userPaused = false;
   state.trackIndex = nextIdx;
   state.trackLoading = true;
   const tr = state.tracks[state.trackIndex];
@@ -621,10 +632,7 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
   syncAudioUI();
   scrollRailToActive($("track-grid"), ".track-card.is-active");
 
-  // Keep the native media stream and call play() in the same user gesture.
-  if (audio.getAttribute("src") !== tr.src) {
-    audio.src = tr.src;
-  }
+  if (audio.getAttribute("src") !== tr.src) audio.src = tr.src;
   audio.dataset.trackId = tr.id;
   const p = audio.play();
   if (p && typeof p.then === "function") {
@@ -658,12 +666,12 @@ function renderTracks() {
     card.dataset.idx = String(idx);
     card.setAttribute("role", "listitem");
     card.setAttribute("aria-label", "Play " + tr.title);
-    card.style.setProperty("--accent", tr.accent || "#ccff00");
-    const playIcon = node("span", "▶", "track-play");
+    const playIcon = node("span", "", "track-play");
     playIcon.setAttribute("aria-hidden", "true");
+    playIcon.append(makeIcon("play", "ico ico-sm"));
     const copy = node("span", "", "track-copy");
     const meta = node("span", "", "track-meta-line");
-    meta.append(node("span", tr.tag, "track-tag"), node("span", "·"), node("span", tr.duration, "track-dur"));
+    meta.append(node("span", formatTag(tr.tag), "track-tag"), node("span", "·"), node("span", tr.duration, "track-dur"));
     copy.append(node("h3", tr.title), meta);
     card.append(playIcon, copy);
     card.addEventListener("click", () => playTrack(idx, true));
@@ -695,12 +703,12 @@ function renderQueueList() {
     row.type = "button";
     row.dataset.idx = String(idx);
     row.setAttribute("role", "listitem");
-    row.style.setProperty("--accent", tr.accent || "#ccff00");
     const num = node("span", String(idx + 1), "queue-num");
-    const dot = node("span", "▶", "queue-play-dot");
+    const dot = node("span", "", "queue-play-dot");
     dot.setAttribute("aria-hidden", "true");
+    dot.append(makeIcon("play", "ico ico-xs"));
     const copy = node("span", "", "queue-copy");
-    copy.append(node("strong", tr.title), node("span", tr.tag, "queue-tag"));
+    copy.append(node("strong", tr.title), node("span", formatTag(tr.tag), "queue-tag"));
     const dur = node("span", tr.duration, "queue-dur");
     row.append(num, dot, copy, dur);
     row.addEventListener("click", () => playTrack(idx, true));
@@ -751,7 +759,7 @@ $("rail-next").addEventListener("click", () => {
   $("track-grid").scrollBy({ left: 320, behavior: REDUCED ? "auto" : "smooth" });
 });
 
-// Swipe left/right on floating dock info area to skip tracks smoothly on mobile
+// Swipe left/right on floating dock info area to skip tracks on mobile
 (() => {
   const dock = $("audio-dock");
   let startX = 0;
@@ -805,7 +813,7 @@ $("dock-prev").addEventListener("click", () => playTrack(state.trackIndex - 1, f
 $("dock-next").addEventListener("click", () => playTrack(state.trackIndex + 1, false));
 $("dock-mute").addEventListener("click", () => {
   audio.muted = !audio.muted;
-  $("dock-mute").textContent = audio.muted ? "🔇" : "🔊";
+  setBtnIcon($("dock-mute"), audio.muted ? "mute" : "volume", "ico ico-sm");
   $("dock-mute").setAttribute("aria-label", audio.muted ? "Unmute audio" : "Mute audio");
 });
 
@@ -840,28 +848,32 @@ function renderCommands() {
   }
 }
 
+async function copyText(text, button) {
+  if (!button) return;
+  const prev = button.dataset.i18n ? I18N[state.lang][button.dataset.i18n] : button.textContent;
+  clearTimeout(button._copyTimer);
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.append(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  setIconLabel(button, "check", I18N[state.lang].copied, "ico ico-xs");
+  button._copyTimer = setTimeout(() => { button.textContent = prev; }, 2000);
+}
+
 function wireCopy(button, getText) {
-  let timer;
+  if (!button) return;
   button.setAttribute("aria-live", "polite");
-  button.addEventListener("click", async () => {
-    clearTimeout(timer);
-    const prev = button.dataset.i18n ? I18N[state.lang][button.dataset.i18n] : button.textContent;
+  button.addEventListener("click", () => {
     const text = typeof getText === "function" ? getText() : getText.textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      button.textContent = I18N[state.lang].copied;
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.append(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-      button.textContent = I18N[state.lang].copied;
-    }
-    timer = setTimeout(() => { button.textContent = prev; }, 2100);
+    copyText(text, button);
   });
 }
 
@@ -962,7 +974,7 @@ function showClip(index, autoplay) {
 function renderPlaylist() {
   const pl = $("playlist");
   const len = state.showcase.length;
-  let cols = 7;
+  let cols = 5;
   if (len <= 6 && len > 0) cols = len;
   else if (len === 12) cols = 6;
   else if (len === 15) cols = 5;
@@ -1046,11 +1058,11 @@ function renderFinder() {
     btn.dataset.finder = g.id;
     btn.setAttribute("role", "listitem");
     btn.setAttribute("aria-pressed", String(state.finderId === g.id));
-    btn.style.setProperty("--fc", g.accent);
 
     const top = node("span", "", "finder-card-top");
-    const icon = node("span", g.icon, "finder-icon");
+    const icon = node("span", "", "finder-icon");
     icon.setAttribute("aria-hidden", "true");
+    icon.append(makeIcon(g.icon, "ico"));
     const textWrap = node("span", "", "finder-copy");
     textWrap.append(node("strong", copy.title, "finder-title"), node("span", copy.desc, "finder-desc"));
     top.append(icon, textWrap);
@@ -1085,10 +1097,16 @@ function renderDirectory() {
       row.type = "button";
       row.dataset.skill = skill.name;
       const purpose = state.lang === "id" ? (DIR_SUMMARY_ID[skill.name] || skill.summary) : skill.summary;
+      const badge = node("span", "", "dir-demo-dot" + (skill.video ? " has-demo" : ""));
+      if (skill.video) {
+        badge.append(makeIcon("play", "ico ico-xs"), node("span", dict.dirDemo));
+      } else {
+        badge.append(makeIcon("ext", "ico ico-xs"));
+      }
       row.append(
         node("span", skill.name, "dir-name"),
         node("span", purpose, "dir-purpose"),
-        node("span", skill.video ? dict.dirDemo : "↗", "dir-demo-dot")
+        badge
       );
       row.addEventListener("click", () => openSkill(skill, row));
       list.append(row);
@@ -1138,7 +1156,9 @@ function renderCards() {
     media.append(img);
 
     if (skill.video) {
-      media.append(node("span", "▶ DEMO", "demo-badge"));
+      const demoBadge = node("span", "", "demo-badge");
+      demoBadge.append(makeIcon("play", "ico ico-xs"), node("span", "Demo"));
+      media.append(demoBadge);
       if (hoverFine) {
         let preview = null;
         card.addEventListener("pointerenter", () => {
@@ -1164,8 +1184,8 @@ function renderCards() {
     }
 
     const body = node("span", "", "card-copy");
-    const title = node("span", skill.name, "card-name");
-    title.append(node("i", "↗"));
+    const title = node("span", "", "card-name");
+    title.append(node("span", skill.name), makeIcon("ext", "ico ico-sm"));
     body.append(
       node("span", skill.category, "card-cat"),
       title,
@@ -1289,7 +1309,7 @@ function renderCommentNodes(container, list) {
   container.replaceChildren(...list.slice(0, 25).map((c) => {
     const card = node("div", "", "comment-item");
     const top = node("div", "", "comment-item-top");
-    top.append(node("span", c.author || "Visitor"), node("span", c.target === "GENERAL" ? "SHOWCASE" : c.target, "comment-tag"));
+    top.append(node("span", c.author || "Visitor"), node("span", c.target === "GENERAL" ? "Showcase" : c.target, "comment-tag"));
     card.append(top, node("p", c.body));
     return card;
   }));
@@ -1303,7 +1323,7 @@ function populateCommentTargets() {
   const dict = I18N[state.lang];
   const opts = [{ v: "GENERAL", t: dict.comGeneral }, ...state.skills.map((s) => ({ v: s.name, t: s.name }))];
   sel.replaceChildren(...opts.map((o) => { const op = node("option", o.t); op.value = o.v; return op; }));
-  flt.replaceChildren(...[{ v: "ALL", t: dict.comGeneral }, { v: "GENERAL", t: "Showcase Only" }, ...state.skills.map((s) => ({ v: s.name, t: s.name }))].map((o) => {
+  flt.replaceChildren(...[{ v: "ALL", t: dict.comGeneral }, { v: "GENERAL", t: "Showcase only" }, ...state.skills.map((s) => ({ v: s.name, t: s.name }))].map((o) => {
     const op = node("option", o.t); op.value = o.v; return op;
   }));
   sel.value = prevSel;
