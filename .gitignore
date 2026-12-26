@@ -1,0 +1,6 @@
+﻿.wrangler/
+feedback-worker/.wrangler/
+__pycache__/
+*.pyc
+.env*
+
