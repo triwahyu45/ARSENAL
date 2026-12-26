@@ -28,7 +28,18 @@
     ],
     "prompt": "Use DIRECTOR to plan a 30s 9:16 tech explainer reel: hook in 0-2s, 11-block storyboard, camera beats, and export timeline.json.",
     "video": "media/director.mp4",
-    "poster": "media/director.webp"
+    "poster": "media/director.webp",
+    "template": {
+      "path": "templates/timeline.json",
+      "url": "https://github.com/triwahyu45/DIRECTOR/blob/main/templates/timeline.json",
+      "lang": "json",
+      "truncated": false,
+      "code": "{\n  \"fps\": 30,\n  \"duration_sec\": 3.0,\n  \"clock_source\": \"voice\",\n  \"beats\": [\n    { \"id\": \"b01\", \"time_sec\": 0.0, \"frame\": 0, \"word\": \"[spark_intro]\", \"strength\": 0.4, \"sfx_id\": \"riser_01\" },\n    { \"id\": \"b02\", \"time_sec\": 0.4, \"frame\": 12, \"word\": \"NO WAY.\", \"strength\": 0.95, \"sfx_id\": \"sub_impact_01\" },\n    { \"id\": \"b03\", \"time_sec\": 1.5, \"frame\": 45, \"word\": \"[whip_cut]\", \"strength\": 0.8, \"sfx_id\": \"whoosh_01\" }\n  ]\n}"
+    },
+    "outputExample": {
+      "en": "11-block storyboard, timeline.json & scene_spec.json ready to render.",
+      "id": "Storyboard 11 blok, timeline.json & scene_spec.json siap dirender."
+    }
   },
   {
     "name": "SAMURAI",
@@ -69,7 +80,18 @@
     ],
     "prompt": "Use SAMURAI to validate scene_spec.json, render a crisp 60fps vertical MP4, mux audio, and run qa_video.py metrics.",
     "video": "media/samurai.mp4",
-    "poster": "media/samurai.webp"
+    "poster": "media/samurai.webp",
+    "template": {
+      "path": "templates/minimal_scene_spec.json",
+      "url": "https://github.com/triwahyu45/SAMURAI/blob/main/templates/minimal_scene_spec.json",
+      "lang": "json",
+      "truncated": true,
+      "code": "{\n  \"meta\": {\n    \"fps\": 30,\n    \"width\": 1920,\n    \"height\": 1080,\n    \"duration_frames\": 90,\n    \"audio_path\": null,\n    \"clock_source\": \"music\",\n    \"renderer\": \"canvas2d\",\n    \"shutter_samples\": 4,\n    \"shutter_angle\": 180,\n    \"linear_light\": true\n  },\n  \"dials\": {\n    \"clock\": \"music\",\n    \"continuity\": \"cut_on_beat\",\n    \"register\": \"clean\",\n    \"text_policy\": \"type_as_hero\"\n  },\n  \"camera\": {\n    \"type\": \"ortho2d\",\n    \"position\": {\n      \"x\": [{ \"t\": 0, \"v\": 0 }],\n      \"y\": [{ \"t\": 0, \"v\": 0 }]\n    },\n    \"zoom\": [\n      { \"t\": 0, \"v\": 1.0 },\n      { \"t\": 3.0, \"v\": 1.05, \"ease\": \"easeOut\" }\n    ]\n  },\n  \"scenes\": [\n    { \"id\": \"s01_intro\", \"start_frame\": 0, \"end_frame\": 90 }\n  ],\n  \"layers\": [\n    {\n      \"id\": \"bg\",\n      \"type\": \"panel_bg\",\n      \"z\": 0,\n      \"scene_id\": \"s01_intro\",\n      \"tracks\": {\n        \"hex\": [{ \"t\": 0, \"v\": \"#090B10\" }],\n        \"glowHex\": [{ \"t\": 0, \"v\": \"#1B2230\" }]\n// ... (open full template on GitHub)"
+    },
+    "outputExample": {
+      "en": "Validated 1080×1920 MP4 rendered deterministically from scene_spec.json.",
+      "id": "Video MP4 1080×1920 hasil render kode deterministik dari scene_spec.json."
+    }
   },
   {
     "name": "STUDIO",
@@ -104,7 +126,18 @@
     ],
     "prompt": "Use STUDIO to build a 3D OLED VS Code kinetic typography MV synced to my song beats at 1080x1920 60fps.",
     "video": "media/studio.mp4",
-    "poster": "media/studio.webp"
+    "poster": "media/studio.webp",
+    "template": {
+      "path": "templates/kinetic_9x16_starter.html",
+      "url": "https://github.com/triwahyu45/STUDIO/blob/main/templates/kinetic_9x16_starter.html",
+      "lang": "html",
+      "truncated": true,
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  <title>Kinetic 9:16 Starter</title>\n  <style>\n    :root {\n      --bg: #07080b;\n      --ink: #f4f1ea;\n      --muted: #8a909e;\n      --accent: #e84b36;\n      --safe-top: 14%;\n      --safe-bottom: 22%;\n      --safe-right: 120px;\n    }\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 1080px; height: 1920px; overflow: hidden;\n      background: var(--bg); color: var(--ink);\n      font-family: Inter, system-ui, -apple-system, sans-serif;\n    }\n    .stage {\n      position: relative; width: 1080px; height: 1920px; overflow: hidden;\n      background:\n        radial-gradient(circle at 50% 44%, rgba(232, 75, 54, 0.22), transparent 58%),\n        linear-gradient(180deg, #0b0d13 0%, #050608 100%);\n    }\n    .grid { position: absolute; inset: 0; opacity: 0.14; }\n    .safe {\n      position: absolute; top: var(--safe-top); bottom: var(--safe-bottom);\n      left: 72px; right: var(--safe-right);\n      display: flex; flex-direction: column; justify-content: center; gap: 28px;\n    }\n    .kicker {\n      font-size: 30px; letter-spacing: 0.22em; text-transform: uppercase;\n      color: var(--accent); font-weight: 700;\n    }\n    .mask { overflow: hidden; padding-bottom: 8px; }\n    .headline {\n      font-size: 116px; line-height: 0.94; font-weight: 900;\n      letter-spacing: -0.04em; transform-origin: left bottom;\n// ... (open full template on GitHub)"
+    },
+    "outputExample": {
+      "en": "Beat-synced 60fps kinetic MV (HTML/CSS/SVG + Playwright + FFmpeg).",
+      "id": "MV kinetik 60fps sinkron beat hasil kode HTML/CSS/SVG + FFmpeg."
+    }
   },
   {
     "name": "LENS",
@@ -128,7 +161,18 @@
       "Optics + keyframe-first prompt",
       "Loop-clean hybrid FX"
     ],
-    "prompt": "Use LENS to inspect this clip's optics/frame drops, design credit-saving keyframe prompts, and verify a seamless loop seam."
+    "prompt": "Use LENS to inspect this clip's optics/frame drops, design credit-saving keyframe prompts, and verify a seamless loop seam.",
+    "template": {
+      "path": "templates/keyframe_shot_sheet.json",
+      "url": "https://github.com/triwahyu45/LENS/blob/main/templates/keyframe_shot_sheet.json",
+      "lang": "json",
+      "truncated": false,
+      "code": "{\n  \"project\": \"my-hybrid-short\",\n  \"aspect\": \"9:16\",\n  \"fps\": 24,\n  \"style_lock\": {\n    \"palette\": [\"#0f172a\", \"#38bdf8\", \"#f59e0b\"],\n    \"lens_default\": \"35mm anamorphic, shallow DOF f/2.0\",\n    \"lighting_story\": \"warm golden practical key from camera left, cool twilight fill\"\n  },\n  \"shots\": [\n    {\n      \"id\": \"S01\",\n      \"duration_sec\": 3.0,\n      \"model\": \"nano-banana -> veo\",\n      \"prompt_7slot\": \"Young roboticist in dark charcoal jacket adjusting a brass wheel module; leaning over steel bench; 35mm at eye height, slight 3/4 angle, f/2.2; warm desk lamp key left, deep shadow right; fine CNC toolpaths and brushed metal scratches; subject right two-thirds with clean left margin; muted slate, raw brass, one amber LED.\",\n      \"avoid\": \"wax skin, neon clutter, floating text, warped fingers\",\n      \"camera_motion\": \"slow push-in 4% linear\",\n      \"transition_out\": \"match-cut on wheel spin\"\n    }\n  ]\n}"
+    },
+    "outputExample": {
+      "en": "Cohesive keyframe shot sheet & motion prompts ready for Veo/Seedance.",
+      "id": "Shot sheet keyframe konsisten & prompt gerak siap dipakai di Veo/Seedance."
+    }
   },
   {
     "name": "SONIC",
@@ -158,7 +202,18 @@
       "TTS / SFX / world score mix",
       "-14 LUFS mastered audio"
     ],
-    "prompt": "Use SONIC to generate a clean voiceover, spot subtle whoosh/click SFX, duck background music, and normalize to -14 LUFS."
+    "prompt": "Use SONIC to generate a clean voiceover, spot subtle whoosh/click SFX, duck background music, and normalize to -14 LUFS.",
+    "template": {
+      "path": "templates/vo_style_and_ducking.json",
+      "url": "https://github.com/triwahyu45/SONIC/blob/main/templates/vo_style_and_ducking.json",
+      "lang": "json",
+      "truncated": true,
+      "code": "{\n  \"version\": \"1.0\",\n  \"loudness_target\": {\n    \"integrated_lufs\": -14.0,\n    \"tolerance_lu\": 1.0,\n    \"true_peak_dbtp\": -1.0,\n    \"lra_target_lu\": [2.0, 5.0],\n    \"sample_rate_hz\": 48000,\n    \"aac_bitrate_kbps\": 320\n  },\n  \"vo_rules\": {\n    \"native_rate_only\": true,\n    \"forbid_atempo_or_rubberband\": true,\n    \"one_take_for_consistency\": true,\n    \"max_words_per_line\": 14,\n    \"inter_shot_gap_sec\": 0.42,\n    \"intra_shot_gap_sec\": 0.2\n  },\n  \"vo_styles\": {\n    \"id_conversational\": {\n      \"language\": \"id-ID\",\n      \"google_ai_studio_style\": \"A warm young Indonesian creator talking directly to one friend across a quiet desk. Relaxed medium pace, brief natural pauses after surprising facts, clear consonant endings, no announcer cadence. Pronounce technical acronyms phonetically.\",\n      \"elevenlabs_inline_tags\": [\"[curious]\", \"[calm]\", \"[surprised]\", \"[softly]\", \"[laughs]\"],\n      \"pronunciation_hints\": {\n        \"AI\": \"ei-ai\",\n        \"UI\": \"yu-ai\",\n        \"API\": \"ei-pi-ai\"\n      }\n    },\n    \"en_editorial\": {\n      \"language\": \"en-US\",\n      \"google_ai_studio_style\": \"A grounded documentary narrator speaking privately to one curious listener. Crisp unhurried pacing, subtle drop in pitch on key claims, natural breath pauses before turns, zero radio-host hype.\",\n      \"elevenlabs_inline_tags\": [\"[calm]\", \"[curious]\", \"[whispers]\", \"[excited]\", \"[sighs]\"],\n      \"pronunciation_hints\": {\n        \"LUFS\": \"luffs\",\n        \"CLI\": \"C-L-I\"\n      }\n    }\n  },\n  \"ffmpeg_ducking\": {\n    \"sidechain_compress_filter\": \"sidechaincompress=threshold=0.04:ratio=6:attack=25:release=280:makeup=1\",\n    \"bgm_base_gain_db\": -12.0,\n// ... (open full template on GitHub)"
+    },
+    "outputExample": {
+      "en": "Clean voiceover + sidechain-ducked SFX mix mastered at broadcast level.",
+      "id": "Voiceover jernih + SFX otomatis ducking siap tayang."
+    }
   },
   {
     "name": "ECHO",
@@ -186,7 +241,18 @@
       "License-filtered vault search",
       "Track + CREDITS.txt"
     ],
-    "prompt": "Use ECHO to find 3 CC0/royalty-free lo-fi engineering background tracks and generate a verified CREDITS.txt."
+    "prompt": "Use ECHO to find 3 CC0/royalty-free lo-fi engineering background tracks and generate a verified CREDITS.txt.",
+    "template": {
+      "path": "templates/audio_vault_query.json",
+      "url": "https://github.com/triwahyu45/ECHO/blob/main/templates/audio_vault_query.json",
+      "lang": "json",
+      "truncated": false,
+      "code": "{\n  \"mood\": \"calm focus cinematic\",\n  \"bpm_range\": [78, 105],\n  \"duration_min_sec\": 60,\n  \"allowed_licenses\": [\"CC0\", \"CC-BY-4.0\", \"YouTube-Audio-Library\"],\n  \"exclude_vocals\": true,\n  \"sources\": [\"openverse\", \"internet-archive\", \"wikimedia\"],\n  \"output\": {\n    \"audio_dir\": \"assets/bgm\",\n    \"credits_file\": \"assets/bgm/CREDITS.txt\",\n    \"loudness_target_lufs\": -16\n  }\n}"
+    },
+    "outputExample": {
+      "en": "Licensed royalty-free tracks + verified CREDITS.txt attribution log.",
+      "id": "Daftar musik bebas royalti tersaring lisensi + file CREDITS.txt otomatis."
+    }
   },
   {
     "name": "SCRIBE",
@@ -214,7 +280,18 @@
       "0-2s hook + Voice DNA draft",
       "Humanized script / copy"
     ],
-    "prompt": "Use SCRIBE to write 5 scroll-stopping 0-2s hooks and a 45s Reels script in plain conversational Indonesian with zero AI slop."
+    "prompt": "Use SCRIBE to write 5 scroll-stopping 0-2s hooks and a 45s Reels script in plain conversational Indonesian with zero AI slop.",
+    "template": {
+      "path": "templates/hook_and_script_brief.md",
+      "url": "https://github.com/triwahyu45/SCRIBE/blob/main/templates/hook_and_script_brief.md",
+      "lang": "markdown",
+      "truncated": false,
+      "code": "# Hook & Script Brief (`SCRIBE`)\n\nCopy and fill before drafting Reels, Shorts, YouTube scripts, or landing-page copy.\n\n## 1. Core Brief\n- **Audience (1 real person):** Who is watching/reading right now?\n- **Format & Ratio:** `Reels / Shorts / YouTube / Thread / Landing Page`\n- **Language & Tone:** `ID / EN` · `casual / punchy / technical / warm`\n- **Single Promise (1 sentence):** What exact payoff do they get by the end?\n- **Verified Facts (do not alter):** Numbers, names, quotes, or timestamps.\n\n## 2. Hook Lab (0–2 s / Line 1)\nDeliver **Topic Clarity + On-Target Curiosity** immediately — zero throat-clearing.\n1. **Option A (Contrarian):**\n2. **Option B (Specific Proof):**\n3. **Option C (Open Loop):**\n- **Winner + Reason:**\n\n## 3. Open-Loop Beat Sheet\n| Time / Section | Beat Purpose | Line / Visual Cue | Loop Opened / Closed |\n| :--- | :--- | :--- | :--- |\n| `0–2 s` | Hook | | Opens main question |\n| `2–8 s` | Stakes / Tension | | Raises cost of ignoring |\n| `8–20 s` | Turn / Proof | | Shows real evidence |\n| `20–35 s` | Payoff | | Closes main question |\n| `Last 3 s` | Clean CTA | | 1 single next action |\n\n## 4. Voice DNA Card\n- **Sentence Rhythm:** Mix short punches (`3–6` words) with 1 flowing line (`12–18` words).\n- **Words We Use:**\n- **Words We Never Use:** (e.g., `game-changer`, `unlock`, `delve`, `di era digital ini`)\n- **Spoken Test:** Read aloud once; cut any line you would never say to a friend.\n\n## 5. Anti-AI & Publishing Checklist\n- [ ] **No AI Staging:** Cut `\"Let's dive in\"`, `\"Here's the truth\"`, `\"In this video...\"`.\n- [ ] **No Rhythm by Rule:** No triple parallel fragments on every paragraph.\n- [ ] **No Inflation:** Cut fake drama and buzzword adjectives.\n- [ ] **Dumbify Pass:** ~6th grade hook, ~8th grade body; zero lost insight.\n- [ ] **Fact Integrity:** Every number, name, and causal claim matches Section 1.\n- [ ] **Hard Social Cap:** `<= 5` hashtags total (count every `#`); no unrequested links in caption body."
+    },
+    "outputExample": {
+      "en": "Tight scroll-stopping script, hook variants & human-voice copy draft.",
+      "id": "Naskah & hook viral yang enak dibaca tanpa gaya AI kaku."
+    }
   },
   {
     "name": "KITSUNE",
@@ -242,7 +319,18 @@
       "Audit + rate-limit safe plan",
       "Score /100 + ops flow"
     ],
-    "prompt": "Use KITSUNE to audit my Instagram bio, highlights, and pinned posts out of 100 and suggest a safe reply workflow."
+    "prompt": "Use KITSUNE to audit my Instagram bio, highlights, and pinned posts out of 100 and suggest a safe reply workflow.",
+    "template": {
+      "path": "templates/ig_webhook_reply.py",
+      "url": "https://github.com/triwahyu45/KITSUNE/blob/main/templates/ig_webhook_reply.py",
+      "lang": "python",
+      "truncated": false,
+      "code": "\"\"\"Official Meta Instagram Messaging API webhook starter (zero secrets in code).\"\"\"\nimport hashlib\nimport hmac\nimport os\nfrom fastapi import FastAPI, HTTPException, Request\n\napp = FastAPI()\nVERIFY_TOKEN = os.environ[\"IG_VERIFY_TOKEN\"]\nAPP_SECRET = os.environ[\"IG_APP_SECRET\"].encode(\"utf-8\")\n\n\n@app.get(\"/webhook\")\nasync def verify(request: Request):\n    p = request.query_params\n    if p.get(\"hub.mode\") == \"subscribe\" and p.get(\"hub.verify_token\") == VERIFY_TOKEN:\n        return int(p[\"hub.challenge\"])\n    raise HTTPException(status_code=403, detail=\"Verification failed\")\n\n\n@app.post(\"/webhook\")\nasync def receive(request: Request):\n    raw = await request.body()\n    sig = request.headers.get(\"x-hub-signature-256\", \"\")\n    expected = \"sha256=\" + hmac.new(APP_SECRET, raw, hashlib.sha256).hexdigest()\n    if not hmac.compare_digest(sig, expected):\n        raise HTTPException(status_code=403, detail=\"Invalid signature\")\n    payload = await request.json()\n    # Handle approved keyword replies with rate-limit queue here\n    return {\"ok\": True, \"entries\": len(payload.get(\"entry\", []))}"
+    },
+    "outputExample": {
+      "en": "Signature-verified official Meta IG webhook & safe DM automation flow.",
+      "id": "Webhook resmi Instagram API aman dengan verifikasi tanda tangan & batas aman."
+    }
   },
   {
     "name": "SIGNAL",
@@ -276,7 +364,18 @@
       "Hook + outlier + retention CLI",
       "Packaging fixes + chapters"
     ],
-    "prompt": "Use SIGNAL to score my YouTube title & hook, cut dead air from the transcript, and generate timestamped chapters."
+    "prompt": "Use SIGNAL to score my YouTube title & hook, cut dead air from the transcript, and generate timestamped chapters.",
+    "template": {
+      "path": "templates/youtube_packaging_check.json",
+      "url": "https://github.com/triwahyu45/SIGNAL/blob/main/templates/youtube_packaging_check.json",
+      "lang": "json",
+      "truncated": false,
+      "code": "{\n  \"video_slug\": \"my-youtube-upload\",\n  \"language\": \"id\",\n  \"title_candidates\": [\n    \"Cara Bikin Robot Swerve Sendiri (Biaya & Hasil Nyata)\",\n    \"Saya Rakit 4-Wheel Swerve Pakai AI — Ini Hasil Tesnya\"\n  ],\n  \"thumbnail_brief\": {\n    \"max_words\": 3,\n    \"overlay_text\": \"100% AI?\",\n    \"contrast_pair\": [\"#0f172a\", \"#ccff00\"]\n  },\n  \"hook_0_to_8s\": \"Jangan beli gearbox mahal sebelum lihat hasil tes swerve 3D ini.\",\n  \"retention_checkpoints_sec\": [8, 30, 60, 180],\n  \"edl_dead_air_threshold_db\": -36\n}"
+    },
+    "outputExample": {
+      "en": "Scored hook, title/thumbnail lint, chapters & dead-air edit list (EDL).",
+      "id": "Skor hook, cek judul/thumbnail, chapter & daftar potong jeda mati."
+    }
   },
   {
     "name": "PRISM",
@@ -305,7 +404,18 @@
       "Surgical code / optical prompt",
       "Playwright-verified UI"
     ],
-    "prompt": "Use PRISM to build a dark obsidian interactive landing page with crisp mobile layout, and verify zero console errors."
+    "prompt": "Use PRISM to build a dark obsidian interactive landing page with crisp mobile layout, and verify zero console errors.",
+    "template": {
+      "path": "templates/showroom_3d_starter.html",
+      "url": "https://github.com/triwahyu45/PRISM/blob/main/templates/showroom_3d_starter.html",
+      "lang": "html",
+      "truncated": true,
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  <title>3D Showroom Starter</title>\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    html, body {\n      width: 100%; height: 100%; overflow: hidden; color: #f0f2f6;\n      background: radial-gradient(circle at 50% 35%, #232730 0%, #111318 68%, #0a0b0f 100%);\n      font-family: Inter, system-ui, -apple-system, sans-serif;\n    }\n    canvas { display: block; width: 100%; height: 100%; }\n    .hud {\n      position: fixed; left: 20px; bottom: 20px; z-index: 10; display: flex; gap: 12px;\n      align-items: center; padding: 10px 14px; border-radius: 10px; font-size: 13px;\n      color: #b7becb; background: rgba(14,16,22,0.72); backdrop-filter: blur(8px);\n      border: 1px solid rgba(255,255,255,0.12);\n    }\n    .hud button {\n      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06);\n      color: #f4f6fa; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px;\n    }\n    .hud button:hover { background: rgba(255,255,255,0.14); }\n  </style>\n  <script type=\"importmap\">\n    { \"imports\": {\n        \"three\": \"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js\",\n        \"three/addons/\": \"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/\"\n    } }\n  </script>\n</head>\n<body>\n  <div class=\"hud\">\n    <span>Drag to orbit · Scroll to zoom</span>\n    <button id=\"reset\">Reset View</button>\n    <button id=\"spin\">Auto-Rotate: On</button>\n  </div>\n  <script type=\"module\">\n    import * as THREE from \"three\";\n    import { OrbitControls } from \"three/addons/controls/OrbitControls.js\";\n// ... (open full template on GitHub)"
+    },
+    "outputExample": {
+      "en": "Responsive interactive web UI / 3D showroom verified on desktop & mobile.",
+      "id": "UI web interaktif / showroom 3D terverifikasi rapi di desktop & HP."
+    }
   },
   {
     "name": "FOLIO",
@@ -333,7 +443,18 @@
       "Exact clone or contour trace",
       "Print-ready doc / clean SVG"
     ],
-    "prompt": "Use FOLIO to clone this DOCX report template faithfully for the new month, lay out a clean A4 handout, or trace this PNG logo into a layered exact SVG."
+    "prompt": "Use FOLIO to clone this DOCX report template faithfully for the new month, lay out a clean A4 handout, or trace this PNG logo into a layered exact SVG.",
+    "template": {
+      "path": "templates/report_a4.typ",
+      "url": "https://github.com/triwahyu45/FOLIO/blob/main/templates/report_a4.typ",
+      "lang": "typst",
+      "truncated": true,
+      "code": "// FOLIO A4 Formal Report Starter (Typst)\n// Compile: typst compile report_a4.typ report_a4.pdf\n\n#let brand = rgb(\"#0F4C81\")\n#let ink = rgb(\"#1A1D21\")\n#let muted = rgb(\"#5B6470\")\n#let rule = rgb(\"#D4DCE6\")\n#let surface = rgb(\"#F5F8FC\")\n\n#set document(title: \"Formal Report Title\", author: \"Organization Name\")\n#set page(\n  paper: \"a4\",\n  margin: (top: 22mm, bottom: 20mm, left: 22mm, right: 20mm),\n  header: context {\n    if counter(page).get().first() > 1 [\n      #set text(size: 8.5pt, fill: muted)\n      ORGANIZATION NAME · FORMAL REPORT #h(1fr) REF-2026-001\n      #line(length: 100%, stroke: 0.5pt + rule)\n    ]\n  },\n  footer: context [\n    #line(length: 100%, stroke: 0.5pt + rule)\n    #set text(size: 8.5pt, fill: muted)\n    Confidential / Internal Use #h(1fr) Page #counter(page).display(\"1 / 1\", both: true)\n  ],\n)\n#set text(font: (\"Inter\", \"Segoe UI\", \"Liberation Sans\"), size: 10pt, fill: ink)\n#set par(justify: true, leading: 0.65em, spacing: 0.9em)\n#set heading(numbering: \"1.1\")\n#show heading: it => block(above: 1.3em, below: 0.6em, sticky: true, text(fill: brand, it))\n\n// Letterhead Block\n#grid(\n  columns: (1fr, auto),\n  align: bottom,\n  [\n    #text(size: 8.5pt, weight: \"bold\", fill: brand, tracking: 0.08em)[ORGANIZATION / DEPARTMENT]\n    #v(2pt)\n    #text(size: 19pt, weight: \"bold\")[Monthly Activity & Technical Report]\n  ],\n  [\n    #set text(size: 8.5pt, fill: muted)\n// ... (open full template on GitHub)"
+    },
+    "outputExample": {
+      "en": "Print-ready A4 PDF via Typst/HTML with clean vector typography.",
+      "id": "PDF A4 siap cetak via Typst/HTML dengan tipografi vektor tajam."
+    }
   },
   {
     "name": "ATELIER",
@@ -361,7 +482,18 @@
     ],
     "prompt": "Use ATELIER to render a dark softbox PBR turntable and smooth exploded-view animation of my CAD assembly in Blender.",
     "video": "media/atelier.mp4",
-    "poster": "media/atelier.webp"
+    "poster": "media/atelier.webp",
+    "template": {
+      "path": "templates/softbox_pbr_starter.py",
+      "url": "https://github.com/triwahyu45/ATELIER/blob/main/templates/softbox_pbr_starter.py",
+      "lang": "python",
+      "truncated": true,
+      "code": "\"\"\"Blender 5.x-safe headless softbox PBR studio starter (ATELIER).\n\nRun:\n    blender --background --python templates/softbox_pbr_starter.py -- --preview --out preview.png\n\"\"\"\nimport argparse\nimport math\nimport sys\nimport bpy\n\n\ndef parse_args():\n    argv = sys.argv[sys.argv.index(\"--\") + 1:] if \"--\" in sys.argv else []\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--preview\", action=\"store_true\", help=\"Fast low-sample framing preview\")\n    ap.add_argument(\"--out\", default=\"preview.png\", help=\"Output image path\")\n    ap.add_argument(\"--frames\", type=int, default=1, help=\"Number of frames to animate\")\n    return ap.parse_args(argv)\n\n\ndef clear_scene():\n    bpy.ops.wm.read_factory_settings(use_empty=True)\n\n\ndef make_pbr_material(name, color, metallic=0.0, roughness=0.35):\n    mat = bpy.data.materials.new(name=name)\n    mat.use_nodes = True\n    bsdf = mat.node_tree.nodes.get(\"Principled BSDF\")\n    bsdf.inputs[\"Base Color\"].default_value = (*color, 1.0)\n    bsdf.inputs[\"Metallic\"].default_value = metallic\n    bsdf.inputs[\"Roughness\"].default_value = roughness\n    return mat\n\n\ndef add_area_light(name, location, rotation_deg, energy, size, color=(1.0, 1.0, 1.0)):\n    bpy.ops.object.light_add(type=\"AREA\", location=location)\n    light = bpy.context.active_object\n    light.name = name\n    light.rotation_euler = tuple(math.radians(a) for a in rotation_deg)\n    light.data.energy = energy\n    light.data.size = size\n    light.data.color = color\n// ... (open full template on GitHub)"
+    },
+    "outputExample": {
+      "en": "Photorealistic Blender 4.5+/5.x PBR stills or 60fps CAD turntable video.",
+      "id": "Render PBR Blender realistis & animasi CAD turntable 60fps."
+    }
   },
   {
     "name": "KURA",
@@ -386,7 +518,18 @@
       "CC0 vault or procedural ESM",
       "Optimized GLB + credits"
     ],
-    "prompt": "Use KURA to source lightweight CC0 industrial props, check license provenance, and optimize the GLB for Three.js."
+    "prompt": "Use KURA to source lightweight CC0 industrial props, check license provenance, and optimize the GLB for Three.js.",
+    "template": {
+      "path": "templates/prop_vault_scene.html",
+      "url": "https://github.com/triwahyu45/KURA/blob/main/templates/prop_vault_scene.html",
+      "lang": "html",
+      "truncated": true,
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\"><title>KURA Prop Vault Starter</title>\n<style>html,body{margin:0;height:100%;background:#0b1117;overflow:hidden}</style>\n<script type=\"importmap\">\n{\"imports\":{\"three\":\"https://unpkg.com/three@0.170.0/build/three.module.js\",\"three/addons/\":\"https://unpkg.com/three@0.170.0/examples/jsm/\"}}\n</script>\n</head>\n<body>\n<script type=\"module\">\nimport * as THREE from \"three\";\nimport { OrbitControls } from \"three/addons/controls/OrbitControls.js\";\n\nconst scene = new THREE.Scene();\nscene.background = new THREE.Color(0x0b1117);\nconst camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 100);\ncamera.position.set(2.8, 2.0, 3.2);\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setSize(innerWidth, innerHeight);\nrenderer.setPixelRatio(Math.min(devicePixelRatio, 2));\ndocument.body.append(renderer.domElement);\n\nscene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.9));\nconst key = new THREE.DirectionalLight(0xfff1d6, 2.2);\nkey.position.set(4, 6, 4);\nscene.add(key);\n\n// Swap with any KURA procedural prop or GLB loader\nconst prop = new THREE.Mesh(\n  new THREE.TorusKnotGeometry(0.65, 0.22, 128, 24),\n  new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.45, roughness: 0.32 })\n);\nprop.position.y = 0.9;\nscene.add(prop);\nscene.add(new THREE.GridHelper(6, 12, 0x334155, 0x1e293b));\n\nconst controls = new OrbitControls(camera, renderer.domElement);\ncontrols.enableDamping = true;\naddEventListener(\"resize\", () => {\n  camera.aspect = innerWidth / innerHeight;\n  camera.updateProjectionMatrix();\n// ... (open full template on GitHub)"
+    },
+    "outputExample": {
+      "en": "Lightweight procedural Three.js props & optimized GLB asset scene.",
+      "id": "Scene Three.js berisi properti 3D prosedural ringan & GLB teroptimasi."
+    }
   },
   {
     "name": "KAGAMI",
@@ -414,7 +557,18 @@
       "UV + VRM 0.0/1.0 rig audit",
       "Web-ready avatar"
     ],
-    "prompt": "Use KAGAMI to run vrm_check.py on my exported avatar, inspect blendshapes/spring bones, and prep a Three.js viewer."
+    "prompt": "Use KAGAMI to run vrm_check.py on my exported avatar, inspect blendshapes/spring bones, and prep a Three.js viewer.",
+    "template": {
+      "path": "templates/vrm_viewer_starter.html",
+      "url": "https://github.com/triwahyu45/KAGAMI/blob/main/templates/vrm_viewer_starter.html",
+      "lang": "html",
+      "truncated": true,
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\"><title>KAGAMI VRM Starter</title>\n<style>html,body{margin:0;height:100%;background:#0e141c;overflow:hidden}</style>\n<script type=\"importmap\">\n{\"imports\":{\n  \"three\":\"https://unpkg.com/three@0.170.0/build/three.module.js\",\n  \"three/addons/\":\"https://unpkg.com/three@0.170.0/examples/jsm/\",\n  \"@pixiv/three-vrm\":\"https://unpkg.com/@pixiv/three-vrm@3.2.0/lib/three-vrm.module.js\"\n}}\n</script>\n</head>\n<body>\n<script type=\"module\">\nimport * as THREE from \"three\";\nimport { GLTFLoader } from \"three/addons/loaders/GLTFLoader.js\";\nimport { OrbitControls } from \"three/addons/controls/OrbitControls.js\";\nimport { VRMLoaderPlugin, VRMUtils } from \"@pixiv/three-vrm\";\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 20);\ncamera.position.set(0, 1.35, 2.2);\nconst renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });\nrenderer.setSize(innerWidth, innerHeight);\ndocument.body.append(renderer.domElement);\n\nscene.add(new THREE.DirectionalLight(0xffffff, 1.6)).position.set(1.5, 2.5, 2);\nscene.add(new THREE.AmbientLight(0x88aaff, 0.6));\n\nlet currentVrm = null;\nconst loader = new GLTFLoader();\nloader.register((parser) => new VRMLoaderPlugin(parser));\nloader.load(\"./model.vrm\", (gltf) => {\n  const vrm = gltf.userData.vrm;\n  VRMUtils.removeUnnecessaryVertices(gltf.scene);\n  VRMUtils.rotateVRM0(vrm);\n  currentVrm = vrm;\n  scene.add(vrm.scene);\n});\n\nconst controls = new OrbitControls(camera, renderer.domElement);\n// ... (open full template on GitHub)"
+    },
+    "outputExample": {
+      "en": "Interactive cel-shaded VRM 0.0/1.0 character viewer with live expressions.",
+      "id": "Viewer karakter VRM cel-shaded interaktif dengan ekspresi & gerak rambut."
+    }
   },
   {
     "name": "FORGE",
@@ -444,7 +598,18 @@
     ],
     "prompt": "Use FORGE to design a support-free FDM swerve gearbox housing and run cad_qa.py checks on the exported mesh.",
     "video": "media/forge.mp4",
-    "poster": "media/forge.webp"
+    "poster": "media/forge.webp",
+    "template": {
+      "path": "templates/declarative_part_job.json",
+      "url": "https://github.com/triwahyu45/FORGE/blob/main/templates/declarative_part_job.json",
+      "lang": "json",
+      "truncated": true,
+      "code": "{\n  \"job_name\": \"FlangedHousing\",\n  \"units\": \"mm\",\n  \"projection\": \"third_angle\",\n  \"scale\": \"1:1\",\n  \"backend\": \"freecad\",\n  \"reference_volume_mm3\": null,\n  \"volume_tolerance_pct\": 0.1,\n  \"features\": [\n    {\n      \"name\": \"Foot\",\n      \"op\": \"extrude\",\n      \"spec\": \"rectangular base 90x90 mm, height 12 mm, centered on XY origin\"\n    },\n    {\n      \"name\": \"Body\",\n      \"op\": \"revolve\",\n      \"spec\": \"stepped outer profile R28 mm -> R20 mm, total height 64 mm around Z axis\"\n    },\n    {\n      \"name\": \"Pipe\",\n      \"op\": \"extrude\",\n      \"spec\": \"circle R15 mm, length 18 mm from top face\"\n    },\n    {\n      \"name\": \"Bore\",\n      \"op\": \"cut\",\n      \"spec\": \"circle R7.5 mm, through all along Z axis\"\n    },\n    {\n      \"name\": \"FootBolt\",\n      \"op\": \"cut\",\n      \"spec\": \"diameter 10 mm, depth 12 mm on PCD 70 mm\"\n    },\n    {\n      \"name\": \"FootBolts\",\n      \"op\": \"pattern_circular\",\n      \"spec\": \"seed FootBolt, count 4x, PCD 70 mm around Z axis\"\n    },\n    {\n      \"name\": \"PipeBlend\",\n      \"op\": \"fillet\",\n// ... (open full template on GitHub)"
+    },
+    "outputExample": {
+      "en": "Zero-overlap parametric STEP/STL/GLB part ready for FDM 3D printing.",
+      "id": "File CAD STEP/STL/GLB presisi tanpa tabrakan, siap cetak 3D."
+    }
   },
   {
     "name": "TITAN",
@@ -474,7 +639,18 @@
     ],
     "prompt": "Use TITAN to calculate motor torque, gear ratio, and battery draw for a 12 kg omni robot, then draft the ESP32 loop.",
     "video": "media/titan.mp4",
-    "poster": "media/titan.webp"
+    "poster": "media/titan.webp",
+    "template": {
+      "path": "templates/pid_chassis_starter.cpp",
+      "url": "https://github.com/triwahyu45/TITAN/blob/main/templates/pid_chassis_starter.cpp",
+      "lang": "cpp",
+      "truncated": true,
+      "code": "// Portable non-blocking PID + omni/line-follower loop stub (ESP32 / STM32).\n// Rules: zero blocking delay() / HAL_Delay(); deterministic dt + filtered D term.\n#include <stdint.h>\n\n#if defined(ARDUINO)\n  #include <Arduino.h>\n  static inline uint32_t nowUs() { return micros(); }\n#elif defined(USE_HAL_DRIVER)\n  extern \"C\" uint32_t HAL_GetTick(void);\n  static inline uint32_t nowUs() { return HAL_GetTick() * 1000U; }\n#else\n  extern uint32_t platform_micros(void);\n  static inline uint32_t nowUs() { return platform_micros(); }\n#endif\n\nstruct PidConfig {\n  float kp = 1.20f;\n  float ki = 0.00f;\n  float kd = 0.12f;\n  float dAlpha = 0.25f;      // Low-pass coefficient on derivative term\n  float outLimit = 1.00f;    // Normalized command [-1, +1]\n  float iLimit = 0.40f;      // Anti-windup integrator clamp\n};\n\nstruct PidState {\n  float integral = 0.0f;\n  float prevError = 0.0f;\n  float dFiltered = 0.0f;\n};\n\nstatic inline float clampf(float v, float lo, float hi) {\n  return (v < lo) ? lo : ((v > hi) ? hi : v);\n}\n\nstatic inline float pidUpdate(const PidConfig& c, PidState& s, float error, float dt) {\n  if (dt <= 0.0f || dt > 0.05f) return 0.0f;\n  s.integral = clampf(s.integral + error * dt, -c.iLimit, c.iLimit);\n  float dRaw = (error - s.prevError) / dt;\n  s.dFiltered = c.dAlpha * dRaw + (1.0f - c.dAlpha) * s.dFiltered;\n  s.prevError = error;\n  return clampf(c.kp * error + c.ki * s.integral + c.kd * s.dFiltered, -c.outLimit, c.outLimit);\n}\n// ... (open full template on GitHub)"
+    },
+    "outputExample": {
+      "en": "Clean STM32/ESP32 firmware starter with bounded PID control & safe defaults.",
+      "id": "Kode firmware STM32/ESP32 siap pakai lengkap dengan kontrol PID."
+    }
   },
   {
     "name": "XRAY",
@@ -500,7 +676,18 @@
       "Packet / bytecode mapping",
       "Documented protocol note"
     ],
-    "prompt": "Use XRAY to decode this captured BLE GATT packet log and document the command framing and checksum."
+    "prompt": "Use XRAY to decode this captured BLE GATT packet log and document the command framing and checksum.",
+    "template": {
+      "path": "templates/ble_inspect_starter.py",
+      "url": "https://github.com/triwahyu45/XRAY/blob/main/templates/ble_inspect_starter.py",
+      "lang": "python",
+      "truncated": false,
+      "code": "\"\"\"Read-only BLE GATT discovery & notification logger (bleak).\"\"\"\nimport asyncio\nfrom bleak import BleakClient, BleakScanner\n\nTARGET_NAME = \"MY_BLE_DEVICE\"\n\n\nasync def main():\n    device = await BleakScanner.find_device_by_name(TARGET_NAME, timeout=10.0)\n    if not device:\n        print(f\"Device '{TARGET_NAME}' not found.\")\n        return\n    async with BleakClient(device) as client:\n        for svc in client.services:\n            print(f\"[SVC] {svc.uuid} ({svc.description})\")\n            for ch in svc.characteristics:\n                print(f\"  [CHR] {ch.uuid} props={ch.properties}\")\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())"
+    },
+    "outputExample": {
+      "en": "Read-only BLE GATT service/characteristic map & packet inspection log.",
+      "id": "Peta layanan BLE & log inspeksi paket perangkat keras."
+    }
   },
   {
     "name": "NOVA",
@@ -528,7 +715,18 @@
       "VRAM + Colab/Kaggle plan",
       "Verified run + stop"
     ],
-    "prompt": "Use NOVA to estimate VRAM and runtime for a Wan 2.2 or Whisper batch job and recommend free vs paid GPU tier."
+    "prompt": "Use NOVA to estimate VRAM and runtime for a Wan 2.2 or Whisper batch job and recommend free vs paid GPU tier.",
+    "template": {
+      "path": "templates/colab_job_manifest.json",
+      "url": "https://github.com/triwahyu45/NOVA/blob/main/templates/colab_job_manifest.json",
+      "lang": "json",
+      "truncated": false,
+      "code": "{\n  \"job_name\": \"render-smoke-test\",\n  \"backend\": \"colab-cli\",\n  \"gpu_tier\": \"T4\",\n  \"dry_run_steps\": 1,\n  \"max_runtime_minutes\": 25,\n  \"checkpoint_dir\": \"outputs/checkpoints\",\n  \"artifacts_required\": [\"outputs/result.mp4\", \"outputs/metrics.json\"],\n  \"auto_stop_on_finish\": true\n}"
+    },
+    "outputExample": {
+      "en": "Cloud GPU job manifest with dry-run gate, checkpointing & auto-stop guard.",
+      "id": "Manifest job GPU cloud dengan smoke test, checkpoint & auto-stop."
+    }
   },
   {
     "name": "PILOT",
@@ -559,7 +757,18 @@
       "State sync + 2-layer audit",
       "Clean verified commit"
     ],
-    "prompt": "Use PILOT to organize this repo, update WORKSPACE_STATE.md, and run secret + SkillSpector checks before pushing."
+    "prompt": "Use PILOT to organize this repo, update WORKSPACE_STATE.md, and run secret + SkillSpector checks before pushing.",
+    "template": {
+      "path": "templates/WORKSPACE_STATE.template.md",
+      "url": "https://github.com/triwahyu45/PILOT/blob/main/templates/WORKSPACE_STATE.template.md",
+      "lang": "markdown",
+      "truncated": false,
+      "code": "# WORKSPACE_STATE\n\n> Keep this file concise (`15–30` lines). Store zero secrets, tokens, cookies, or `.env` values.\n\n- **Project:** `<project-name>`\n- **Updated:** `YYYY-MM-DD`\n- **Owner / Goal:** `<1-line goal>`\n- **Stack & Entrypoint:** `<language / framework / main file>`\n\n## Completed Milestones\n- [x] `<verified milestone + key artifact path>`\n\n## Current In-Progress State\n- **Active Branch / Files:** `<branch or touched files>`\n- **Latest Verification:** `<PASS/FAIL summary of real command/test>`\n- **Known Blockers / Caveats:** `<none or exact error>`\n\n## Confirmed Preferences (Non-Secret)\n- **Style / Voice / Defaults:** `<e.g. ratio, language, tone, toolchain>`\n\n## Next Immediate Actions\n1. `<first concrete runnable step>`\n2. `<follow-up verification step>`"
+    },
+    "outputExample": {
+      "en": "Single compact WORKSPACE_STATE.md handoff keeping cross-session continuity.",
+      "id": "Ringkasan proyek tunggal agar sesi agent baru langsung lanjut tanpa ulang."
+    }
   },
   {
     "name": "WARP",
@@ -587,7 +796,18 @@
       "Latency & codec tuning",
       "Smooth 60fps stream"
     ],
-    "prompt": "Use WARP to diagnose stutter in Moonlight + Sunshine streaming over Wi-Fi and tune bitrate/decoder settings."
+    "prompt": "Use WARP to diagnose stutter in Moonlight + Sunshine streaming over Wi-Fi and tune bitrate/decoder settings.",
+    "template": {
+      "path": "templates/sunshine_low_latency.conf",
+      "url": "https://github.com/triwahyu45/WARP/blob/main/templates/sunshine_low_latency.conf",
+      "lang": "ini",
+      "truncated": false,
+      "code": "# Sunshine / Moonlight 60fps low-latency host profile (copy into sunshine.conf)\nfps = 60\nmin_threads = 4\nencoder = nvenc\nnvenc_preset = 1\nnvenc_tune = ull\nnvenc_rc = cbr\nfec_percentage = 20\nping_timeout = 10000\nhevc_mode = 2"
+    },
+    "outputExample": {
+      "en": "Tuned 60fps low-latency Moonlight/Sunshine NVENC streaming host config.",
+      "id": "Konfigurasi streaming host Moonlight/Sunshine latensi rendah 60fps."
+    }
   },
   {
     "name": "STACK",
@@ -615,7 +835,18 @@
       "OSS + license comparison",
       "Free local-first pick"
     ],
-    "prompt": "Use STACK to find free MIT/Apache open-source replacements for this paid SaaS workflow with local CLI support."
+    "prompt": "Use STACK to find free MIT/Apache open-source replacements for this paid SaaS workflow with local CLI support.",
+    "template": {
+      "path": "templates/docker_local_ai_stack.yml",
+      "url": "https://github.com/triwahyu45/STACK/blob/main/templates/docker_local_ai_stack.yml",
+      "lang": "yaml",
+      "truncated": false,
+      "code": "services:\n  ollama:\n    image: ollama/ollama:latest\n    restart: unless-stopped\n    ports:\n      - \"127.0.0.1:11434:11434\"\n    volumes:\n      - ollama_data:/root/.ollama\n\n  open-webui:\n    image: ghcr.io/open-webui/open-webui:main\n    restart: unless-stopped\n    ports:\n      - \"127.0.0.1:3000:8080\"\n    environment:\n      - OLLAMA_BASE_URL=http://ollama:11434\n      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:?set in .env}\n    volumes:\n      - webui_data:/app/backend/data\n    depends_on:\n      - ollama\n\nvolumes:\n  ollama_data:\n  webui_data:"
+    },
+    "outputExample": {
+      "en": "Local-first Docker Compose stack for free OSS LLM/UI tools (no secrets).",
+      "id": "Stack Docker Compose lokal siap jalan untuk alat AI open-source gratis."
+    }
   },
   {
     "name": "RAZOR",
@@ -644,7 +875,18 @@
       "Lean MCP + tight diffs",
       "Lower token spend"
     ],
-    "prompt": "Use RAZOR to trim noisy tool logs, switch MCP profile to lean, and keep answers concise without dropping facts."
+    "prompt": "Use RAZOR to trim noisy tool logs, switch MCP profile to lean, and keep answers concise without dropping facts.",
+    "template": {
+      "path": "templates/razor_output_filter.py",
+      "url": "https://github.com/triwahyu45/RAZOR/blob/main/templates/razor_output_filter.py",
+      "lang": "python",
+      "truncated": false,
+      "code": "\"\"\"Compact noisy CLI stdout: keeps summary, errors, and exact line bounds.\"\"\"\nimport sys\nfrom pathlib import Path\n\n\ndef compact_log(text: str, max_lines: int = 40) -> str:\n    lines = text.splitlines()\n    hits = [f\"L{i}: {l[:160]}\" for i, l in enumerate(lines, 1) if any(k in l.lower() for k in (\"error\", \"fail\", \"warn\", \"panic\", \"traceback\"))]\n    head = lines[:8]\n    tail = lines[-8:] if len(lines) > 16 else []\n    out = [f\"[razor] {len(lines)} lines -> {len(hits)} diagnostic hits\"]\n    out.extend(head)\n    if hits:\n        out.append(\"--- diagnostics ---\")\n        out.extend(hits[:max_lines])\n    if tail:\n        out.append(\"--- tail ---\")\n        out.extend(tail)\n    return \"\\n\".join(out)\n\n\nif __name__ == \"__main__\":\n    data = Path(sys.argv[1]).read_text(encoding=\"utf-8\", errors=\"ignore\") if len(sys.argv) > 1 else sys.stdin.read()\n    print(compact_log(data))"
+    },
+    "outputExample": {
+      "en": "Compact diagnostic stdout filter preserving errors & line numbers.",
+      "id": "Filter log terminal ringkas yang menjaga error & nomor baris penting."
+    }
   },
   {
     "name": "AEGIS",
@@ -672,7 +914,18 @@
       "SAST + secret + test gate",
       "Hardened repo & pipeline"
     ],
-    "prompt": "Use AEGIS to run security_check.py across this repo, harden the Dockerfile, and add a clean GitHub Actions check."
+    "prompt": "Use AEGIS to run security_check.py across this repo, harden the Dockerfile, and add a clean GitHub Actions check.",
+    "template": {
+      "path": "templates/ci_security_gate.yml",
+      "url": "https://github.com/triwahyu45/AEGIS/blob/main/templates/ci_security_gate.yml",
+      "lang": "yaml",
+      "truncated": true,
+      "code": "name: CI Security & Test Gate\n\non:\n  push:\n    branches: [main, master]\n  pull_request:\n    branches: [main, master]\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: ci-${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  secret-scan:\n    name: Secret Scan (gitleaks)\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n      - name: Run gitleaks\n        uses: gitleaks/gitleaks-action@v2\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n\n  test-and-lint:\n    name: Unit Tests & Static Check\n    runs-on: ubuntu-latest\n    needs: secret-scan\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.12\"\n      - name: Install Python test deps\n        run: |\n          if [ -f requirements.txt ]; then\n            python -m pip install --upgrade pip\n            pip install -r requirements.txt\n// ... (open full template on GitHub)"
+    },
+    "outputExample": {
+      "en": "GitHub Actions CI security gate running tests, lint & secret scanning.",
+      "id": "Workflow CI GitHub Actions otomatis cek tes, lint & kebocoran secret."
+    }
   },
   {
     "name": "SWEEP",
@@ -698,6 +951,17 @@
       "Tiered cache + dupe X-ray",
       "Reclaimed disk + speed"
     ],
-    "prompt": "Use SWEEP to audit what is eating C: space, list safe Tier 1 caches and duplicate files, and check startup bloat."
+    "prompt": "Use SWEEP to audit what is eating C: space, list safe Tier 1 caches and duplicate files, and check startup bloat.",
+    "template": {
+      "path": "templates/safe_cache_audit.ps1",
+      "url": "https://github.com/triwahyu45/SWEEP/blob/main/templates/safe_cache_audit.ps1",
+      "lang": "powershell",
+      "truncated": false,
+      "code": "# Read-only Windows cache size audit (NEVER deletes files automatically)\n$targets = @(\n    \"$env:LOCALAPPDATA\\Temp\",\n    \"$env:LOCALAPPDATA\\pip\\Cache\",\n    \"$env:LOCALAPPDATA\\npm-cache\",\n    \"$env:USERPROFILE\\.cache\"\n)\nforeach ($t in $targets) {\n    if (Test-Path $t) {\n        $bytes = (Get-ChildItem $t -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum\n        $mb = [math]::Round(($bytes / 1MB), 1)\n        Write-Output (\"{0,8} MB  {1}\" -f $mb, $t)\n    }\n}"
+    },
+    "outputExample": {
+      "en": "Read-only Windows cache size audit before any confirmed cleanup.",
+      "id": "Laporan audit ukuran cache Windows aman (tidak menghapus otomatis)."
+    }
   }
 ]

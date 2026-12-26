@@ -2048,3 +2048,78 @@ body {
     min-height: 36px;
   }
 }
+
+/* --- Real output callout & starter code template drawer block --- */
+.output-callout {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.09), rgba(204, 255, 0, 0.05));
+  border: 1px solid rgba(0, 240, 255, 0.30);
+  display: grid;
+  gap: 5px;
+}
+.output-callout p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.template-card {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(6, 12, 16, 0.92);
+  border: 1px solid rgba(204, 255, 0, 0.28);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  display: grid;
+  gap: 10px;
+}
+.template-head {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.template-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.template-pill {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  color: var(--cyan);
+  font: 600 0.72rem/1.3 var(--mono);
+  word-break: break-all;
+}
+.template-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.template-pre {
+  margin: 0;
+  padding: 12px 14px;
+  max-height: 250px;
+  overflow: auto;
+  border-radius: 10px;
+  background: #04090c;
+  border: 1px solid var(--line);
+  font: 500 0.76rem/1.55 var(--mono);
+  color: #d6f5ef;
+  tab-size: 2;
+  white-space: pre;
+}
+.git-note {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 2px solid var(--lime);
+  background: rgba(204, 255, 0, 0.06);
+  border-radius: 0 8px 8px 0;
+  color: var(--dim);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}

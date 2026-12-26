@@ -113,6 +113,8 @@ const I18N = {
     qrisCopy: "Copy NMID", qrisDownload: "Download QRIS", qrisZoom: "Zoom QRIS",
     supStar: "Star on GitHub", supFeedback: "Send feedback or bug report",
     tryAgent: "Try asking your agent", includedTools: "Included tools and materials", copySkillInstall: "Copy skill install",
+    realOutput: "Real output example", starterCode: "Starter code template", openGithub: "GitHub", copyCode: "Copy code",
+    gitSingleFileNote: "Single-file Git versioning: keep one working file, commit every revision, and roll back to any version anytime without duplicate v2/final copies.",
     comLabel: "Community comments", comTitle: "Leave a comment or skill review",
     comHint: "Comment on the overall showcase or pick any specific skill below.",
     comTargetLbl: "Topic / skill", comNameLbl: "Name (optional)", comBodyLbl: "Your comment",
@@ -185,6 +187,8 @@ const I18N = {
     qrisCopy: "Salin NMID", qrisDownload: "Unduh QRIS", qrisZoom: "Perbesar QRIS",
     supStar: "Beri bintang di GitHub", supFeedback: "Kirim feedback / laporan bug",
     tryAgent: "Coba tanya ke agentmu", includedTools: "Alat dan materi di dalamnya", copySkillInstall: "Salin install skill",
+    realOutput: "Contoh hasil nyata", starterCode: "Template kode asli (starter)", openGithub: "GitHub", copyCode: "Salin kode",
+    gitSingleFileNote: "Versi Git 1 file: cukup revisi di 1 file utama dan commit tiap perubahan — mau balik ke versi lama tinggal sebut versinya, nggak perlu numpuk file v2/final dobel.",
     comLabel: "Kolom komentar", comTitle: "Kirim komentar atau ulasan skill",
     comHint: "Bisa berkomentar soal showcase secara umum atau pilih masing-masing skill.",
     comTargetLbl: "Untuk / skill", comNameLbl: "Nama (opsional)", comBodyLbl: "Isi komentar",
@@ -370,7 +374,11 @@ function applyLang(lang) {
     renderCards();
     populateCommentTargets();
     renderCommentsFeed();
-    if (state.detail) renderSkillComments(state.detail.name);
+    if (state.detail) {
+      const outText = state.detail.outputExample?.[state.lang] || state.detail.outputExample?.en || "";
+      if ($("detail-output")) $("detail-output").textContent = outText;
+      renderSkillComments(state.detail.name);
+    }
   }
   scheduleScrollReveal();
   try { localStorage.setItem("arsenal_lang", state.lang); } catch {}
@@ -950,6 +958,26 @@ function openSkill(skill, triggerEl) {
   $("flow-2").textContent = flow[2] || "Output";
   $("detail-prompt").textContent = skill.prompt || "";
 
+  const outBox = $("detail-output-box");
+  const outText = skill.outputExample?.[state.lang] || skill.outputExample?.en || "";
+  if (outBox) {
+    outBox.hidden = !outText;
+    $("detail-output").textContent = outText;
+  }
+
+  const tmplBox = $("detail-template-box");
+  const tmpl = skill.template;
+  if (tmplBox) {
+    if (tmpl && tmpl.code) {
+      tmplBox.hidden = false;
+      $("detail-template-path").textContent = tmpl.path;
+      $("detail-template-link").href = tmpl.url;
+      $("detail-template-code").textContent = tmpl.code;
+    } else {
+      tmplBox.hidden = true;
+    }
+  }
+
   const tools = [...skill.tools, ...skill.materials];
   $("detail-tools").replaceChildren(...tools.map((t) => node("li", t)));
   $("detail-repo").href = skill.repo;
@@ -1315,6 +1343,7 @@ wireCopy($("copy-install"), $("command"));
 wireCopy($("copy-detail"), $("detail-command"));
 wireCopy($("copy-stage-prompt"), $("stage-prompt"));
 wireCopy($("copy-detail-prompt"), $("detail-prompt"));
+wireCopy($("copy-detail-template"), $("detail-template-code"));
 wireCopy($("copy-combo-prompt"), $("combo-prompt"));
 wireCopy($("copy-combo-install"), $("combo-command"));
 $("lang-toggle").addEventListener("click", () => applyLang(state.lang === "id" ? "en" : "id"));
@@ -1388,7 +1417,11 @@ async function loadComments() {
       return { author: iss.user?.login ? "@" + iss.user.login : "GitHub User", target, body: String(iss.body || iss.title || "").slice(0, 400) };
     });
     renderCommentsFeed();
-    if (state.detail) renderSkillComments(state.detail.name);
+    if (state.detail) {
+      const outText = state.detail.outputExample?.[state.lang] || state.detail.outputExample?.en || "";
+      if ($("detail-output")) $("detail-output").textContent = outText;
+      renderSkillComments(state.detail.name);
+    }
   } catch {}
 }
 $("comment-filter")?.addEventListener("change", renderCommentsFeed);

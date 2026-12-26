@@ -553,12 +553,35 @@
       <span id="flow-2"></span>
     </div>
 
+    <div id="detail-output-box" class="output-callout">
+      <span class="mini-label" data-i18n="realOutput">Real output example</span>
+      <p id="detail-output"></p>
+    </div>
+
     <div class="prompt-card">
       <div class="prompt-head">
         <span class="mini-label" data-i18n="tryAgent">Try asking your agent</span>
         <button id="copy-detail-prompt" class="btn tiny-btn" type="button" data-i18n="copyPrompt">Copy prompt</button>
       </div>
       <p id="detail-prompt"></p>
+    </div>
+
+    <div id="detail-template-box" class="template-card">
+      <div class="prompt-head template-head">
+        <div class="template-meta">
+          <span class="mini-label" data-i18n="starterCode">Starter code template</span>
+          <code id="detail-template-path" class="template-pill"></code>
+        </div>
+        <div class="template-actions">
+          <a id="detail-template-link" class="btn tiny-btn ghost-btn" target="_blank" rel="noopener">
+            <span data-i18n="openGithub">GitHub</span>
+            <svg class="ico ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <button id="copy-detail-template" class="btn primary tiny-btn" type="button" data-i18n="copyCode">Copy code</button>
+        </div>
+      </div>
+      <pre class="template-pre"><code id="detail-template-code"></code></pre>
+      <p class="git-note" data-i18n="gitSingleFileNote">Single-file Git versioning: keep one working file, commit every revision, and roll back to any version anytime without duplicate v2/final copies.</p>
     </div>
 
     <h3 data-i18n="includedTools">Included tools and materials</h3>
