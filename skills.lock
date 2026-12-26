@@ -110,7 +110,7 @@
     "aegis": {
       "repo": "https://github.com/triwahyu45/AEGIS.git",
       "tag": "v1.0.0",
-      "commit": "92e9a609893a80386fd73b1b2af171b768db058d"
+      "commit": "36ebcfde2b0c015aa2b495e906aeb7a07a650e3b"
     },
     "sweep": {
       "repo": "https://github.com/triwahyu45/SWEEP.git",
