@@ -122,6 +122,11 @@
       "tag": "v1.0.0",
       "commit": "52551643393b27fef1bf05efaf04966e39983133",
       "branch": "main"
+    },
+    "folio": {
+      "repo": "https://github.com/triwahyu45/FOLIO.git",
+      "tag": "v1.0.0",
+      "commit": "5932d80c32454f3a084b5c3b621636d5ffde2763"
     }
   }
 }
