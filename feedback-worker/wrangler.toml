@@ -2,6 +2,7 @@ name = "arsenal-feedback-intake"
 main = "src/index.js"
 compatibility_date = "2026-12-18"
 workers_dev = true
+preview_urls = false
 
 [vars]
 GITHUB_REPO = "triwahyu45/ARSENAL-INBOX"

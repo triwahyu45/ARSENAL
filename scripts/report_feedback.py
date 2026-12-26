@@ -22,7 +22,7 @@ from pathlib import Path
 OWNER = "triwahyu45"
 PRIVATE_REPO = f"{OWNER}/ARSENAL-INBOX"
 # Set only to the reviewed HTTPS endpoint for feedback-worker after deployment.
-PRIVATE_INGEST_URL = ""
+PRIVATE_INGEST_URL = "https://arsenal-feedback-intake.triwahyu45.workers.dev/v1/feedback"
 CONSENT_VERSION = 2
 
 
@@ -128,7 +128,11 @@ def submit_via_private_intake(report: dict) -> bool:
     request = urllib.request.Request(
         PRIVATE_INGEST_URL,
         data=json.dumps(report, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Accept": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "ARSENAL-feedback/1.0",
+        },
         method="POST",
     )
     try:

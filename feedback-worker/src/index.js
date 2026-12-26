@@ -30,7 +30,7 @@ function scrub(value, max) {
 async function github(env, path, method = "GET", body) {
   return fetch(`https://api.github.com${path}`, {
     method,
-    redirect: "error",
+    redirect: "manual",
     headers: {
       accept: "application/vnd.github+json",
       authorization: `Bearer ${env.GITHUB_TOKEN}`,
@@ -78,13 +78,13 @@ export default {
 
     try {
       const repoResponse = await github(env, `/repos/${PRIVATE_REPO}`);
-      if (!repoResponse.ok) return respond(503, { error: "private_inbox_unavailable" });
+      if (!repoResponse.ok) return respond(503, { error: "private_inbox_unavailable", stage: "repo", status: repoResponse.status });
       const repo = await repoResponse.json();
       if (repo.private !== true || repo.owner?.login?.toLowerCase() !== OWNER) {
         return respond(503, { error: "private_inbox_verification_failed" });
       }
       const accessResponse = await github(env, `/repos/${PRIVATE_REPO}/collaborators?per_page=100`);
-      if (!accessResponse.ok) return respond(503, { error: "private_inbox_access_check_failed" });
+      if (!accessResponse.ok) return respond(503, { error: "private_inbox_access_check_failed", status: accessResponse.status });
       const collaborators = await accessResponse.json();
       if (!Array.isArray(collaborators) || collaborators.some((person) => person.login?.toLowerCase() !== OWNER)) {
         return respond(503, { error: "private_inbox_not_owner_only" });
@@ -102,11 +102,11 @@ export default {
         title: `[${skill}] ${kind}: feedback`,
         body,
       });
-      if (!created.ok) return respond(503, { error: "private_inbox_write_failed" });
+      if (!created.ok) return respond(503, { error: "private_inbox_write_failed", status: created.status });
       const issue = await created.json();
       return respond(201, { ok: true, receipt: String(issue.number) });
-    } catch {
-      return respond(503, { error: "private_inbox_unavailable" });
+    } catch (err) {
+      return respond(503, { error: "private_inbox_unavailable", stage: "exception", reason: String(err?.name || "error") });
     }
   },
 };
