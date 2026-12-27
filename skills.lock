@@ -50,7 +50,7 @@
     "prism": {
       "repo": "https://github.com/triwahyu45/PRISM.git",
       "tag": "v1.0.0",
-      "commit": "968fb4bae30709a0b6191aae4e2652eb5614646a"
+      "commit": "e91bea0925f2837c9a07de8299dfde613f38095c"
     },
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
@@ -75,7 +75,7 @@
     "titan": {
       "repo": "https://github.com/triwahyu45/TITAN.git",
       "tag": "v1.0.0",
-      "commit": "47652c2cb2fc224e290197f765b18def27601065"
+      "commit": "f52a967ee4caf36e0c2543821653015e65e45c8f"
     },
     "xray": {
       "repo": "https://github.com/triwahyu45/XRAY.git",
