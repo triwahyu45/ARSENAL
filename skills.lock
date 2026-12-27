@@ -5,7 +5,7 @@
     "director": {
       "repo": "https://github.com/triwahyu45/DIRECTOR.git",
       "tag": "v1.0.0",
-      "commit": "82e6382be05157831efb77548ed49da136d48f85"
+      "commit": "1184d56cf1f676fddaf13055496dbcb42d979770"
     },
     "samurai": {
       "repo": "https://github.com/triwahyu45/SAMURAI.git",
@@ -25,7 +25,7 @@
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
       "tag": "v1.0.0",
-      "commit": "9b25d79edc0c8c8f97a2bfa4bb3b771b5de0ccd8"
+      "commit": "09219ca29eccb1545c3c3bc0e666faaf2acd09a6"
     },
     "echo": {
       "repo": "https://github.com/triwahyu45/ECHO.git",
@@ -50,7 +50,7 @@
     "prism": {
       "repo": "https://github.com/triwahyu45/PRISM.git",
       "tag": "v1.0.0",
-      "commit": "e91bea0925f2837c9a07de8299dfde613f38095c"
+      "commit": "0b31bd1047e16bc2da33d59bce5df747b2e2b6e5"
     },
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
@@ -60,7 +60,7 @@
     "kura": {
       "repo": "https://github.com/triwahyu45/KURA.git",
       "tag": "v1.0.0",
-      "commit": "3ee7ee0a9fc457fba0a6f7d05a6cff65fb0957a4"
+      "commit": "dc1ef1d70e5b4c9f9a8320cb243fafc55868a006"
     },
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
@@ -70,7 +70,7 @@
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
       "tag": "v1.0.0",
-      "commit": "96964c97bc7848bd160846d72a2ddc386806cba9"
+      "commit": "c6daff3784827deed7342b9c0dbcb030fefd654d"
     },
     "titan": {
       "repo": "https://github.com/triwahyu45/TITAN.git",
