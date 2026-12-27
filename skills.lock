@@ -55,7 +55,7 @@
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
       "tag": "v1.0.0",
-      "commit": "36e1d50c6ca17f815307872c809c824b9278d869"
+      "commit": "34ede622d4a0d831f52db4ad733afaad841b25ec"
     },
     "kura": {
       "repo": "https://github.com/triwahyu45/KURA.git",
