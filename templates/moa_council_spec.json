@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "name": "arsenal_moa_council_starter",
+  "rules": {
+    "blind_isolation": true,
+    "majority_vote_allowed": false,
+    "decision_basis": "verified_primary_evidence",
+    "critic_must_cite_counter_evidence": true,
+    "cut_unbacked_promises": true
+  },
+  "presets": {
+    "fact_research_moa": {
+      "use_for": "Stats, benchmarks, library selection, architecture decisions",
+      "stages": [
+        {
+          "stage": 1,
+          "mode": "parallel_isolated",
+          "agents": ["researcher_a", "researcher_b"],
+          "instruction": "Investigate independently with zero cross-visibility. Cite primary source URL/file, exact figure, and date for every claim."
+        },
+        {
+          "stage": 2,
+          "mode": "adversarial_critic",
+          "agents": ["critic"],
+          "instruction": "Open primary sources, check numbers and dates, strike stale data, and flag any claim or promise lacking proof."
+        },
+        {
+          "stage": 3,
+          "mode": "evidence_judge",
+          "agents": ["coordinator"],
+          "instruction": "Weigh verified evidence (never majority vote or loudest argument). Keep only claims backed by fresh primary sources."
+        }
+      ]
+    },
+    "four_role_hook_council": {
+      "use_for": "0-3s video hooks, headlines, launch copy, product strategy",
+      "stages": [
+        {
+          "stage": 1,
+          "mode": "parallel_isolated",
+          "agents": ["idea", "critic", "audience", "business"],
+          "role_lenses": {
+            "idea": "Propose 3 sharp, non-generic hooks or angles.",
+            "critic": "Attack vague hype, stale numbers, and unproven promises.",
+            "audience": "Score 0-2s scroll-stop clarity for a skeptical viewer.",
+            "business": "Check alignment with positioning, trust, and clear CTA."
+          }
+        },
+        {
+          "stage": 2,
+          "mode": "evidence_judge",
+          "agents": ["coordinator"],
+          "instruction": "Synthesize the strongest angle, strip any unverified promise even if 3/4 roles liked it, and output the final pick with rationale."
+        }
+      ]
+    }
+  }
+}

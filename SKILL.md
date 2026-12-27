@@ -40,6 +40,13 @@ For cross-agent setup, project handoff, or questions about where shared skills/s
 
 Examples: a robotics explainer can flow `TITAN` (verified mechanism) → `DIRECTOR` (visual explanation) → `STUDIO` (render) → `SONIC` (voice/audio) → `AEGIS` (artifact checks). A product visualization can flow `FORGE` (dimensioned geometry) → `ATELIER` (materials and lighting) → `STUDIO` (edited presentation). A site with a 3D hero can flow `PRISM` (interface) + `KURA` (asset) → Playwright checks → `AEGIS` (regression/security checks).
 
+## Adversarial MoA Council (High-Stakes Decisions)
+
+For high-stakes research, architecture choices, or flagship hooks, never trust a single confident AI or blind majority vote — load [`references/moa-adversarial-council.md`](references/moa-adversarial-council.md) and [`templates/moa_council_spec.json`](templates/moa_council_spec.json):
+1. Run `2+` **blind isolated proposers** (no peeking) or a 4-role lens (`Idea / Critic / Audience / Business`).
+2. Run a dedicated **adversarial critic** to open primary sources, check dates/numbers, and flag unbacked promises.
+3. Synthesize as an **evidence-weighted judge** — cut unproven claims even under `3/4` agreement, and verify critic objections with proof too.
+
 ## Catalog and downloads
 
 - Keep the catalog, gallery and ZIP links in the same alphabetical order. Center the name and main artwork within the middle 640 × 640 of each 1280 × 640 preview. Use real project outputs where available and label illustrative examples.
