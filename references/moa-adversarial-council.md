@@ -12,13 +12,13 @@ A single AI can sound calm, structured, and completely wrong (for example, citin
 
 Use a **3-stage blind council** whenever accuracy, credibility, or high-stakes strategy matters:
 
-### Stage 1 — Blind Parallel Proposers (No Peeking + Live Web Access)
-- Launch **`2+` independent proposers** in isolated contexts (`/swarm` workers or `self` subagents with read-only instructions and **live `search_web` / network access** — never offline-only sandboxes!) with **zero visibility into each other's drafts**.
+### Stage 1 — Blind Parallel Proposers (No Peeking + Headless Live Web)
+- Launch **`2+` independent proposers** in isolated contexts (`/swarm` workers or `self` subagents with read-only instructions and **headless background web access** — `search_web`, CLI `curl`/`httpx`/`gh api`/`yt-dlp`, or Playwright `headless=True` with `try/finally` `browser.close()`; **never pop open a visible browser window** or run offline-only sandboxes!) with **zero visibility into each other's drafts**.
 - Require every factual claim, stat, or date to cite a **credible primary source** (official survey/agency reports, `.gov`/`.edu`/`.org`, vendor docs, release notes, or primary repos — never secondary AI summaries) with exact URL and publication year.
 - Goal: break anchoring bias and expose stale numbers early.
 
-### Stage 2 — Dedicated Adversarial Critic (Live Web Verification & Disprove Only)
-- Pass all blind proposals to **one dedicated critic** equipped with **live `search_web` + primary-source fetch access** whose **only job is to refute**:
+### Stage 2 — Dedicated Adversarial Critic (Headless Web Verification & Disprove Only)
+- Pass all blind proposals to **one dedicated critic** equipped with **headless background `search_web` + primary-source fetch** (CLI / headless Playwright only; never visible GUI Chrome, and always stop at any CAPTCHA/Cloudflare anti-bot gate) whose **only job is to refute**:
   1. Open and verify cited primary sources directly (never trust summaries blindly).
   2. Check exact numbers, units, and publication dates — search for newer official editions and strike anything outdated or unverified.
   3. Flag hidden unbacked promises (e.g., *"guarantees accuracy"* with zero benchmark proof).

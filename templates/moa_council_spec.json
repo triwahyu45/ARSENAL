@@ -4,6 +4,7 @@
   "rules": {
     "blind_isolation": true,
     "require_live_web_access": true,
+    "web_fetch_mode": "headless_background_only",
     "preferred_sources": ["official_reports", "gov_edu_org", "official_docs", "primary_repos", "release_notes"],
     "majority_vote_allowed": false,
     "decision_basis": "verified_primary_evidence",
