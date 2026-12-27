@@ -90,7 +90,7 @@
     "pilot": {
       "repo": "https://github.com/triwahyu45/PILOT.git",
       "tag": "v1.0.0",
-      "commit": "b9e90aefd1f2fdb7c22fad36f58c1b3c286604da"
+      "commit": "2671a63fb746b41f59718a5efafcb3d11c8fa0d5"
     },
     "warp": {
       "repo": "https://github.com/triwahyu45/WARP.git",
