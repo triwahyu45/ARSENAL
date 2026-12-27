@@ -75,7 +75,7 @@
     "titan": {
       "repo": "https://github.com/triwahyu45/TITAN.git",
       "tag": "v1.0.0",
-      "commit": "2f69b106749e5c117c76afff3806fe25959e7162"
+      "commit": "fc97317d9fac9213871df0eccd5b45f29ece5c34"
     },
     "xray": {
       "repo": "https://github.com/triwahyu45/XRAY.git",
