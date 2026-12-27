@@ -1079,35 +1079,98 @@ button.support-card { text-align: left; font: inherit; color: var(--ink); cursor
 .footer-link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--lime); cursor: pointer; }
 .footer-link-btn:hover { text-decoration: underline; }
 
-.qris-dialog {
-  width: min(440px, calc(100vw - 24px));
+dialog.qris-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1080px, calc(100vw - 32px));
+  max-width: calc(100vw - 24px);
+  height: fit-content;
+  max-height: 94vh;
+  max-height: 94dvh;
   padding: 0;
+  overflow: auto;
   border: 1px solid rgba(204, 255, 0, .45);
-  border-radius: 18px;
+  border-radius: 20px;
   background: rgba(8, 14, 18, .98);
   color: var(--ink);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .75);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .82);
 }
-.qris-dialog::backdrop { background: rgba(0, 0, 0, .78); backdrop-filter: blur(6px); }
-.qris-box { position: relative; padding: 24px 20px 20px; display: grid; gap: 12px; }
-.qris-box h3 { font-size: 1.45rem; letter-spacing: -.03em; margin: 0; }
-.qris-sub { color: var(--dim); font-size: .9rem; line-height: 1.45; margin: 0; }
+dialog.qris-dialog::backdrop { background: rgba(0, 0, 0, .82); backdrop-filter: blur(8px); }
+.qris-box {
+  position: relative;
+  padding: 20px 28px;
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) auto minmax(220px, 1fr);
+  align-items: center;
+  gap: 28px;
+}
+.qris-close-btn { position: absolute; top: 14px; right: 14px; z-index: 3; }
+.qris-meta-left { display: grid; gap: 10px; align-content: center; text-align: left; }
+.qris-meta-right { display: grid; gap: 12px; align-content: center; }
+.qris-box h3 { font-size: clamp(1.45rem, 2.2vw, 1.9rem); letter-spacing: -.03em; margin: 0; }
+.qris-sub { color: var(--dim); font-size: .92rem; line-height: 1.5; margin: 0; }
 .qris-frame {
   background: #fff;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 8px;
-  max-width: 310px;
-  margin: 4px auto;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, .45);
+  height: min(85vh, 780px);
+  height: min(85dvh, 780px);
+  aspect-ratio: 728 / 1024;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 38px rgba(0, 0, 0, .5);
 }
-.qris-frame img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.qris-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
 .qris-nmid {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  padding: 10px 12px; border-radius: 10px;
-  border: 1px solid var(--line); background: rgba(255, 255, 255, .03);
+  padding: 11px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .04);
   font: .84rem var(--mono);
 }
-.qris-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.qris-actions { display: grid; gap: 10px; }
+.qris-actions .btn { justify-content: center; width: 100%; }
+
+@media (max-width: 820px) {
+  dialog.qris-dialog {
+    inset: 0;
+    margin: auto;
+    width: calc(100vw - 20px);
+    max-width: 430px;
+    height: fit-content;
+    max-height: 92dvh;
+    border: 1px solid rgba(204, 255, 0, .45);
+    border-radius: 18px;
+  }
+  .qris-box {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 14px 16px;
+    text-align: center;
+  }
+  .qris-meta-left { padding-right: 40px; text-align: left; gap: 3px; }
+  .qris-box h3 { font-size: 1.3rem; }
+  .qris-sub { font-size: .82rem; line-height: 1.35; }
+  .qris-frame {
+    height: min(50dvh, 420px);
+    width: auto;
+    max-width: 100%;
+    padding: 6px;
+  }
+  .qris-meta-right { gap: 8px; }
+  .qris-nmid { justify-content: center; padding: 8px 10px; font-size: .8rem; }
+  .qris-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .qris-actions .btn { width: auto; padding: 9px 14px; font-size: .85rem; }
+}
 
 @media (max-width: 1120px) {
   .support-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
