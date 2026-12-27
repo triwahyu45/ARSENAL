@@ -5,6 +5,9 @@
     "blind_isolation": true,
     "majority_vote_allowed": false,
     "decision_basis": "verified_primary_evidence",
+    "objection_verdicts": ["ACCEPTED", "REJECTED", "UNRESOLVED"],
+    "prefer_cross_family_models": true,
+    "same_family_agreement_is_proof": false,
     "critic_must_cite_counter_evidence": true,
     "cut_unbacked_promises": true
   },

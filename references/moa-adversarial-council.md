@@ -25,10 +25,20 @@ Use a **3-stage blind council** whenever accuracy, credibility, or high-stakes s
 - Remember: **the critic can also be wrong** — every objection must cite counter-evidence, not mere skepticism.
 
 ### Stage 3 — Evidence-Weighted Judge (Not Majority Vote)
-- The coordinator/synthesizer weighs **verified evidence**, never headcount or assertiveness:
-  - If `3/4` agents agree on a catchy claim that lacks proof → **cut the unbacked part**.
-  - If `1` agent brings newer primary evidence that disproves `2` others → **adopt the verified evidence**.
-  - Emit a crisp final output + concise provenance note (what survived, what was cut and why).
+- The coordinator/synthesizer weighs **verified evidence**, never headcount or assertiveness, and labels **every critic objection** with a 3-state verdict:
+  - **`ACCEPTED`** — objection backed by stronger/newer primary evidence → update or cut the claim.
+  - **`REJECTED`** — critic misread or lacked proof → keep original evidence-backed claim.
+  - **`UNRESOLVED`** — sources conflict or proof is missing → state the uncertainty honestly instead of guessing.
+- If `3/4` agents agree on a catchy claim that lacks proof → **cut the unbacked part**.
+- Emit a crisp final output + concise provenance note (what survived, what was cut and why).
+
+---
+
+## Critical Guardrails (Avoid Fake Consensus)
+- **Same-family blindspot:** If both blind proposers and the critic run on the **exact same model family** (e.g., all Gemini or all GPT), their agreement is **not independent proof** because they share training cutoffs and biases. Mitigate by **mixing model families** when quota allows (e.g., Gemini + ChatGPT/Codex + Claude/DeepSeek) **and** grounding claims in live primary sources/executed tests rather than memory.
+- **No unverified accuracy hype:** MoA reduces stale single-model mistakes, but never market a council run as *"guaranteed accurate"* without measured checks.
+- **Quota (`429`) & renamed-model resilience:** Bind council roles to abstract tiers (not fragile hardcoded model IDs) so a `429` or model rename fails over cleanly without losing blind drafts.
+- **Zero-install 3-tab fallback:** When CLI/swarm tools are unavailable, run the same protocol manually across 3 clean chats/tabs (2 blind proposers → 1 critic → final judge).
 
 ---
 
