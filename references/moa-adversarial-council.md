@@ -12,17 +12,17 @@ A single AI can sound calm, structured, and completely wrong (for example, citin
 
 Use a **3-stage blind council** whenever accuracy, credibility, or high-stakes strategy matters:
 
-### Stage 1 — Blind Parallel Proposers (No Peeking)
-- Launch **`2+` independent proposers** in isolated contexts (`invoke_subagent` or separate `/swarm` briefs) with **zero visibility into each other's drafts**.
-- Require every factual claim, stat, or date to include its primary source URL/file and publication year.
-- Goal: break anchoring bias and expose divergence early.
+### Stage 1 — Blind Parallel Proposers (No Peeking + Live Web Access)
+- Launch **`2+` independent proposers** in isolated contexts (`/swarm` workers or `self` subagents with read-only instructions and **live `search_web` / network access** — never offline-only sandboxes!) with **zero visibility into each other's drafts**.
+- Require every factual claim, stat, or date to cite a **credible primary source** (official survey/agency reports, `.gov`/`.edu`/`.org`, vendor docs, release notes, or primary repos — never secondary AI summaries) with exact URL and publication year.
+- Goal: break anchoring bias and expose stale numbers early.
 
-### Stage 2 — Dedicated Adversarial Critic (Disprove Only)
-- Pass all blind proposals to **one dedicated critic** whose **only job is to refute**:
-  1. Open and verify cited primary sources (never trust summaries blindly).
-  2. Check exact numbers, units, and publication dates — strike anything outdated or unverified.
+### Stage 2 — Dedicated Adversarial Critic (Live Web Verification & Disprove Only)
+- Pass all blind proposals to **one dedicated critic** equipped with **live `search_web` + primary-source fetch access** whose **only job is to refute**:
+  1. Open and verify cited primary sources directly (never trust summaries blindly).
+  2. Check exact numbers, units, and publication dates — search for newer official editions and strike anything outdated or unverified.
   3. Flag hidden unbacked promises (e.g., *"guarantees accuracy"* with zero benchmark proof).
-- Remember: **the critic can also be wrong** — every objection must cite counter-evidence, not mere skepticism.
+- Remember: **the critic can also be wrong** — every objection must cite counter-evidence from a credible source, not mere skepticism.
 
 ### Stage 3 — Evidence-Weighted Judge (Not Majority Vote)
 - The coordinator/synthesizer weighs **verified evidence**, never headcount or assertiveness, and labels **every critic objection** with a 3-state verdict:

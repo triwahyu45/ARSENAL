@@ -3,6 +3,8 @@
   "name": "arsenal_moa_council_starter",
   "rules": {
     "blind_isolation": true,
+    "require_live_web_access": true,
+    "preferred_sources": ["official_reports", "gov_edu_org", "official_docs", "primary_repos", "release_notes"],
     "majority_vote_allowed": false,
     "decision_basis": "verified_primary_evidence",
     "objection_verdicts": ["ACCEPTED", "REJECTED", "UNRESOLVED"],
