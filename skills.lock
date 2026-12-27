@@ -50,7 +50,7 @@
     "prism": {
       "repo": "https://github.com/triwahyu45/PRISM.git",
       "tag": "v1.0.0",
-      "commit": "7be34ea4501f431b74b4ac36c6a78fe1a54ef0d0"
+      "commit": "968fb4bae30709a0b6191aae4e2652eb5614646a"
     },
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
