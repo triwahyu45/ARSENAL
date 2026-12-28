@@ -50,12 +50,12 @@
     "prism": {
       "repo": "https://github.com/triwahyu45/PRISM.git",
       "tag": "v1.0.0",
-      "commit": "0b31bd1047e16bc2da33d59bce5df747b2e2b6e5"
+      "commit": "435277339dead144aba6f659c35a98bbf47d20d8"
     },
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
       "tag": "v1.0.0",
-      "commit": "6c58fbfdea8090220730ada5269ebb7d5d634418"
+      "commit": "84810687c4d9d672b038f72fd410280c60b3ef1d"
     },
     "kura": {
       "repo": "https://github.com/triwahyu45/KURA.git",
