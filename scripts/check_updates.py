@@ -121,14 +121,16 @@ def git_head(directory: Path) -> str | None:
 
 
 def resolve_skill_dir(skills_dir: Path, slug: str) -> Path:
-    """Resolve installed folder matching either lowercase slug or UPPERCASE repo name."""
-    lower = skills_dir / slug
-    if lower.is_dir():
-        return lower
+    """Resolve actual installed folder casing (checks exact directory entry name)."""
+    if skills_dir.is_dir():
+        try:
+            entries = {entry.name.lower(): entry for entry in skills_dir.iterdir() if entry.is_dir()}
+            if slug.lower() in entries:
+                return entries[slug.lower()]
+        except OSError:
+            pass
     upper = skills_dir / slug.upper()
-    if upper.is_dir():
-        return upper
-    return lower
+    return upper if upper.is_dir() else skills_dir / slug
 
 
 def is_ancestor(directory: Path, ancestor: str, descendant: str) -> bool:
