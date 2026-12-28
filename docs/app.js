@@ -25,6 +25,7 @@ const ICON_DEFS = {
   cpu: { paths: [{ tag: "rect", x: "5", y: "5", width: "14", height: "14", rx: "2" }, { tag: "rect", x: "9", y: "9", width: "6", height: "6" }, { d: "M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" }] },
   shield: { paths: [{ d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" }] },
   file: { paths: [{ d: "M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2Z" }, { d: "M14 2v6h6" }] },
+  gamepad: { paths: [{ tag: "rect", x: "2", y: "6", width: "20", height: "12", rx: "4" }, { d: "M7 10v4M5 12h4M16 11h.01M18 13h.01" }] },
 };
 
 function makeIcon(name, sizeClass = "ico") {
@@ -128,7 +129,11 @@ const I18N = {
     countTpl: (m, t, d) => m ? m + " of " + t + " skills" + (d ? " with demo video" : "") : "No matching skills. Try another search or clear filters.",
     finderLabel: "Quick skill finder",
     finderTitle: "What do you want to make?",
-    finderHint: "Select a goal below to filter the matching skills in the catalog.",
+    finderHint: "Type what you need or pick a goal below to find matching skills instantly.",
+    finderPlaceholder: "What skill are you looking for? e.g. game, video, robot, PDF...",
+    finderEmptyTpl: (q) => "No exact match for \"" + q + "\". Try: game, video, 3D, robot, PDF, clean PC.",
+    finderMatchTpl: (n, q) => n + " matching skill" + (n === 1 ? "" : "s") + " for \"" + q + "\"",
+    finderFilterBtn: "Filter in catalog",
     finderClear: "Show all 24",
     finderActiveTpl: (label, n) => "Showing " + n + " skills for: " + label,
     dirLabel: "Complete index",
@@ -202,7 +207,11 @@ const I18N = {
     countTpl: (m, t, d) => m ? m + " dari " + t + " skill" + (d ? " dengan video demo" : "") : "Tidak ada skill yang cocok. Coba kata kunci atau filter lain.",
     finderLabel: "Pencari skill cepat",
     finderTitle: "Mau bikin apa?",
-    finderHint: "Ketuk tujuan di bawah untuk langsung menyaring skill yang pas di katalog.",
+    finderHint: "Ketik kebutuhanmu atau ketuk tujuan di bawah untuk langsung menemukan skill yang pas.",
+    finderPlaceholder: "Mau cari skill apa? mis. bikin game, edit video, robot, PDF...",
+    finderEmptyTpl: (q) => "Belum ada yang pas untuk \"" + q + "\". Coba: game, video, 3D, robot, PDF, laptop lag.",
+    finderMatchTpl: (n, q) => n + " skill cocok untuk \"" + q + "\"",
+    finderFilterBtn: "Lihat di katalog",
     finderClear: "Tampilkan semua 24",
     finderActiveTpl: (label, n) => "Menampilkan " + n + " skill untuk: " + label,
     dirLabel: "Indeks lengkap",
@@ -220,6 +229,13 @@ const FINDER_GROUPS = [
     skills: ["DIRECTOR", "STUDIO", "SAMURAI", "LENS"],
     en: { title: "Edit and make videos", desc: "Storyboards, kinetic reels, deterministic MP4, and AI hybrid cinema." },
     id: { title: "Edit dan bikin video", desc: "Storyboard, reel kinetik, render MP4 presisi, dan sinema hybrid AI." },
+  },
+  {
+    id: "game",
+    icon: "gamepad",
+    skills: ["PRISM", "KURA", "ATELIER", "KAGAMI", "SONIC"],
+    en: { title: "Build 2D / 3D games", desc: "Browser WebGL/Three.js games, PWA shell, lightweight 3D props, rigged characters, and game SFX." },
+    id: { title: "Bikin game 2D / 3D", desc: "Game web Three.js/PWA, properti 3D ringan, karakter rig VRM, dan efek suara game." },
   },
   {
     id: "photo",
@@ -293,6 +309,104 @@ const DIR_SUMMARY_ID = {
   SWEEP: "Audit ruang disk, file duplikat, dan performa Windows aman.",
 };
 
+const SKILL_INTENTS = {
+  DIRECTOR: "video storyboard shotlist timeline edit film reels tiktok shorts iklan promosi naskah visual cut scene",
+  SAMURAI: "video mp4 render deterministik spec json katana animasi kode otomatis",
+  STUDIO: "video edit musik mv lirik kinetic talking head subtitle reels tiktok shorts remotion puppet 2d",
+  LENS: "video ai veo omni seedance prompt keyframe loop sinematik anime pov generate clip gambar",
+  SONIC: "audio suara tts voiceover dubbing sfx efek suara mixing loudness game sound narasi",
+  ECHO: "musik lagu bgm soundtrack backsound bebas royalti copyright youtube game audio",
+  SCRIBE: "nulis naskah script hook copywriting caption jualan artikel storytelling reels tiktok promosi",
+  KITSUNE: "instagram ig reels profil bio dm webhook sosmed audit pertumbuhan",
+  SIGNAL: "youtube yt judul thumbnail retensi chapter outlier analitik konten",
+  PRISM: "game web website ui ux html css react landing page portfolio 3d threejs webgl gsap pwa animasi gambar prompt anti slop maps peta",
+  FOLIO: "pdf docx pptx xlsx word excel powerpoint laporan proposal sertifikat handout surat logo svg vektor trace cetak",
+  ATELIER: "3d blender render pbr animasi game asset produk exploded cutaway softbox realism",
+  KURA: "3d asset properti prop game environment glb gltf pohon bangunan kota cc0 gratis",
+  KAGAMI: "3d karakter avatar vtuber vroid vrm rig animasi wajah rambut kain game character foto ke 3d",
+  FORGE: "3d cad step stl print 3d printer petg pla fdm mekanik gearbox desain teknik inventor freecad fem",
+  TITAN: "robot robotika arduino esp32 stm32 ros2 sensor lidar encoder motor pid swerve mecanum omni ackermann firmware embedded cv kamera",
+  XRAY: "reverse engineer apk android firmware ble bluetooth iot decompile keamanan hardware",
+  NOVA: "gpu cloud colab kaggle training ml yolo whisper ai berat render gratis vram",
+  PILOT: "rapikan folder workspace project git push handoff keamanan repo lanjut chat",
+  WARP: "remote desktop moonlight sunshine rdp latency tablet 60fps streaming wifi",
+  STACK: "gratis oss open source alternatif saas litellm router n8n webhook otomatisasi scraping cli",
+  RAZOR: "hemat token context rtk adhd singkat efisien mcp cache kuota",
+  AEGIS: "test testing unit e2e playwright security keamanan audit ci cd github actions k6 load test docker bug",
+  SWEEP: "laptop lag lemot berat bersihkan disk storage ssd cache duplikat windows performa",
+};
+
+const FINDER_SUGGESTIONS = {
+  en: [
+    { label: "Game", query: "game" },
+    { label: "Video / Reels", query: "video reels" },
+    { label: "3D / CAD", query: "3d cad" },
+    { label: "Robot / ESP32", query: "robot esp32" },
+    { label: "Web / UI", query: "web ui" },
+    { label: "PDF / Logo", query: "pdf logo" },
+    { label: "Save Tokens", query: "token" },
+    { label: "Clean PC", query: "clean pc" },
+  ],
+  id: [
+    { label: "Game", query: "game" },
+    { label: "Video / Reels", query: "video reels" },
+    { label: "3D / Print", query: "3d print" },
+    { label: "Robot / ESP32", query: "robot esp32" },
+    { label: "Web / UI", query: "web ui" },
+    { label: "PDF / Logo", query: "pdf logo" },
+    { label: "Hemat Token", query: "hemat token" },
+    { label: "Laptop Lag", query: "laptop lag" },
+  ],
+};
+
+function normalizeQuery(text) {
+  return String(text || "").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ").trim();
+}
+
+function scoreSkillQuery(skill, rawQuery) {
+  const q = normalizeQuery(rawQuery);
+  if (!q) return 0;
+  const tokens = q.split(/\s+/).filter((t) => t.length >= 2 || /^\d+$/.test(t));
+  const stop = new Set(["bikin", "buat", "cari", "mau", "yang", "untuk", "dan", "apa", "skill", "ada", "gak", "make", "for", "and", "the", "with", "want", "find", "need", "how"]);
+  const active = tokens.filter((t) => !stop.has(t));
+  const checkTokens = active.length ? active : tokens;
+  if (!checkTokens.length) return 0;
+
+  const name = skill.name.toLowerCase();
+  const intent = (SKILL_INTENTS[skill.name] || "").toLowerCase();
+  const summaryId = (DIR_SUMMARY_ID[skill.name] || "").toLowerCase();
+  const body = [skill.category, skill.description, skill.prompt || "", ...(skill.tools || [])].join(" ").toLowerCase();
+
+  const intentTokens = new Set(intent.split(/\s+/).filter(Boolean));
+  const summaryTokens = new Set(normalizeQuery(summaryId).split(/\s+/).filter(Boolean));
+  const bodyWords = new Set(normalizeQuery(body).split(/\s+/).filter(Boolean));
+
+  let score = 0;
+  let matched = 0;
+  for (const tok of checkTokens) {
+    let hit = 0;
+    if (name === tok) hit = 12;
+    else if (name.includes(tok) && tok.length >= 3) hit = 8;
+    else if (intentTokens.has(tok)) hit = 6;
+    else if (tok.length >= 4 && intent.includes(tok)) hit = 4;
+    else if (summaryTokens.has(tok)) hit = 4;
+    else if (bodyWords.has(tok)) hit = 2;
+    if (hit > 0) {
+      matched += 1;
+      score += hit;
+    }
+  }
+  return matched === checkTokens.length ? score : (matched > 0 && checkTokens.length > 1 ? matched : 0);
+}
+
+function rankSkillsByQuery(rawQuery) {
+  return state.skills
+    .map((skill) => ({ skill, score: scoreSkillQuery(skill, rawQuery) }))
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score || a.skill.name.localeCompare(b.skill.name))
+    .map((entry) => entry.skill);
+}
+
 function detectLang() {
   try {
     const saved = localStorage.getItem("arsenal_lang");
@@ -358,6 +472,7 @@ function applyLang(lang) {
     if (dict[key]) el.textContent = dict[key];
   }
   $("search").placeholder = dict.searchPlaceholder;
+  if ($("finder-query")) $("finder-query").placeholder = dict.finderPlaceholder;
   if ($("queue-search")) $("queue-search").placeholder = dict.searchTracks;
   if ($("comment-author")) $("comment-author").placeholder = dict.comNamePlaceholder;
   if ($("comment-text")) $("comment-text").placeholder = dict.comTextPlaceholder;
@@ -370,6 +485,8 @@ function applyLang(lang) {
   }
   if (state.skills.length) {
     renderFinder();
+    renderFinderSuggest();
+    renderFinderResults();
     renderDirectory();
     renderCards();
     populateCommentTargets();
@@ -1113,6 +1230,74 @@ function selectFinderGroup(groupId) {
   scheduleScrollReveal();
 }
 
+function renderFinderSuggest() {
+  const wrap = $("finder-suggest");
+  if (!wrap) return;
+  const activeQ = normalizeQuery($("finder-query")?.value || "");
+  const list = FINDER_SUGGESTIONS[state.lang] || FINDER_SUGGESTIONS.en;
+  wrap.replaceChildren(...list.map((item) => {
+    const chip = node("button", item.label, "finder-suggest-chip" + (activeQ === normalizeQuery(item.query) ? " is-active" : ""));
+    chip.type = "button";
+    chip.addEventListener("click", () => {
+      const inp = $("finder-query");
+      if (!inp) return;
+      inp.value = activeQ === normalizeQuery(item.query) ? "" : item.query;
+      renderFinderSuggest();
+      renderFinderResults();
+      inp.focus();
+    });
+    return chip;
+  }));
+}
+
+function renderFinderResults() {
+  const box = $("finder-results");
+  const clearBtn = $("finder-query-clear");
+  const raw = ($("finder-query")?.value || "").trim();
+  if (clearBtn) clearBtn.hidden = !raw;
+  if (!box) return;
+  if (!raw) {
+    box.hidden = true;
+    box.replaceChildren();
+    return;
+  }
+  const dict = I18N[state.lang];
+  const ranked = rankSkillsByQuery(raw);
+  box.hidden = false;
+  if (!ranked.length) {
+    box.replaceChildren(node("div", dict.finderEmptyTpl(raw), "finder-match-desc"));
+    return;
+  }
+  const head = node("div", "", "finder-results-head");
+  const countEl = node("span", dict.finderMatchTpl(ranked.length, raw));
+  const jumpBtn = node("button", dict.finderFilterBtn, "btn tiny-btn");
+  jumpBtn.type = "button";
+  jumpBtn.addEventListener("click", () => {
+    state.finderId = null;
+    state.category = "All";
+    $("search").value = raw;
+    renderFinder();
+    renderFilters();
+    renderCards();
+    $("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  head.append(countEl, jumpBtn);
+
+  const list = node("div", "", "finder-results-list");
+  list.append(...ranked.slice(0, 6).map((skill) => {
+    const btn = node("button", "", "finder-match");
+    btn.type = "button";
+    const top = node("div", "", "finder-match-top");
+    top.append(node("strong", skill.name), node("span", skill.category, "finder-match-cat"));
+    const descText = state.lang === "id" ? (DIR_SUMMARY_ID[skill.name] || skill.description) : skill.description;
+    const desc = node("span", descText.slice(0, 96) + (descText.length > 96 ? "..." : ""), "finder-match-desc");
+    btn.append(top, desc);
+    btn.addEventListener("click", () => openSkill(skill, btn));
+    return btn;
+  }));
+  box.replaceChildren(head, list);
+}
+
 function renderFinder() {
   const grid = $("finder-grid");
   if (!grid) return;
@@ -1184,16 +1369,23 @@ function renderDirectory() {
 }
 
 function renderCards() {
-  const terms = $("search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const rawQuery = $("search").value.trim();
   const activeFinder = state.finderId ? FINDER_GROUPS.find((g) => g.id === state.finderId) : null;
   const finderSet = activeFinder ? new Set(activeFinder.skills) : null;
+  const rankedSet = rawQuery ? new Map(rankSkillsByQuery(rawQuery).map((s, i) => [s.name, i])) : null;
 
   const matches = state.skills.filter((skill) => {
     if (finderSet && !finderSet.has(skill.name)) return false;
     if (state.demoOnly && !skill.video) return false;
-    const haystack = [skill.name, skill.category, skill.description, skill.prompt || "", ...skill.tools].join(" ").toLowerCase();
-    return (state.category === "All" || skill.category === state.category) && terms.every((t) => haystack.includes(t));
+    if (state.category !== "All" && skill.category !== state.category) return false;
+    if (!rawQuery) return true;
+    const haystack = [skill.name, skill.category, skill.description, skill.prompt || "", ...(skill.tools || []), SKILL_INTENTS[skill.name] || ""].join(" ").toLowerCase();
+    const terms = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
+    return (rankedSet && rankedSet.has(skill.name)) || terms.every((t) => haystack.includes(t));
   });
+  if (rankedSet) {
+    matches.sort((a, b) => (rankedSet.get(a.name) ?? 999) - (rankedSet.get(b.name) ?? 999));
+  }
 
   const bar = $("finder-active-bar");
   if (bar) {
@@ -1309,6 +1501,18 @@ $("demo-only").addEventListener("click", () => {
 for (const id of ["target", "single-skill", "single-shell", "detail-shell"]) {
   $(id).addEventListener("change", renderCommands);
 }
+$("finder-query")?.addEventListener("input", () => {
+  renderFinderSuggest();
+  renderFinderResults();
+});
+$("finder-query-clear")?.addEventListener("click", () => {
+  const inp = $("finder-query");
+  if (!inp) return;
+  inp.value = "";
+  renderFinderSuggest();
+  renderFinderResults();
+  inp.focus();
+});
 $("search").addEventListener("input", () => {
   if (state.finderId) {
     state.finderId = null;
@@ -1467,6 +1671,7 @@ $("qris-inline-copy")?.addEventListener("click", () => copyText("ID1026581652942
 
 applyLang(detectLang());
 renderFinder();
+renderFinderSuggest();
 initMotion();
 renderCommands();
 playTrack(0, false, true);
@@ -1493,6 +1698,8 @@ Promise.all([
   renderPlaylist();
   showClip(0, false);
   renderFinder();
+  renderFinderSuggest();
+  renderFinderResults();
   renderMissions();
   renderCards();
   renderDirectory();
