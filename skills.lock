@@ -70,7 +70,7 @@
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
       "tag": "v1.0.0",
-      "commit": "541dd347910946e243ce77732fa1d50cceb3d315"
+      "commit": "3505b3ff4ff7baf037e09e38b9de8ee3a2fabeec"
     },
     "titan": {
       "repo": "https://github.com/triwahyu45/TITAN.git",
