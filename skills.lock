@@ -35,7 +35,7 @@
     "scribe": {
       "repo": "https://github.com/triwahyu45/SCRIBE.git",
       "tag": "v1.0.0",
-      "commit": "3a33ec6871aebcd13dffd92bd2ab70ab46a20812"
+      "commit": "3d8b5031eac7f015ce81508e3ee99e98e13cdbd8"
     },
     "kitsune": {
       "repo": "https://github.com/triwahyu45/KITSUNE.git",
@@ -55,27 +55,27 @@
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
       "tag": "v1.0.0",
-      "commit": "096ed7110b41d43b92d7387483f59bf53bbe2f1a"
+      "commit": "6c58fbfdea8090220730ada5269ebb7d5d634418"
     },
     "kura": {
       "repo": "https://github.com/triwahyu45/KURA.git",
       "tag": "v1.0.0",
-      "commit": "dc1ef1d70e5b4c9f9a8320cb243fafc55868a006"
+      "commit": "817196677e82e809822d19712e7d3f2664f5e8ab"
     },
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
       "tag": "v1.0.0",
-      "commit": "f32338557127f9a55cb90b774e060fa2b5e8eeae"
+      "commit": "7b7a32769184f763ef982e4db905746cd338b272"
     },
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
       "tag": "v1.0.0",
-      "commit": "e72c892a909533dc1ea2b6ac5e59dee07fd3eeac"
+      "commit": "541dd347910946e243ce77732fa1d50cceb3d315"
     },
     "titan": {
       "repo": "https://github.com/triwahyu45/TITAN.git",
       "tag": "v1.0.0",
-      "commit": "fc97317d9fac9213871df0eccd5b45f29ece5c34"
+      "commit": "0473f4f871fb29fc21e6fd1335d6af4ce2f2d4ea"
     },
     "xray": {
       "repo": "https://github.com/triwahyu45/XRAY.git",
@@ -100,17 +100,17 @@
     "stack": {
       "repo": "https://github.com/triwahyu45/STACK.git",
       "tag": "v1.0.0",
-      "commit": "b80d6b7504eea923c03cf2cf22f25e62a7b5d943"
+      "commit": "3eb992d6ff220fdc06709e9384f346cf9a34fc8f"
     },
     "razor": {
       "repo": "https://github.com/triwahyu45/RAZOR.git",
       "tag": "v1.0.0",
-      "commit": "d0d2f03b85601e511ccda37c422729c3b94bbfc4"
+      "commit": "5e7910c98331d3a04051cc2cf7aaac9b2a2b895f"
     },
     "aegis": {
       "repo": "https://github.com/triwahyu45/AEGIS.git",
       "tag": "v1.0.0",
-      "commit": "36ebcfde2b0c015aa2b495e906aeb7a07a650e3b"
+      "commit": "f0efe612e065f28619d0c88f849c086f5b6fce17"
     },
     "sweep": {
       "repo": "https://github.com/triwahyu45/SWEEP.git",
@@ -120,7 +120,7 @@
     "arsenal": {
       "repo": "https://github.com/triwahyu45/ARSENAL.git",
       "tag": "v1.0.0",
-      "commit": "52551643393b27fef1bf05efaf04966e39983133",
+      "commit": "2f151e745fbc9c5868b3c0ce8b0500b266e5e5ac",
       "branch": "main"
     },
     "folio": {

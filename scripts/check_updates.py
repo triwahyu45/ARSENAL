@@ -120,6 +120,29 @@ def git_head(directory: Path) -> str | None:
     return commit_id(result.stdout.strip()) if result.returncode == 0 else None
 
 
+def resolve_skill_dir(skills_dir: Path, slug: str) -> Path:
+    """Resolve installed folder matching either lowercase slug or UPPERCASE repo name."""
+    lower = skills_dir / slug
+    if lower.is_dir():
+        return lower
+    upper = skills_dir / slug.upper()
+    if upper.is_dir():
+        return upper
+    return lower
+
+
+def is_ancestor(directory: Path, ancestor: str, descendant: str) -> bool:
+    """Return True if ancestor commit is already contained in descendant HEAD."""
+    try:
+        res = subprocess.run(
+            ["git", "-C", str(directory), "merge-base", "--is-ancestor", ancestor, descendant],
+            capture_output=True, timeout=5,
+        )
+        return res.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def find_updates(locked: dict, skills_dir: Path, installed_path: Path) -> list[dict]:
     installed = read_object(installed_path)
     installed = installed.get("skills", installed)
@@ -131,12 +154,14 @@ def find_updates(locked: dict, skills_dir: Path, installed_path: Path) -> list[d
         if not SLUG.fullmatch(slug):
             continue
         target = commit_id(entry) if isinstance(entry, dict) else None
-        directory = skills_dir / slug
+        directory = resolve_skill_dir(skills_dir, slug)
         if target is None or not directory.is_dir():
             continue
         is_git = (directory / ".git").exists()
         current = git_head(directory) if is_git else commit_id(installed.get(slug))
         if current and current != target:
+            if is_git and is_ancestor(directory, target, current):
+                continue
             updates.append({
                 "skill": slug,
                 "installed_commit": current,
@@ -168,7 +193,7 @@ def show_result(args, state: dict, reason: str, skills_dir: Path, wanted: set[st
                 continue
             updates.append({
                 **entry,
-                "manual_update": manual_command(skills_dir / slug, entry.get("install_type")),
+                "manual_update": manual_command(resolve_skill_dir(skills_dir, slug), entry.get("install_type")),
             })
 
     if args.json:
