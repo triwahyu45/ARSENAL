@@ -141,6 +141,9 @@ const I18N = {
     dirHint: "Scan every skill at a glance. Click any row to open its drawer and install command.",
     dirDemo: "Demo",
     dirCountTpl: (n) => n + (n === 1 ? " skill" : " skills"),
+    ossLabel: "Powered by open source",
+    ossTitle: "Built on amazing open-source tools",
+    ossHint: "Every external CLI, engine, and library credited here stays with its own repo and license.",
   },
   id: {
     navDemos: "Demo", navAudio: "Audio", navStacks: "Kombo", navSkills: "Skill", navSupport: "Dukung",
@@ -219,6 +222,9 @@ const I18N = {
     dirHint: "Lihat semua skill sekilas. Klik baris mana saja untuk buka detail dan perintah install.",
     dirDemo: "Demo",
     dirCountTpl: (n) => n + " skill",
+    ossLabel: "Didukung open source",
+    ossTitle: "Dibangun di atas ekosistem open-source keren",
+    ossHint: "Semua CLI, engine, dan library eksternal di sini tetap berada di repo dan lisensi aslinya masing-masing.",
   }
 };
 

@@ -246,6 +246,17 @@ Core flagships include zero-dependency Python 3.10+ CLI checks (all offline-test
 | `SONIC` | `sonic/scripts/world_score_helper.py` | 46 world/orchestral instruments, Slendro/Pelog/Maqam/Raga scales, 3-layer hybrid recipes & seating JSON |
 | `STUDIO` | `studio/scripts/wavefront_math.py` | Acoustic wave-front animation cues (wind-up, 3-frame hit-stop, echo ring, prop impulse JSON) |
 
+## Powered by Open Source
+
+ARSENAL builds on — and stays strictly separate from — these awesome open-source projects (none of their code is vendored or pushed into `triwahyu45/*`; each stays under its own license):
+
+| Area | Open-Source Tools |
+| :--- | :--- |
+| **Agent & Token Efficiency** | [`rtk`](https://github.com/rtk-ai/rtk) · [`context-mode`](https://github.com/mksglu/context-mode) · [`agy-fast`](https://github.com/INK-Q/agy-fast) · [`codegraph`](https://github.com/colbymchenry/codegraph) · [`i-have-adhd`](https://github.com/ayghri/i-have-adhd) · [`LiteLLM`](https://github.com/BerriAI/litellm) |
+| **Video, Audio & Web** | [`FFmpeg`](https://github.com/FFmpeg/FFmpeg) · [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) · [`faster-whisper`](https://github.com/SYSTRAN/faster-whisper) · [`FluidSynth`](https://github.com/FluidSynth/fluidsynth) · [`Three.js`](https://github.com/mrdoob/three.js) · [`Remotion`](https://github.com/remotion-dev/remotion) |
+| **3D, CAD & Characters** | [`Blender`](https://github.com/blender/blender) · [`FreeCAD`](https://github.com/FreeCAD/FreeCAD) · [`build123d`](https://github.com/gumyr/build123d) · [`Sculta`](https://github.com/wrong-nebula/sculta) *(ex-Forma)* · [`Google GNM`](https://github.com/google/GNM) · [`mesh-2-hair`](https://github.com/vibegameengine/mesh-2-hair) · [`NeDO`](https://github.com/zhojyu/nedo) · [`Humanoit`](https://github.com/azakhary/humanoit) |
+| **QA, Security & Automation** | [`Playwright`](https://github.com/microsoft/playwright) · [`Grafana k6`](https://github.com/grafana/k6) · [`gitleaks`](https://github.com/gitleaks/gitleaks) · [`n8n`](https://github.com/n8n-io/n8n) |
+
 ## Support & Feedback
 
 All ARSENAL skills are **free and open source under the MIT License**. Maintaining 24 real-world workflows, CLI tools, tests, and guides takes significant time and effort — if this toolkit helps your projects, please consider supporting or leaving kind feedback:
