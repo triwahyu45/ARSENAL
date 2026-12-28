@@ -105,7 +105,7 @@
     "razor": {
       "repo": "https://github.com/triwahyu45/RAZOR.git",
       "tag": "v1.0.0",
-      "commit": "5e7910c98331d3a04051cc2cf7aaac9b2a2b895f"
+      "commit": "ddfa0321d140c48ebc9564a36893fccb37641b9c"
     },
     "aegis": {
       "repo": "https://github.com/triwahyu45/AEGIS.git",

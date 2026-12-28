@@ -23,7 +23,7 @@ For cross-agent setup, project handoff, or questions about where shared skills/s
 | Need | Start with | Add when useful |
 | --- | --- | --- |
 | Plan a video, animation, or visual story | `DIRECTOR` | `SAMURAI` for deterministic scene specs; `STUDIO` for production; `LENS` for hybrid AI cinema; `SONIC` for voice and sound; `ECHO` for licensed music |
-| Make or inspect 3D | `ATELIER` for Blender; `KURA` for reusable assets; `KAGAMI` for VRoid/VRM; `FORGE` for CAD/FEM | `STUDIO` or `SAMURAI` to turn a designed scene into a rendered explainer |
+| Make or inspect 3D | `ATELIER` for Blender; `KURA` for reusable assets; `KAGAMI` for VRoid/VRM; `FORGE` for CAD/FEM; `Sculta` *(ex-Forma, GPL-3.0)* for zero-GPU pure-Rust B-rep CLI/MCP ([notes](references/sculta-and-windows-install.md)) | `STUDIO` or `SAMURAI` to turn a designed scene into a rendered explainer |
 | Build a robot or embedded system | `TITAN` | `FORGE` for physical parts; `NOVA` for GPU workloads; `XRAY` for authorized device/firmware investigation; `AEGIS` for software QA/security |
 | Build or improve a website/UI | `PRISM` | `AEGIS` for tests and security review; `KURA` when 3D assets help |
 | Create formal documents, print PDFs, or exact SVG logos | `FOLIO` | `PRISM` for web UIs; `SCRIBE` for copy drafting; `AEGIS` for automated artifact checks |
