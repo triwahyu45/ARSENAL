@@ -5,7 +5,7 @@
     "director": {
       "repo": "https://github.com/triwahyu45/DIRECTOR.git",
       "tag": "v1.0.0",
-      "commit": "1184d56cf1f676fddaf13055496dbcb42d979770"
+      "commit": "dc300b7623cc829ab3bc844422b45af45b66e611"
     },
     "samurai": {
       "repo": "https://github.com/triwahyu45/SAMURAI.git",
@@ -15,7 +15,7 @@
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
       "tag": "v1.0.0",
-      "commit": "26478ca6b5b29b2f563d38c99ff321908f8629e5"
+      "commit": "30c974d9db5d4dce875387c3aaad77ad59a3d80a"
     },
     "lens": {
       "repo": "https://github.com/triwahyu45/LENS.git",
@@ -25,7 +25,7 @@
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
       "tag": "v1.0.0",
-      "commit": "09219ca29eccb1545c3c3bc0e666faaf2acd09a6"
+      "commit": "a5a9df18f67cc1fcce06ff7e57c78b0c104ac1fa"
     },
     "echo": {
       "repo": "https://github.com/triwahyu45/ECHO.git",
@@ -35,7 +35,7 @@
     "scribe": {
       "repo": "https://github.com/triwahyu45/SCRIBE.git",
       "tag": "v1.0.0",
-      "commit": "3d8b5031eac7f015ce81508e3ee99e98e13cdbd8"
+      "commit": "291897ad8ad1ce7618d5b945cfe65ebb4c1ff270"
     },
     "kitsune": {
       "repo": "https://github.com/triwahyu45/KITSUNE.git",
@@ -60,7 +60,7 @@
     "kura": {
       "repo": "https://github.com/triwahyu45/KURA.git",
       "tag": "v1.0.0",
-      "commit": "817196677e82e809822d19712e7d3f2664f5e8ab"
+      "commit": "bccbb3fdc60f574c3f15d7847f3b28b31927291f"
     },
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
