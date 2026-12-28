@@ -771,6 +771,8 @@ pre::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99
 @media (max-width: 560px) {
   .finder-results-list { grid-template-columns: minmax(0, 1fr); }
   .finder-match-desc { font-size: .84rem; }
+  body.finder-searching .audio-cue,
+  body.finder-searching #audio-cue { opacity: 0; pointer-events: none; }
 }
 .finder-match {
   display: grid;

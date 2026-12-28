@@ -310,30 +310,30 @@ const DIR_SUMMARY_ID = {
 };
 
 const SKILL_INTENTS = {
-  DIRECTOR: "video storyboard shotlist timeline edit film reels tiktok shorts iklan promosi naskah visual cut scene",
+  DIRECTOR: "video storyboard shotlist timeline edit film reels tiktok shorts iklan promosi naskah visual cut scene sutradara konten",
   SAMURAI: "video mp4 render deterministik spec json katana animasi kode otomatis",
-  STUDIO: "video edit musik mv lirik kinetic talking head subtitle reels tiktok shorts remotion puppet 2d",
-  LENS: "video ai veo omni seedance prompt keyframe loop sinematik anime pov generate clip gambar",
-  SONIC: "audio suara tts voiceover dubbing sfx efek suara mixing loudness game sound narasi",
-  ECHO: "musik lagu bgm soundtrack backsound bebas royalti copyright youtube game audio",
-  SCRIBE: "nulis naskah script hook copywriting caption jualan artikel storytelling reels tiktok promosi",
-  KITSUNE: "instagram ig reels profil bio dm webhook sosmed audit pertumbuhan",
-  SIGNAL: "youtube yt judul thumbnail retensi chapter outlier analitik konten",
-  PRISM: "game web website ui ux html css react landing page portfolio 3d threejs webgl gsap pwa animasi gambar prompt anti slop maps peta",
-  FOLIO: "pdf docx pptx xlsx word excel powerpoint laporan proposal sertifikat handout surat logo svg vektor trace cetak",
-  ATELIER: "3d blender render pbr animasi game asset produk exploded cutaway softbox realism",
+  STUDIO: "video edit musik mv lirik kinetic talking head subtitle reels tiktok shorts remotion puppet 2d potong jeda capcut",
+  LENS: "video ai veo omni seedance prompt keyframe loop sinematik anime pov generate clip gambar foto",
+  SONIC: "audio suara tts voiceover dubbing sfx efek suara mixing loudness game sound narasi podcast mic noise jernih",
+  ECHO: "musik lagu bgm soundtrack backsound bebas royalti copyright youtube game audio instrument",
+  SCRIBE: "nulis naskah script hook copywriting caption jualan artikel storytelling reels tiktok promosi iklan brand makalah esai tulisan",
+  KITSUNE: "instagram ig reels profil bio dm webhook sosmed audit pertumbuhan followers",
+  SIGNAL: "youtube yt judul thumbnail retensi chapter outlier analitik konten view",
+  PRISM: "game web website ui ux html css react landing page portfolio 3d threejs webgl gsap pwa animasi gambar prompt anti slop maps peta banner poster dashboard aplikasi app",
+  FOLIO: "pdf docx pptx xlsx word excel powerpoint laporan proposal sertifikat handout surat logo svg vektor trace cetak skripsi jurnal cv resume brosur flyer presentasi",
+  ATELIER: "3d blender render pbr animasi game asset produk exploded cutaway softbox realism naga dragon creature karakter",
   KURA: "3d asset properti prop game environment glb gltf pohon bangunan kota cc0 gratis",
   KAGAMI: "3d karakter avatar vtuber vroid vrm rig animasi wajah rambut kain game character foto ke 3d",
-  FORGE: "3d cad step stl print 3d printer petg pla fdm mekanik gearbox desain teknik inventor freecad fem",
-  TITAN: "robot robotika arduino esp32 stm32 ros2 sensor lidar encoder motor pid swerve mecanum omni ackermann firmware embedded cv kamera",
-  XRAY: "reverse engineer apk android firmware ble bluetooth iot decompile keamanan hardware",
-  NOVA: "gpu cloud colab kaggle training ml yolo whisper ai berat render gratis vram",
-  PILOT: "rapikan folder workspace project git push handoff keamanan repo lanjut chat",
-  WARP: "remote desktop moonlight sunshine rdp latency tablet 60fps streaming wifi",
-  STACK: "gratis oss open source alternatif saas litellm router n8n webhook otomatisasi scraping cli",
-  RAZOR: "hemat token context rtk adhd singkat efisien mcp cache kuota",
-  AEGIS: "test testing unit e2e playwright security keamanan audit ci cd github actions k6 load test docker bug",
-  SWEEP: "laptop lag lemot berat bersihkan disk storage ssd cache duplikat windows performa",
+  FORGE: "3d cad step stl print 3d printer petg pla fdm mekanik gearbox desain teknik inventor freecad fem bracket baut",
+  TITAN: "robot robotika arduino esp32 stm32 ros2 sensor lidar encoder motor pid swerve mecanum omni ackermann firmware embedded cv kamera yolo iot",
+  XRAY: "reverse engineer apk android firmware ble bluetooth iot decompile keamanan hardware malware binari inspect cek aplikasi mencurigakan",
+  NOVA: "gpu cloud colab kaggle training ml yolo whisper ai berat render gratis vram deep learning",
+  PILOT: "rapikan folder workspace project git push handoff keamanan repo lanjut chat backup rahasia secret",
+  WARP: "remote desktop moonlight sunshine rdp latency tablet 60fps streaming wifi internet ping laggy",
+  STACK: "gratis oss open source alternatif saas litellm router n8n webhook otomatisasi scraping cli selfhost docker",
+  RAZOR: "hemat token context rtk adhd singkat efisien mcp cache kuota irit",
+  AEGIS: "antivirus anti virus malware trojan ransomware spyware phishing hack bobol defender firewall proteksi protek aman keamanan security scan cek virus vuln owasp secret gitleaks sast test testing unit e2e playwright ci cd github actions k6 load test docker bug error",
+  SWEEP: "antivirus anti virus malware virus trojan spyware defender scan bersihkan laptop lag lemot berat disk storage ssd cache duplikat windows performa startup ram panas",
 };
 
 const FINDER_SUGGESTIONS = {
@@ -368,7 +368,10 @@ function scoreSkillQuery(skill, rawQuery) {
   if (!q) return 0;
   const tokens = q.split(/\s+/).filter((t) => t.length >= 2 || /^\d+$/.test(t));
   const stop = new Set(["bikin", "buat", "cari", "mau", "yang", "untuk", "dan", "apa", "skill", "ada", "gak", "make", "for", "and", "the", "with", "want", "find", "need", "how"]);
-  const active = tokens.filter((t) => !stop.has(t));
+  let active = tokens.filter((t) => !stop.has(t));
+  if (active.length === 2 && (active[0] === "anti" || active[0] === "non")) {
+    active = [active[0] + active[1]];
+  }
   const checkTokens = active.length ? active : tokens;
   if (!checkTokens.length) return 0;
 
@@ -388,6 +391,7 @@ function scoreSkillQuery(skill, rawQuery) {
     if (name === tok) hit = 12;
     else if (name.includes(tok) && tok.length >= 3) hit = 8;
     else if (intentTokens.has(tok)) hit = 6;
+    else if (tok.length >= 4 && [...intentTokens].some((w) => w.startsWith(tok) || (w.length >= 5 && tok.startsWith(w)))) hit = 5;
     else if (tok.length >= 4 && intent.includes(tok)) hit = 4;
     else if (summaryTokens.has(tok)) hit = 4;
     else if (bodyWords.has(tok)) hit = 2;
@@ -1259,8 +1263,10 @@ function renderFinderResults() {
   if (!raw) {
     box.hidden = true;
     box.replaceChildren();
+    document.body.classList.remove("finder-searching");
     return;
   }
+  document.body.classList.add("finder-searching");
   const dict = I18N[state.lang];
   const ranked = rankSkillsByQuery(raw);
   box.hidden = false;
