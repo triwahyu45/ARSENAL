@@ -65,12 +65,12 @@
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
       "tag": "v1.0.0",
-      "commit": "7b7a32769184f763ef982e4db905746cd338b272"
+      "commit": "1283516a5493b76747f405de2360fb01fade1284"
     },
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
       "tag": "v1.0.0",
-      "commit": "3505b3ff4ff7baf037e09e38b9de8ee3a2fabeec"
+      "commit": "c2a5bbee71995c6167b68b4009081a82802ffd41"
     },
     "titan": {
       "repo": "https://github.com/triwahyu45/TITAN.git",
@@ -100,7 +100,7 @@
     "stack": {
       "repo": "https://github.com/triwahyu45/STACK.git",
       "tag": "v1.0.0",
-      "commit": "3eb992d6ff220fdc06709e9384f346cf9a34fc8f"
+      "commit": "1f287f9d9936239e2aba11048ed4eb729278b79b"
     },
     "razor": {
       "repo": "https://github.com/triwahyu45/RAZOR.git",
@@ -110,7 +110,7 @@
     "aegis": {
       "repo": "https://github.com/triwahyu45/AEGIS.git",
       "tag": "v1.0.0",
-      "commit": "f0efe612e065f28619d0c88f849c086f5b6fce17"
+      "commit": "0e23b4991e3a5d4c78fc8c703e64417f187cd2ca"
     },
     "sweep": {
       "repo": "https://github.com/triwahyu45/SWEEP.git",

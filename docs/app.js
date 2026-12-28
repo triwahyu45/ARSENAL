@@ -316,31 +316,80 @@ const DIR_SUMMARY_ID = {
 };
 
 const SKILL_INTENTS = {
-  DIRECTOR: "video storyboard shotlist timeline edit film reels tiktok shorts iklan promosi naskah visual cut scene sutradara konten",
+  DIRECTOR: "video storyboard shotlist timeline film reels tiktok shorts iklan promosi naskah visual cut scene sutradara konten",
   SAMURAI: "video mp4 render deterministik spec json katana animasi kode otomatis",
-  STUDIO: "video edit musik mv lirik kinetic talking head subtitle reels tiktok shorts remotion puppet 2d potong jeda capcut",
-  LENS: "video ai veo omni seedance prompt keyframe loop sinematik anime pov generate clip gambar foto",
-  SONIC: "audio suara tts voiceover dubbing sfx efek suara mixing loudness game sound narasi podcast mic noise jernih",
-  ECHO: "musik lagu bgm soundtrack backsound bebas royalti copyright youtube game audio instrument",
+  STUDIO: "video edit musik music mv lirik kinetic talking head subtitle reels tiktok shorts remotion puppet 2d potong jeda capcut",
+  LENS: "video ai veo omni seedance prompt keyframe loop sinematik anime pov generate clip gambar foto photo image",
+  SONIC: "audio suara voice sound tts voiceover dubbing sfx efek suara mixing loudness game sound narasi podcast mic noise jernih edit suara",
+  ECHO: "musik music lagu bgm soundtrack backsound bebas royalti royalty free gratis copyright youtube game audio instrument",
   SCRIBE: "nulis naskah script hook copywriting caption jualan artikel storytelling reels tiktok promosi iklan brand makalah esai tulisan",
   KITSUNE: "instagram ig reels profil bio dm webhook sosmed audit pertumbuhan followers",
   SIGNAL: "youtube yt judul thumbnail retensi chapter outlier analitik konten view",
-  PRISM: "game web website ui ux html css react landing page portfolio 3d threejs webgl gsap pwa animasi gambar prompt anti slop maps peta banner poster dashboard aplikasi app",
-  FOLIO: "pdf docx pptx xlsx word excel powerpoint laporan proposal sertifikat handout surat logo svg vektor trace cetak skripsi jurnal cv resume brosur flyer presentasi",
-  ATELIER: "3d blender render pbr animasi game asset produk exploded cutaway softbox realism naga dragon creature karakter",
-  KURA: "3d asset properti prop game environment glb gltf pohon bangunan kota cc0 gratis",
-  KAGAMI: "3d karakter avatar vtuber vroid vrm rig animasi wajah rambut kain game character foto ke 3d",
-  FORGE: "3d cad step stl print 3d printer petg pla fdm mekanik gearbox desain teknik inventor freecad fem bracket baut",
-  TITAN: "robot robotika arduino esp32 stm32 ros2 sensor lidar encoder motor pid swerve mecanum omni ackermann firmware embedded cv kamera yolo iot",
-  XRAY: "reverse engineer apk android firmware ble bluetooth iot decompile keamanan hardware malware binari inspect cek aplikasi mencurigakan",
-  NOVA: "gpu cloud colab kaggle training ml yolo whisper ai berat render gratis vram deep learning",
-  PILOT: "rapikan folder workspace project git push handoff keamanan repo lanjut chat backup rahasia secret",
-  WARP: "remote desktop moonlight sunshine rdp latency tablet 60fps streaming wifi internet ping laggy",
-  STACK: "gratis oss open source alternatif saas litellm router n8n webhook otomatisasi scraping cli selfhost docker",
-  RAZOR: "hemat token context rtk adhd singkat efisien mcp cache kuota irit",
-  AEGIS: "antivirus anti virus malware trojan ransomware spyware phishing hack bobol defender firewall proteksi protek aman keamanan security scan cek virus vuln owasp secret gitleaks sast test testing unit e2e playwright ci cd github actions k6 load test docker bug error",
-  SWEEP: "antivirus anti virus malware virus trojan spyware defender scan bersihkan laptop lag lemot berat disk storage ssd cache duplikat windows performa startup ram panas",
+  PRISM: "game web website ui ux desain design html css react landing page portfolio 3d threejs webgl gsap pwa animasi gambar foto photo prompt anti slop antislop maps peta banner poster dashboard aplikasi app figma canva",
+  FOLIO: "pdf docx pptx xlsx word excel powerpoint laporan proposal sertifikat handout surat logo svg vektor trace cetak skripsi jurnal cv resume brosur flyer presentasi desain design typst canva",
+  ATELIER: "3d blender render pbr animasi game asset produk exploded cutaway softbox realism naga dragon creature karakter photo foto",
+  KURA: "3d asset properti prop game environment glb gltf pohon bangunan kota cc0 gratis free unity godot unreal",
+  KAGAMI: "3d karakter avatar vtuber vroid vrm rig animasi wajah rambut kain game character foto ke 3d photo gnm glr nedo humanoit",
+  FORGE: "3d cad step stl print 3d printer petg pla fdm mekanik gearbox desain teknik inventor freecad sculta forma fem bracket baut",
+  TITAN: "robot robotika arduino esp32 stm32 ros2 mujoco opencv sensor lidar encoder motor pid swerve mecanum omni ackermann firmware embedded cv kamera yolo iot",
+  XRAY: "reverse engineer apk android firmware ble bluetooth iot decompile jadx apktool frida keamanan hardware malware binari inspect cek aplikasi mencurigakan",
+  NOVA: "gpu cloud colab kaggle training ml yolo whisper ai berat llm render gratis free vram deep learning",
+  PILOT: "rapikan folder workspace project git push handoff keamanan repo lanjut chat backup rahasia secret skillspector",
+  WARP: "remote desktop moonlight sunshine rdp latency tablet 60fps streaming wifi internet ping laggy slow",
+  STACK: "gratis free oss open source alternatif saas llm litellm router n8n webhook otomatisasi scraping cli selfhost docker",
+  RAZOR: "hemat token context rtk adhd singkat efisien mcp cache kuota irit llm",
+  AEGIS: "antivirus anti virus antivirus malware trojan ransomware spyware phishing hack bobol defender firewall proteksi protek aman keamanan security scan cek virus vuln owasp secret gitleaks bandit semgrep sast test testing unit e2e playwright ci cd github actions k6 load test docker bug error",
+  SWEEP: "antivirus anti virus malware virus trojan spyware defender scan bersihkan laptop lag lemot lambat slow berat disk storage ssd cache duplikat windows performa startup ram panas",
 };
+
+const SKILL_PRIMARY = {
+  game: ["PRISM", "KURA", "ATELIER", "KAGAMI"],
+  "edit suara": ["SONIC"],
+  suara: ["SONIC"],
+  audio: ["SONIC", "ECHO"],
+  musik: ["ECHO", "SONIC"],
+  music: ["ECHO", "SONIC"],
+  free: ["STACK", "ECHO", "NOVA", "KURA"],
+  gratis: ["STACK", "ECHO", "NOVA", "KURA"],
+  photo: ["LENS", "PRISM", "ATELIER"],
+  foto: ["LENS", "PRISM", "ATELIER"],
+  desain: ["PRISM", "FOLIO", "FORGE"],
+  design: ["PRISM", "FOLIO", "FORGE"],
+  "anti slop": ["PRISM", "LENS"],
+  antislop: ["PRISM", "LENS"],
+  "anti virus": ["AEGIS", "SWEEP"],
+  antivirus: ["AEGIS", "SWEEP"],
+  "laptop lag": ["SWEEP"],
+  "laptop lambat": ["SWEEP"],
+  "pc slow": ["SWEEP"],
+  sculta: ["FORGE"],
+  video: ["DIRECTOR", "STUDIO", "SAMURAI", "LENS"],
+  "3d": ["FORGE", "ATELIER", "KURA", "KAGAMI"],
+};
+
+function isEditDistanceOne(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i += 1;
+      j += 1;
+      continue;
+    }
+    edits += 1;
+    if (edits > 1) return false;
+    if (a.length > b.length) i += 1;
+    else if (b.length > a.length) j += 1;
+    else {
+      i += 1;
+      j += 1;
+    }
+  }
+  if (i < a.length || j < b.length) edits += 1;
+  return edits === 1;
+}
 
 const FINDER_SUGGESTIONS = {
   en: [
@@ -374,12 +423,14 @@ function scoreSkillQuery(skill, rawQuery) {
   if (!q) return 0;
   const tokens = q.split(/\s+/).filter((t) => t.length >= 2 || /^\d+$/.test(t));
   const stop = new Set(["bikin", "buat", "cari", "mau", "yang", "untuk", "dan", "apa", "skill", "ada", "gak", "make", "for", "and", "the", "with", "want", "find", "need", "how"]);
-  let active = tokens.filter((t) => !stop.has(t));
-  if (active.length === 2 && (active[0] === "anti" || active[0] === "non")) {
-    active = [active[0] + active[1]];
-  }
+  const active = tokens.filter((t) => !stop.has(t));
   const checkTokens = active.length ? active : tokens;
   if (!checkTokens.length) return 0;
+
+  const phraseKey = checkTokens.join(" ");
+  const joinedKey = checkTokens.length === 2 && (checkTokens[0] === "anti" || checkTokens[0] === "non")
+    ? checkTokens[0] + checkTokens[1]
+    : null;
 
   const name = skill.name.toLowerCase();
   const intent = (SKILL_INTENTS[skill.name] || "").toLowerCase();
@@ -390,6 +441,21 @@ function scoreSkillQuery(skill, rawQuery) {
   const summaryTokens = new Set(normalizeQuery(summaryId).split(/\s+/).filter(Boolean));
   const bodyWords = new Set(normalizeQuery(body).split(/\s+/).filter(Boolean));
 
+  const primaryBoostList = SKILL_PRIMARY[phraseKey] || (joinedKey && SKILL_PRIMARY[joinedKey]) || null;
+  let primaryBonus = 0;
+  if (primaryBoostList) {
+    const idx = primaryBoostList.indexOf(skill.name);
+    if (idx !== -1) primaryBonus = Math.max(1, 5 - idx);
+  }
+
+  // Compound match support (e.g. "anti-slop" -> matches "anti slop" OR "antislop"; "anti-virus" -> "antivirus")
+  if (joinedKey) {
+    if (intentTokens.has(joinedKey) || (intentTokens.has(checkTokens[0]) && intentTokens.has(checkTokens[1]))) {
+      return 10 + primaryBonus;
+    }
+    return 0;
+  }
+
   let score = 0;
   let matched = 0;
   for (const tok of checkTokens) {
@@ -397,16 +463,18 @@ function scoreSkillQuery(skill, rawQuery) {
     if (name === tok) hit = 12;
     else if (name.includes(tok) && tok.length >= 3) hit = 8;
     else if (intentTokens.has(tok)) hit = 6;
-    else if (tok.length >= 4 && [...intentTokens].some((w) => w.startsWith(tok) || (w.length >= 5 && tok.startsWith(w)))) hit = 5;
-    else if (tok.length >= 4 && intent.includes(tok)) hit = 4;
+    else if (tok.length >= 5 && [...intentTokens].some((w) => w.startsWith(tok) || (w.length >= 5 && tok.startsWith(w)))) hit = 5;
     else if (summaryTokens.has(tok)) hit = 4;
     else if (bodyWords.has(tok)) hit = 2;
+    else if (tok.length >= 5 && [...intentTokens].some((w) => w.length >= 5 && isEditDistanceOne(tok, w))) hit = 3;
     if (hit > 0) {
       matched += 1;
       score += hit;
     }
   }
-  return matched === checkTokens.length ? score : (matched > 0 && checkTokens.length > 1 ? matched : 0);
+  if (matched === checkTokens.length) return score + primaryBonus;
+  if (matched > 0 && checkTokens.length > 1) return matched + (primaryBonus > 0 ? 1 : 0);
+  return 0;
 }
 
 function rankSkillsByQuery(rawQuery) {
@@ -1277,7 +1345,23 @@ function renderFinderResults() {
   const ranked = rankSkillsByQuery(raw);
   box.hidden = false;
   if (!ranked.length) {
-    box.replaceChildren(node("div", dict.finderEmptyTpl(raw), "finder-match-desc"));
+    const emptyMsg = node("div", dict.finderEmptyTpl(raw), "finder-match-desc");
+    const tryRow = node("div", "", "finder-suggest");
+    const fallbackChips = (FINDER_SUGGESTIONS[state.lang] || FINDER_SUGGESTIONS.en).slice(0, 4);
+    tryRow.append(...fallbackChips.map((item) => {
+      const chip = node("button", item.label, "finder-chip");
+      chip.type = "button";
+      chip.addEventListener("click", () => {
+        const inp = $("finder-query");
+        if (!inp) return;
+        inp.value = item.query;
+        renderFinderSuggest();
+        renderFinderResults();
+        inp.focus();
+      });
+      return chip;
+    }));
+    box.replaceChildren(emptyMsg, tryRow);
     return;
   }
   const head = node("div", "", "finder-results-head");
