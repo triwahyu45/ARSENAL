@@ -144,6 +144,13 @@ const I18N = {
     ossLabel: "Powered by open source",
     ossTitle: "Built on amazing open-source tools",
     ossHint: "Every external CLI, engine, and library credited here stays with its own repo and license.",
+    ossGrpAgent: "Agent, Docs & Token",
+    ossGrpMedia: "Video, Audio & Web",
+    ossGrp3d: "3D, CAD & Robotics",
+    ossGrpQa: "QA, Security & RE",
+    footerPrefix: "By TriWahyu45 · Free and ",
+    footerMit: "MIT licensed",
+    footerSuffix: ". Support is completely optional.",
   },
   id: {
     navDemos: "Demo", navAudio: "Audio", navStacks: "Kombo", navSkills: "Skill", navSupport: "Dukung",
@@ -225,6 +232,13 @@ const I18N = {
     ossLabel: "Didukung open source",
     ossTitle: "Dibangun di atas ekosistem open-source keren",
     ossHint: "Semua CLI, engine, dan library eksternal di sini tetap berada di repo dan lisensi aslinya masing-masing.",
+    ossGrpAgent: "Agent, Dokumen & Token",
+    ossGrpMedia: "Video, Audio & Web",
+    ossGrp3d: "3D, CAD & Robotika",
+    ossGrpQa: "QA, Keamanan & RE",
+    footerPrefix: "Oleh TriWahyu45 · Gratis dan berlisensi ",
+    footerMit: "MIT",
+    footerSuffix: ". Dukungan bersifat sepenuhnya opsional.",
   }
 };
 
