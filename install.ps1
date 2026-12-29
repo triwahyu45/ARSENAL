@@ -11,7 +11,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $AllSkills = @(
-    "DIRECTOR", "SAMURAI", "STUDIO", "LENS", "SONIC", "ECHO", "ATELIER", "KURA",
+    "DIRECTOR", "SAMURAI", "STUDIO", "LENS", "LOOM", "SONIC", "ECHO", "ATELIER", "KURA",
     "SCRIBE", "SIGNAL", "KITSUNE", "PRISM", "FOLIO", "KAGAMI", "FORGE",
     "TITAN", "XRAY", "NOVA", "PILOT", "RAZOR", "WARP", "STACK", "AEGIS", "SWEEP", "ARSENAL"
 )
