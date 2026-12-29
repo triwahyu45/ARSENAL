@@ -15,7 +15,7 @@
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
       "tag": "v1.0.0",
-      "commit": "30c974d9db5d4dce875387c3aaad77ad59a3d80a"
+      "commit": "15d5264ee3fe9c90812f7ecf020a15959f61468f"
     },
     "lens": {
       "repo": "https://github.com/triwahyu45/LENS.git",
@@ -35,7 +35,7 @@
     "scribe": {
       "repo": "https://github.com/triwahyu45/SCRIBE.git",
       "tag": "v1.0.0",
-      "commit": "291897ad8ad1ce7618d5b945cfe65ebb4c1ff270"
+      "commit": "59065d4d96cf3a8c220cef1610fce088b22098e4"
     },
     "kitsune": {
       "repo": "https://github.com/triwahyu45/KITSUNE.git",
