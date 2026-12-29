@@ -135,6 +135,7 @@ Choose a name to see examples and requirements, or **ZIP** to download that skil
 irm https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/install.ps1 | iex
 # Or run with options after cloning (note: use -ExecutionPolicy Bypass on default Restricted Windows policy):
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target claude -Skills all
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target opencode -Profile creator   # profiles: minimal | creator | gamedev | robotics | devsec | full
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target opencode -Skills PILOT,TITAN,STUDIO,PRISM,AEGIS
 ```
 
@@ -142,7 +143,8 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target opencode -Skills 
 ```bash
 git clone https://github.com/triwahyu45/ARSENAL.git
 cd ARSENAL
-bash install.sh --target claude --skills all   # targets: antigravity | opencode | claude | codex
+bash install.sh --target claude --profile gamedev   # profiles: minimal | creator | gamedev | robotics | devsec | full
+bash install.sh --target claude --skills all        # targets: antigravity | opencode | claude | codex
 ```
 
 ---

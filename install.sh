@@ -3,6 +3,7 @@ set -euo pipefail
 
 TARGET="antigravity"
 SKILLS_ARG="all"
+PROFILE=""
 OWNER="triwahyu45"
 FEEDBACK="ask"
 NO_PROMPT=0
@@ -11,6 +12,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --target)    TARGET="$2"; shift 2 ;;
     --skills)    SKILLS_ARG="$2"; shift 2 ;;
+    --profile)   PROFILE="$2"; shift 2 ;;
     --owner)     OWNER="$2"; shift 2 ;;
     --feedback)  FEEDBACK="$2"; shift 2 ;;
     --no-prompt) NO_PROMPT=1; shift ;;
@@ -27,7 +29,15 @@ case "$TARGET" in
 esac
 
 ALL_SKILLS=(DIRECTOR SAMURAI STUDIO LENS LOOM SONIC ECHO ATELIER KURA SCRIBE SIGNAL KITSUNE PRISM FOLIO KAGAMI FORGE TITAN XRAY NOVA PILOT RAZOR WARP STACK AEGIS SWEEP ARSENAL)
-if [[ "$SKILLS_ARG" == "all" ]]; then
+if [[ -n "$PROFILE" ]]; then
+  SCRIPT_DIR_TMP="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  if [[ -f "$SCRIPT_DIR_TMP/install-profiles.json" ]]; then
+    PROF_JSON="$(cat "$SCRIPT_DIR_TMP/install-profiles.json")"
+  else
+    PROF_JSON="$(curl -fsSL "https://raw.githubusercontent.com/$OWNER/ARSENAL/main/install-profiles.json")"
+  fi
+  IFS=' ' read -ra CHOSEN <<< "$(python3 -c 'import json,sys; d=json.loads(sys.argv[1])["profiles"]; p=sys.argv[2]; assert p in d, f"Unknown --profile {p}; available: {list(d)}"; print(" ".join(d[p]["skills"]))' "$PROF_JSON" "$PROFILE")"
+elif [[ "$SKILLS_ARG" == "all" ]]; then
   CHOSEN=("${ALL_SKILLS[@]}")
 else
   IFS=',' read -ra CHOSEN <<< "$SKILLS_ARG"

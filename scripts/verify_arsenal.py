@@ -151,6 +151,21 @@ console.log('finder_regression=PASS');
     return res.stdout.strip()
 
 
+def check_install_profiles(errors: list[str]) -> str:
+    prof_path = ROOT / "install-profiles.json"
+    if not prof_path.is_file():
+        errors.append("missing install-profiles.json")
+        return "profiles=missing"
+    lock_names = {k.upper() for k in json.loads(LOCK.read_text(encoding="utf-8")).get("skills", {}).keys()}
+    data = json.loads(prof_path.read_text(encoding="utf-8"))
+    profiles = data.get("profiles", {})
+    for pname, pdef in profiles.items():
+        bad = sorted({s.upper() for s in pdef.get("skills", [])} - lock_names)
+        if bad:
+            errors.append(f"install-profiles.json [{pname}] references unknown skill(s): {bad}")
+    return f"profiles={len(profiles)}"
+
+
 def main() -> int:
     errors: list[str] = []
     notes = [
@@ -158,6 +173,7 @@ def main() -> int:
         check_local_assets(errors),
         check_i18n_keys(errors),
         check_oss_parity(errors),
+        check_install_profiles(errors),
         check_finder_with_node(errors),
     ]
     print("VERIFY_ARSENAL:", " | ".join(notes))

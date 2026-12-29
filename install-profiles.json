@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "description": "Domain install profiles so users only load Tier-1 descriptions they need.",
+  "profiles": {
+    "minimal": {
+      "label": "Minimal Starter",
+      "skills": ["ARSENAL", "PILOT", "RAZOR", "AEGIS"]
+    },
+    "creator": {
+      "label": "Video, Audio & Content Creator",
+      "skills": ["ARSENAL", "DIRECTOR", "STUDIO", "SAMURAI", "LENS", "SONIC", "ECHO", "SCRIBE", "SIGNAL", "KITSUNE", "PILOT"]
+    },
+    "gamedev": {
+      "label": "Web, 3D & Game Builder",
+      "skills": ["ARSENAL", "PRISM", "KURA", "ATELIER", "KAGAMI", "SONIC", "STUDIO", "AEGIS", "PILOT"]
+    },
+    "robotics": {
+      "label": "Robotics, CAD & Embedded",
+      "skills": ["ARSENAL", "TITAN", "FORGE", "ATELIER", "XRAY", "NOVA", "PILOT", "AEGIS"]
+    },
+    "devsec": {
+      "label": "Software, Docs & Ops",
+      "skills": ["ARSENAL", "PRISM", "FOLIO", "AEGIS", "PILOT", "RAZOR", "STACK", "SWEEP", "WARP"]
+    },
+    "full": {
+      "label": "All 25 Skills",
+      "skills": [
+        "DIRECTOR", "SAMURAI", "STUDIO", "LENS", "SONIC", "ECHO", "ATELIER", "KURA",
+        "SCRIBE", "SIGNAL", "KITSUNE", "PRISM", "FOLIO", "KAGAMI", "FORGE",
+        "TITAN", "XRAY", "NOVA", "PILOT", "RAZOR", "WARP", "STACK", "AEGIS", "SWEEP", "ARSENAL"
+      ]
+    }
+  }
+}

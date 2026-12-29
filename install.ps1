@@ -2,6 +2,7 @@ param(
     [ValidateSet("antigravity", "opencode", "claude", "codex")]
     [string]$Target = "antigravity",
     [string[]]$Skills = @("all"),
+    [string]$Profile = "",
     [string]$Owner = "triwahyu45",
     [ValidateSet("ask", "on", "off")]
     [string]$Feedback = "ask",
@@ -25,7 +26,23 @@ $DestRoot = switch ($Target) {
 
 if (!(Test-Path $DestRoot)) { New-Item -ItemType Directory -Path $DestRoot -Force | Out-Null }
 
-$Chosen = if ($Skills -contains "all") { $AllSkills } else { $Skills }
+if ($Profile) {
+    $ProfPath = if ($PSScriptRoot) { Join-Path $PSScriptRoot "install-profiles.json" } else { "" }
+    if ($ProfPath -and (Test-Path $ProfPath)) {
+        $ProfData = Get-Content -Raw -LiteralPath $ProfPath | ConvertFrom-Json
+    } else {
+        $ProfData = Invoke-RestMethod -UseBasicParsing -Uri "https://raw.githubusercontent.com/$Owner/ARSENAL/main/install-profiles.json" -TimeoutSec 10
+    }
+    $ProfObj = $ProfData.profiles.$Profile
+    if (!$ProfObj) {
+        $avail = ($ProfData.profiles.PSObject.Properties.Name) -join ", "
+        throw "Unknown -Profile '$Profile'. Available: $avail"
+    }
+    $Chosen = @($ProfObj.skills)
+    Write-Host "Using profile '$Profile' ($($ProfObj.label))" -ForegroundColor Cyan
+} else {
+    $Chosen = if ($Skills -contains "all") { $AllSkills } else { $Skills }
+}
 Write-Host "Installing $($Chosen.Count) skills into $DestRoot ($Target)..." -ForegroundColor Cyan
 
 foreach ($sk in $Chosen) {

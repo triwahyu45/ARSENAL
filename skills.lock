@@ -15,7 +15,7 @@
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
       "tag": "v1.0.0",
-      "commit": "d61f16bc2642cb44d25729cc42819b9cf0bbdea6"
+      "commit": "7ec5e8443d60f6740d13575dca3cbdab2f94c165"
     },
     "lens": {
       "repo": "https://github.com/triwahyu45/LENS.git",
@@ -50,7 +50,7 @@
     "prism": {
       "repo": "https://github.com/triwahyu45/PRISM.git",
       "tag": "v1.0.0",
-      "commit": "fa8505a3f6bd4c80468966ebf0f15086ffd16a46"
+      "commit": "883b84dfbc91fe02e203cde9ff00c03e17e9cd10"
     },
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
@@ -65,7 +65,7 @@
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
       "tag": "v1.0.0",
-      "commit": "1283516a5493b76747f405de2360fb01fade1284"
+      "commit": "7a1a08cdb91c3f8ceafa55491ed56b4359991d6e"
     },
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
