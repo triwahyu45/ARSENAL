@@ -15,7 +15,7 @@
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
       "tag": "v1.0.0",
-      "commit": "15d5264ee3fe9c90812f7ecf020a15959f61468f"
+      "commit": "d61f16bc2642cb44d25729cc42819b9cf0bbdea6"
     },
     "lens": {
       "repo": "https://github.com/triwahyu45/LENS.git",
