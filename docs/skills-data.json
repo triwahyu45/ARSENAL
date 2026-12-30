@@ -175,6 +175,43 @@
     }
   },
   {
+    "name": "LOOM",
+    "category": "Video & Motion",
+    "description": "Video-to-Code compiler and bit-exact verifier: decompiles H.264/yuv420p MP4s into editable SVG+JSON scene graphs, extracts real H.264 motion vectors, encodes zstd modulo-256 residuals, verifies max_err=0 native-plane reconstruction, and serves a 7-mode loopback inspector.",
+    "summary": "Decompile H.264 MP4s into SVG+JSON with bit-exact proof.",
+    "repo": "https://github.com/triwahyu45/LOOM",
+    "skillUrl": "https://github.com/triwahyu45/LOOM/blob/main/SKILL.md",
+    "image": "assets/loom.webp",
+    "tags": [
+      "Scripts",
+      "Unit tests"
+    ],
+    "tools": [
+      "scripts/loom/__main__.py",
+      "scripts/loom/verify.py"
+    ],
+    "materials": [
+      "1 Python test suite"
+    ],
+    "flow": [
+      "H.264 MP4 source",
+      "SVG + motion vectors + residual",
+      "max_err=0 bit-exact proof"
+    ],
+    "prompt": "Use LOOM to decompile this H.264 MP4 into editable SVG+JSON layers, extract real motion vectors, and verify bit-exact reconstruction.",
+    "template": {
+      "path": "README.md",
+      "url": "https://github.com/triwahyu45/LOOM/blob/main/README.md",
+      "lang": "bash",
+      "truncated": false,
+      "code": "python -B -m loom decompile input.mp4 --out out_loom --residual\npython -B -m loom verify out_loom\npython -B -m loom serve out_loom"
+    },
+    "outputExample": {
+      "en": "Layered SVG+JSON scene graph, codec motion vectors, and verified max_err=0 proof.",
+      "id": "Scene graph SVG+JSON berlapis, motion vector codec asli, dan bukti rekonstruksi max_err=0."
+    }
+  },
+  {
     "name": "SONIC",
     "category": "Audio & SFX",
     "description": "Local Audio, TTS, SFX/Foley & Loudness studio covering Edge/Gemini/Fish/GPT-SoVITS TTS, earshot/Openverse SFX spotting, FFmpeg sidechain ducking, and -14 LUFS mastering. Use when generating voiceovers, spotting SFX, mixing audio, or normalizing loudness. Do NOT use when searching royalty-free background music libraries (use echo).",

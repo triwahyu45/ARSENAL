@@ -8,7 +8,7 @@
     },
     "creator": {
       "label": "Video, Audio & Content Creator",
-      "skills": ["ARSENAL", "DIRECTOR", "STUDIO", "SAMURAI", "LENS", "SONIC", "ECHO", "SCRIBE", "SIGNAL", "KITSUNE", "PILOT"]
+      "skills": ["ARSENAL", "DIRECTOR", "STUDIO", "SAMURAI", "LENS", "LOOM", "SONIC", "ECHO", "SCRIBE", "SIGNAL", "KITSUNE", "PILOT"]
     },
     "gamedev": {
       "label": "Web, 3D & Game Builder",
@@ -23,9 +23,9 @@
       "skills": ["ARSENAL", "PRISM", "FOLIO", "AEGIS", "PILOT", "RAZOR", "STACK", "SWEEP", "WARP"]
     },
     "full": {
-      "label": "All 25 Skills",
+      "label": "All 26 Skills",
       "skills": [
-        "DIRECTOR", "SAMURAI", "STUDIO", "LENS", "SONIC", "ECHO", "ATELIER", "KURA",
+        "DIRECTOR", "SAMURAI", "STUDIO", "LENS", "LOOM", "SONIC", "ECHO", "ATELIER", "KURA",
         "SCRIBE", "SIGNAL", "KITSUNE", "PRISM", "FOLIO", "KAGAMI", "FORGE",
         "TITAN", "XRAY", "NOVA", "PILOT", "RAZOR", "WARP", "STACK", "AEGIS", "SWEEP", "ARSENAL"
       ]

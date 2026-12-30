@@ -69,6 +69,14 @@ Optional support: [SociaBuzz (Global)](https://sociabuzz.com/triwahyu45/tribe) �
 - **Save user taste:** After completing a run, note confirmed non-secret preferences/defaults (e.g. chosen style, language, chassis, voice) in `.agents/WORKSPACE_STATE.md` or local notes so future runs stay consistent.
 - **End-of-task tag:** Close non-trivial tasks with one short tag: `Skill: ARSENAL` (or `Skill: ARSENAL (Updated)` if improved); explain details only when asked.
 
+## Auto-Fix First (Never Punt Solvable Technical Blockers)
+
+When encountering a solvable local error, drift, or missing setup — **fix it immediately, verify, and report the completed fix** instead of pausing to ask the user:
+- **Lock / catalog / sync drift:** missing `skills.lock` entry, stale commit hash, or out-of-sync active copy → register/sync it, run `scripts/verify_arsenal.py`, and push when authorized.
+- **GPU / WebGPU / headless browser disabled or failing:** retry with explicit safe renderer flags (`--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader` for software WebGL, `--disable-gpu-sandbox`, or `device_scale_factor=1` on Windows DPI scaling) before declaring WebGL/GPU blocked.
+- **Missing Python/Node tool, port conflict, or temp lock (`EPERM`):** inspect exact path/env, switch to the existing venv/runtime or safe retry/temp atomic write, and keep moving.
+- **Honest safety boundary:** never bypass authentication, CAPTCHAs, anti-bot walls, or security checks, and never run destructive/irreversible actions without consent.
+
 ## Auto-Git (Mandatory for Code Projects)
 - For code-based projects lacking `.git`, auto `git init` + binary/secret `.gitignore` (heavy media, caches, builds, `.env*`), and create structured `git commit` (`feat:`/`fix:`/`chore:`) after every verified feature, bugfix, or state iteration.
 

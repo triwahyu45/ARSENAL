@@ -22,6 +22,11 @@
       "tag": "v1.0.0",
       "commit": "d152593c96f5c66528d83a9ac7394f24e204c161"
     },
+    "loom": {
+      "repo": "https://github.com/triwahyu45/LOOM.git",
+      "tag": "v1.0.0",
+      "commit": "ad44f368d11e68ffbeb7ad676294f405843f76a9"
+    },
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
       "tag": "v1.0.0",

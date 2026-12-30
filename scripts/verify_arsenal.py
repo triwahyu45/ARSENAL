@@ -38,7 +38,7 @@ def check_lock_vs_data(errors: list[str]) -> str:
         errors.append(f"lock skills missing from docs/skills-data.json: {missing_in_data}")
     if extra_in_data:
         errors.append(f"docs/skills-data.json skills missing from skills.lock: {extra_in_data}")
-    return f"lock={len(lock_names)} (24 flagships + ARSENAL hub), launcher={len(data_names)}"
+    return f"lock={len(lock_names)} ({len(lock_names)-1} flagships + ARSENAL hub), launcher={len(data_names)}"
 
 
 def check_local_assets(errors: list[str]) -> str:
