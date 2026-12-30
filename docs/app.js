@@ -67,7 +67,7 @@ const I18N = {
   en: {
     navDemos: "Demos", navAudio: "Audio", navStacks: "Stacks", navSkills: "Skills", navSupport: "Support",
     heroBadge: "Open source · Local-first agent skills",
-    heroEm: "24 free", heroRest: "skills built for real outputs",
+    heroEm: "25 free", heroRest: "skills built for real outputs",
     heroLede: "Watch finished clips made with ARSENAL, play original generated soundtracks, pick a workflow combo, and install only what your agent needs.",
     ctaDemos: "Watch demos", ctaPlay: "Play soundtrack", ctaPause: "Pause soundtrack", ctaSupport: "Support",
     audioCue: "Tap to play Gundul Pacul",
@@ -98,7 +98,7 @@ const I18N = {
     s3Title: "Updates and privacy", s3Body: "Optional read-only update check runs at most once every 7 days. Zero telemetry; feedback is strictly opt-in.",
     privacyLine: "Every release passes a local secret scan and SkillSpector audit before pushing to GitHub.",
     supLabel: "Support the project", supTitle: "Built from scratch. Free forever.",
-    supNote: "Building, testing, documenting, and maintaining 24 local-first AI agent skills takes real time and hardware. Everything stays free under the MIT license. If ARSENAL saves you time, a small coffee helps fund updates. Feedback and a GitHub Star help just as much.",
+    supNote: "Building, testing, documenting, and maintaining 25 local-first AI agent skills takes real time and hardware. Everything stays free under the MIT license. If ARSENAL saves you time, a small coffee helps fund updates. Feedback and a GitHub Star help just as much.",
     supGlobalBadge: "Global · Recommended",
     supGlobalPay: "PayPal · Visa · Mastercard · Amex · UnionPay · Apple Pay · Google Pay",
     supBtnGlobal: "Support globally",

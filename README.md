@@ -13,7 +13,7 @@ All **25 Flagship Skills** (plus the `ARSENAL` router hub) follow a clean **1-Wo
 
 > ### ❤️ Support This Free Project & Share Feedback
 >
-> Building, testing, documenting, and maintaining **24 local-first AI agent skills** from scratch takes real time, hardware, and late nights — yet everything here stays **100% free & MIT licensed**.
+> Building, testing, documenting, and maintaining **25 local-first AI agent skills** from scratch takes real time, hardware, and late nights — yet everything here stays **100% free & MIT licensed**.
 > If ARSENAL saved you hours of work, **even a small coffee/tip genuinely helps me keep building and improving it** — and kind feedback, bug reports, or a GitHub Star mean just as much!
 >
 > | Platform | Best For | Payment Methods |
@@ -262,7 +262,7 @@ ARSENAL builds on — and stays strictly separate from — these awesome open-so
 
 ## Support & Feedback
 
-All ARSENAL skills are **free and open source under the MIT License**. Maintaining 24 real-world workflows, CLI tools, tests, and guides takes significant time and effort — if this toolkit helps your projects, please consider supporting or leaving kind feedback:
+All ARSENAL skills are **free and open source under the MIT License**. Maintaining 25 real-world workflows, CLI tools, tests, and guides takes significant time and effort — if this toolkit helps your projects, please consider supporting or leaving kind feedback:
 
 - **Direct QRIS (Indonesia · 0% Fee):** Scan QRIS above — **DETRONICS ID - ELECTRONICS** · NMID: `ID1026581652942` ([Download PNG](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/docs/assets/qris-detronics.png))
 - **🌍 Global / International (PayPal, Visa, Mastercard, Apple/Google Pay):** [SociaBuzz TRIBE — triwahyu45](https://sociabuzz.com/triwahyu45/tribe)
