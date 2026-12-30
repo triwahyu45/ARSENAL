@@ -55,7 +55,7 @@
     "prism": {
       "repo": "https://github.com/triwahyu45/PRISM.git",
       "tag": "v1.0.0",
-      "commit": "5a53a644135cebc6c49beeebd301cca9bd3b19a8"
+      "commit": "a6a86d020ef4eebab729eb222cf16e7a72331e69"
     },
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
@@ -70,7 +70,7 @@
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
       "tag": "v1.0.0",
-      "commit": "54179cf43da765ce9230794005ad9298c54665c0"
+      "commit": "0d77b1280c60885113067fe2f7d68f0dd0d1264a"
     },
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
@@ -120,7 +120,7 @@
     "sweep": {
       "repo": "https://github.com/triwahyu45/SWEEP.git",
       "tag": "v1.0.0",
-      "commit": "a445d2bdbc590392363c4f0beeb3395c3e6030a2"
+      "commit": "5fb39d3f8f0f89d224b9b5b23733b05e20e91a6c"
     },
     "arsenal": {
       "repo": "https://github.com/triwahyu45/ARSENAL.git",

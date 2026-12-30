@@ -16,4 +16,8 @@ Verified operational notes distilled from `triwahyu45/ARSENAL-INBOX` (`#5`, `#6`
 
 ## 3. Two Windows Install Rules (Safe Binary Verification)
 1. **Multi-line `.sha256` files:** files such as `sculta-windows-x86_64.sha256` list multiple assets on separate lines — always match the **exact target filename line** before comparing hashes (never read line 1 blindly).
-2. **Elevated `winget` user-scope block:** from an admin shell, `winget install` may reject portable user-scope packages. Fall back to the verified official **GitHub Release `.zip`**, extract to `%LOCALAPPDATA%\Programs\<tool>\`, and append that folder idempotently to User `PATH`.
+2. **Elevated `winget` user-scope block:** from an admin shell, `winget install` may reject portable user-scope packages. Fall back to the verified official **GitHub Release `.zip`**, extract to `%LOCALAPPDATA%\Programs\<tool>\`, and append that folder idempotently to User `PATH` — or `pip install -U <pkg>` for Python CLI tools such as `yt-dlp`.
+
+## 4. `yt-dlp` Transcript-First & Temp-Media Cleanup Rule
+- When fetching videos **only** for transcription or text analysis, prefer subtitles first (`yt-dlp --write-subs --write-auto-subs --skip-download`) or audio-only inside a task scratch folder.
+- Delete temporary downloaded `.mp4`/`.wav` media immediately after saving and verifying the transcript so scratch directories never eat disk space.
