@@ -7,7 +7,7 @@
 
 Central index, routing benchmarks (`evals/evals.json`), auto-distill/eval pipelines, and one-click installers for **Antigravity**, **OpenCode**, **Claude Code**, and **OpenAI Codex**.
 
-All **24 Flagship Skills** (plus the `ARSENAL` router hub) follow a clean **1-Word UPPERCASE** convention. Tooling varies by skill and may require paid services, network access, or installed applications; check each skill's requirements. Skills include task-specific evaluations and self-audit workflows where applicable.
+All **25 Flagship Skills** (plus the `ARSENAL` router hub) follow a clean **1-Word UPPERCASE** convention. Tooling varies by skill and may require paid services, network access, or installed applications; check each skill's requirements. Skills include task-specific evaluations and self-audit workflows where applicable.
 
 **[🚀 Open the Interactive Launcher (Demos + Audio + Prompts)](https://triwahyu45.github.io/ARSENAL/)** · **[⭐ Star this repo](https://github.com/triwahyu45/ARSENAL)**
 
@@ -131,7 +131,7 @@ Choose a name to see examples and requirements, or **ZIP** to download that skil
 
 ### Windows (PowerShell)
 ```powershell
-# Install all 24 flagship skills for Antigravity, OpenCode, Claude Code, or Codex:
+# Install all 25 flagship skills for Antigravity, OpenCode, Claude Code, or Codex:
 irm https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/install.ps1 | iex
 # Or run with options after cloning (note: use -ExecutionPolicy Bypass on default Restricted Windows policy):
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target claude -Skills all
@@ -149,7 +149,7 @@ bash install.sh --target claude --skills all        # targets: antigravity | ope
 
 ---
 
-## 24 Flagship Skills Catalog (A–Z)
+## 25 Flagship Skills Catalog (A–Z)
 
 | Skill | Domain | Core Capabilities | Required Tools / MCP |
 | :--- | :--- | :--- | :--- |
