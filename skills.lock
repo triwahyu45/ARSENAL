@@ -65,7 +65,7 @@
     "kura": {
       "repo": "https://github.com/triwahyu45/KURA.git",
       "tag": "v1.0.0",
-      "commit": "e4e5898bf237cd69e06bd9bc6c90430842d94c1e"
+      "commit": "e370d16358ceee3b3347b871d24968f53e05ea1f"
     },
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
