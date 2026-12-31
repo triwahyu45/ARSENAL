@@ -166,6 +166,29 @@ def check_install_profiles(errors: list[str]) -> str:
     return f"profiles={len(profiles)}"
 
 
+def check_multi_harness_manifests(errors: list[str]) -> str:
+    required = [
+        ".antigravity-plugin/plugin.json",
+        ".claude-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        "gemini-extension.json",
+    ]
+    for rel in required:
+        p = ROOT / rel
+        if not p.is_file():
+            errors.append(f"missing plugin manifest: {rel}")
+            continue
+        data = json.loads(p.read_text(encoding="utf-8"))
+        for key in ("name", "version", "description"):
+            if not data.get(key):
+                errors.append(f"manifest {rel} missing key: {key}")
+    for rel in ("GEMINI.md", "agents/openai.yaml"):
+        if not (ROOT / rel).is_file():
+            errors.append(f"missing cross-agent file: {rel}")
+    return f"manifests={len(required)}"
+
+
 def main() -> int:
     errors: list[str] = []
     notes = [
@@ -174,6 +197,7 @@ def main() -> int:
         check_i18n_keys(errors),
         check_oss_parity(errors),
         check_install_profiles(errors),
+        check_multi_harness_manifests(errors),
         check_finder_with_node(errors),
     ]
     print("VERIFY_ARSENAL:", " | ".join(notes))

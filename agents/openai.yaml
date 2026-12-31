@@ -1,0 +1,4 @@
+interface:
+  display_name: "ARSENAL"
+  short_description: "Route and coordinate 25 free local-first flagship skills."
+  brand_color: "#64748B"

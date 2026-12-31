@@ -1,0 +1,21 @@
+{
+  "name": "arsenal",
+  "version": "1.0.0",
+  "description": "Portable hub and router for 25 free local-first AI agent flagship skills across video, audio, 3D/CAD, robotics, web, docs, and security.",
+  "author": {
+    "name": "TriWahyu45",
+    "url": "https://github.com/triwahyu45"
+  },
+  "homepage": "https://triwahyu45.github.io/ARSENAL/",
+  "repository": "https://github.com/triwahyu45/ARSENAL",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "routing",
+    "video",
+    "robotics",
+    "cad",
+    "web",
+    "security"
+  ]
+}
