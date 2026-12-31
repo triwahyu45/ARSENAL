@@ -2,7 +2,7 @@
 """Offline single-source contract validator for triwahyu45/ARSENAL.
 
 Checks:
-1. skills.lock vs docs/skills-data.json (exact 24 flagships + ARSENAL hub).
+1. skills.lock vs docs/skills-data.json (exact 25 flagships + ARSENAL hub).
 2. Local relative image/asset paths in README.md and docs/index.html exist.
 3. Every static data-i18n key in docs/index.html exists in BOTH EN & ID maps.
 4. Every Open Source URL in README.md matches docs/index.html (#opensource).

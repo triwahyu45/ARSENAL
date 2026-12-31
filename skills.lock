@@ -15,7 +15,7 @@
     "studio": {
       "repo": "https://github.com/triwahyu45/STUDIO.git",
       "tag": "v1.0.0",
-      "commit": "9bb2b159e0f29dd34c5739e2410196d66baba415"
+      "commit": "aadbb46d4bbcef7e8130cacbe52bd7aec44611c3"
     },
     "lens": {
       "repo": "https://github.com/triwahyu45/LENS.git",
@@ -25,7 +25,7 @@
     "loom": {
       "repo": "https://github.com/triwahyu45/LOOM.git",
       "tag": "v1.0.0",
-      "commit": "41320598ffd4be780ee30591d047e88b4af767ba"
+      "commit": "21300825bfe66de34723102aade15567d64335b6"
     },
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
@@ -70,7 +70,7 @@
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
       "tag": "v1.0.0",
-      "commit": "badc817050165e7012630a190ae63eeefbdf78f4"
+      "commit": "e9147690598e7bb498e6f292f9cc2f7a66958523"
     },
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
@@ -95,7 +95,7 @@
     "pilot": {
       "repo": "https://github.com/triwahyu45/PILOT.git",
       "tag": "v1.0.0",
-      "commit": "6d03a90136713ad43ab5a9495fd9312f489f41e9"
+      "commit": "7a1132cd21f65fccd6ef1fdd2f4e4faa0ef12f38"
     },
     "warp": {
       "repo": "https://github.com/triwahyu45/WARP.git",
