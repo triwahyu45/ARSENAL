@@ -183,7 +183,7 @@ def check_multi_harness_manifests(errors: list[str]) -> str:
         for key in ("name", "version", "description"):
             if not data.get(key):
                 errors.append(f"manifest {rel} missing key: {key}")
-    for rel in ("GEMINI.md", "agents/openai.yaml"):
+    for rel in ("GEMINI.md", "agents/openai.yaml", "scripts/arsenal_doctor.py"):
         if not (ROOT / rel).is_file():
             errors.append(f"missing cross-agent file: {rel}")
     return f"manifests={len(required)}"

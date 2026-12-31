@@ -112,4 +112,21 @@ if ($LocalUpdater -and (Test-Path $LocalUpdater)) {
     }
 }
 
+$DoctorDst = Join-Path $ArsenalCfgDir "arsenal_doctor.py"
+$LocalDoctor = if ($PSScriptRoot) { Join-Path $PSScriptRoot "scripts\arsenal_doctor.py" } else { "" }
+if ($LocalDoctor -and (Test-Path $LocalDoctor)) {
+    Copy-Item -Force $LocalDoctor $DoctorDst
+} else {
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/$Owner/ARSENAL/main/scripts/arsenal_doctor.py" -OutFile $DoctorDst
+    } catch {
+        Write-Host "  [WARN] Could not download arsenal_doctor.py: $($_.Exception.Message)" -ForegroundColor DarkYellow
+    }
+}
+if ((Test-Path $DoctorDst) -and (Get-Command python -ErrorAction SilentlyContinue)) {
+    $DocProf = if ($Profile) { $Profile } else { "full" }
+    Write-Host "`nChecking companion tools & optional plugins (read-only)..." -ForegroundColor Cyan
+    python -B $DoctorDst --profile $DocProf
+}
+
 Write-Host "`nDone. Companion VRoid MCP available at: https://github.com/$Owner/NINGYO" -ForegroundColor Cyan

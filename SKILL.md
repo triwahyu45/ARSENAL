@@ -82,5 +82,7 @@ When encountering a solvable local error, drift, or missing setup — **fix it i
 
 ## Updates & Feedback (Optional)
 
+- **Companion tool & plugin check (read-only):** On a fresh machine or when a tool/MCP seems missing, run `python -B ~/.config/arsenal/arsenal_doctor.py --profile creator|gamedev|robotics|devsec|full` (shows `[OK]` / `[MISSING]` / `[PLUGIN]` hints for `yt-dlp`, `ffmpeg`, `playwright`, `rtk`, `skillspector`, `blender`, `freecad`, `platformio`, etc. — never auto-installs without consent).
+
 - **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).
 - **Private feedback (opt-in):** Missing/outdated `~/.config/arsenal/feedback.json` means **off**; never interrupt work or send raw prompts, transcripts, files, IDs, or telemetry. Only when the user explicitly reports a skill issue/improvement while opted in, run `python -B ~/.config/arsenal/report_feedback.py --skill ARSENAL --kind correction|bug|feature|learning --title "..." --summary "..." [--fix "..."] --submit` (owner-only private inbox or local outbox; never public fallback; revoke with `--consent off`).

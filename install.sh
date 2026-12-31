@@ -103,4 +103,17 @@ elif command -v curl >/dev/null 2>&1; then
   curl -fsSL "https://raw.githubusercontent.com/$OWNER/ARSENAL/main/scripts/check_updates.py" -o "$UPDATER_DST" || true
 fi
 
+DOCTOR_DST="$ARSENAL_CFG_DIR/arsenal_doctor.py"
+if [[ -f "$SCRIPT_DIR/scripts/arsenal_doctor.py" ]]; then
+  cp -f "$SCRIPT_DIR/scripts/arsenal_doctor.py" "$DOCTOR_DST"
+elif command -v curl >/dev/null 2>&1; then
+  curl -fsSL "https://raw.githubusercontent.com/$OWNER/ARSENAL/main/scripts/arsenal_doctor.py" -o "$DOCTOR_DST" || true
+fi
+if [[ -f "$DOCTOR_DST" ]] && command -v python3 >/dev/null 2>&1; then
+  DOC_PROF="${PROFILE:-full}"
+  echo ""
+  echo "Checking companion tools & optional plugins (read-only)..."
+  python3 -B "$DOCTOR_DST" --profile "$DOC_PROF" || true
+fi
+
 echo "Done. Companion VRoid MCP: https://github.com/$OWNER/NINGYO"
