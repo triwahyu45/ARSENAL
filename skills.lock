@@ -30,7 +30,7 @@
     "sonic": {
       "repo": "https://github.com/triwahyu45/SONIC.git",
       "tag": "v1.0.0",
-      "commit": "73271e806c29fd84e97530a459ba4c9c8649a16e"
+      "commit": "5720c96749e4ff74ab127f2ed391b6be7a669985"
     },
     "echo": {
       "repo": "https://github.com/triwahyu45/ECHO.git",
@@ -70,7 +70,7 @@
     "kagami": {
       "repo": "https://github.com/triwahyu45/KAGAMI.git",
       "tag": "v1.0.0",
-      "commit": "e9147690598e7bb498e6f292f9cc2f7a66958523"
+      "commit": "5d1d687cf40c613309109b7f5a48122c0d8bf734"
     },
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
@@ -95,7 +95,7 @@
     "pilot": {
       "repo": "https://github.com/triwahyu45/PILOT.git",
       "tag": "v1.0.0",
-      "commit": "7a1132cd21f65fccd6ef1fdd2f4e4faa0ef12f38"
+      "commit": "96c59054b4656d2291ec46c979b7ed10b03a563a"
     },
     "warp": {
       "repo": "https://github.com/triwahyu45/WARP.git",
@@ -105,7 +105,7 @@
     "stack": {
       "repo": "https://github.com/triwahyu45/STACK.git",
       "tag": "v1.0.0",
-      "commit": "629f6878e56918472c843697ae81dc024cd1324e"
+      "commit": "4ec3dc965d2413a630c7bc13a913f8c16926570f"
     },
     "razor": {
       "repo": "https://github.com/triwahyu45/RAZOR.git",

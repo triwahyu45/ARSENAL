@@ -41,6 +41,6 @@ Before generating heavy final meshes or exporting printable STL/STEP/3MF:
 
 ## 3. Lean Model Assignment for Independent QC
 
-- **Draft visual / frame / screenshot QC (anti-sycophancy):** `GPT-6.1 Terra (Low)` *(or `Medium` for dense detail; independent of builder when builder is Gemini/Sol)*. Always ask for **blind literal LEFT-vs-RIGHT descriptions**, never leading YES/NO checklists.
-- **Code / spec / geometry / printability QC:** `GPT-6.2-Sol (Low)` *(or Codex)* for fast deterministic contract & parameter checking.
+- **Draft visual / frame / screenshot QC (anti-sycophancy):** an independent vision-capable model/subagent *(different from the builder whenever possible; e.g. via native vision subagent or official CLI)*. Always ask for **blind literal LEFT-vs-RIGHT descriptions**, never leading YES/NO checklists.
+- **Code / spec / geometry / printability QC:** an independent official coding CLI (`codex`, `gemini`, or separate reviewer subagent) for fast deterministic contract & parameter checking.
 - **Tiny static checks (syntax, bounds, JSON schema, `ffprobe`, `SSIM`):** run **local Python/CLI scripts** (**0 LLM tokens!**) before calling any vision/LLM critic.

@@ -20,11 +20,11 @@ from typing import Any
 # tier: "core" | "optional"
 # kind: "cli" | "py_mod" | "app_hint"
 CHECKS: list[dict[str, Any]] = [
-    {"id": "git", "tier": "core", "kind": "cli", "bins": ["git"], "profiles": ["minimal", "creator", "gamedev", "robotics", "devsec", "full"], "for": "ALL", "what": "Clone/update skills & Auto-Git project versioning", "install": "winget install Git.Git  (or apt/brew install git)"},
+    {"id": "git", "tier": "core", "kind": "cli", "bins": ["git"], "profiles": ["minimal", "creator", "gamedev", "robotics", "devsec", "full"], "for": "ALL", "what": "Clone/pull repositories & Auto-Git project versioning", "install": "winget install Git.Git  (or apt/brew install git)"},
     {"id": "node", "tier": "core", "kind": "cli", "bins": ["node"], "profiles": ["creator", "gamedev", "devsec", "full"], "for": "PRISM, STUDIO, AEGIS", "what": "Web motion, Playwright QA, Remotion & JS checks", "install": "winget install OpenJS.NodeJS.LTS  (or brew/nvm)"},
     {"id": "ffmpeg", "tier": "core", "kind": "cli", "bins": ["ffmpeg"], "profiles": ["creator", "gamedev", "full"], "for": "STUDIO, SONIC, LOOM, ECHO", "what": "Video/audio encoding, -14 LUFS loudness & frame sheets", "install": "winget install Gyan.FFmpeg  (or apt/brew install ffmpeg)"},
     {"id": "yt-dlp", "tier": "core", "kind": "cli", "bins": ["yt-dlp"], "profiles": ["creator", "full"], "for": "DIRECTOR, STUDIO, SIGNAL, ECHO", "what": "Headless video/reel metadata, captions & audio fetch (binary tool, not a text skill)", "install": "pip install -U yt-dlp  (reliable even in Admin PowerShell)"},
-    {"id": "playwright", "tier": "core", "kind": "py_mod", "mod": "playwright", "profiles": ["creator", "gamedev", "devsec", "full"], "for": "PRISM, STUDIO, AEGIS, ARSENAL", "what": "Headless Chromium rendering, preset PNG previews & visual QA", "install": "pip install playwright && python -m playwright install chromium"},
+    {"id": "playwright", "tier": "core", "kind": "playwright", "mod": "playwright", "profiles": ["creator", "gamedev", "devsec", "full"], "for": "PRISM, STUDIO, AEGIS, ARSENAL", "what": "Headless Chromium rendering, preset PNG previews & visual QA", "install": "pip install playwright && python -m playwright install chromium"},
     {"id": "gh", "tier": "optional", "kind": "cli", "bins": ["gh"], "profiles": ["minimal", "devsec", "full"], "for": "PILOT, ARSENAL", "what": "GitHub API inspection, release checks & maintainer inbox triage", "install": "winget install GitHub.cli  (or brew/apt install gh)"},
     {"id": "rtk", "tier": "optional", "kind": "cli", "bins": ["rtk"], "profiles": ["minimal", "devsec", "full"], "for": "RAZOR", "what": "Rust CLI proxy compressing noisy git/test logs (saves ~38-80% tokens)", "install": "Download official GitHub Release zip (rtk-ai/rtk), verify SHA-256, run: rtk init -g --agent antigravity"},
     {"id": "skillspector", "tier": "optional", "kind": "cli", "bins": ["skillspector"], "profiles": ["minimal", "devsec", "full"], "for": "PILOT, AEGIS", "what": "Static security gate for third-party & handmade skills before install/push", "install": "pip install skillspector  (NVIDIA/SkillSpector)"},
@@ -46,6 +46,27 @@ def check_item(item: dict[str, Any]) -> bool:
         return any(shutil.which(b) is not None for b in item["bins"])
     if kind == "py_mod":
         return importlib.util.find_spec(item["mod"]) is not None
+    if kind == "playwright":
+        if importlib.util.find_spec("playwright") is None:
+            return False
+        import os
+
+        candidates = []
+        custom = os.environ.get("PLAYWRIGHT_BROWSERS_PATH")
+        if custom and custom != "0":
+            candidates.append(Path(custom))
+        local_app = os.environ.get("LOCALAPPDATA")
+        if local_app:
+            candidates.append(Path(local_app) / "ms-playwright")
+        home = Path.home()
+        candidates.extend([home / ".cache" / "ms-playwright", home / "Library" / "Caches" / "ms-playwright"])
+        for root in candidates:
+            if not root.is_dir():
+                continue
+            for exe in ("chrome.exe", "chrome-headless-shell.exe", "chrome", "chrome-headless-shell"):
+                if any(root.glob(f"chromium*/**/{exe}")):
+                    return True
+        return False
     return False
 
 

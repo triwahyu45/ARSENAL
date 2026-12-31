@@ -73,7 +73,7 @@ Optional support: [SociaBuzz (Global)](https://sociabuzz.com/triwahyu45/tribe) �
 
 When encountering a solvable local error, drift, or missing setup — **fix it immediately, verify, and report the completed fix** instead of pausing to ask the user:
 - **Lock / catalog / sync drift:** missing `skills.lock` entry, stale commit hash, or out-of-sync active copy → register/sync it, run `scripts/verify_arsenal.py`, and push when authorized.
-- **GPU / WebGPU / headless browser disabled or failing:** retry with explicit safe renderer flags (`--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader` for software WebGL, `--disable-gpu-sandbox`, or `device_scale_factor=1` on Windows DPI scaling) before declaring WebGL/GPU blocked.
+- **GPU / WebGPU / headless browser disabled or failing:** retry with explicit safe renderer flags (`--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader` for software WebGL, or `device_scale_factor=1` on Windows DPI scaling — keep the browser sandbox enabled) before declaring WebGL/GPU blocked.
 - **Missing Python/Node tool, port conflict, or temp lock (`EPERM`):** inspect exact path/env, switch to the existing venv/runtime or safe retry/temp atomic write, and keep moving.
 - **Honest safety boundary:** never bypass authentication, CAPTCHAs, anti-bot walls, or security checks, and never run destructive/irreversible actions without consent.
 
