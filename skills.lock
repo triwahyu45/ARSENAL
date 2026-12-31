@@ -60,7 +60,7 @@
     "atelier": {
       "repo": "https://github.com/triwahyu45/ATELIER.git",
       "tag": "v1.0.0",
-      "commit": "4b0f80610eac02976c33c87475edf42eea954b93"
+      "commit": "91eeb496e53f3e47693c2d6a1fa170448d1eef75"
     },
     "kura": {
       "repo": "https://github.com/triwahyu45/KURA.git",
@@ -75,12 +75,12 @@
     "forge": {
       "repo": "https://github.com/triwahyu45/FORGE.git",
       "tag": "v1.0.0",
-      "commit": "59fa50ed18ba8379ab94a9d01029e99e1d0edfde"
+      "commit": "4035d113c000e47d874b2f97aac6af97a91a9152"
     },
     "titan": {
       "repo": "https://github.com/triwahyu45/TITAN.git",
       "tag": "v1.0.0",
-      "commit": "9f0547012e204384582fb16ee8d5f83aaf2bd8e0"
+      "commit": "a79d9a442da96ce4db07efb3f32694aef207e815"
     },
     "xray": {
       "repo": "https://github.com/triwahyu45/XRAY.git",
