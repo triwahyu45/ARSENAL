@@ -87,6 +87,9 @@ const I18N = {
     core3dHint: "Drag to orbit · Tap a node",
     core3dExplode: "Explode", core3dAssemble: "Assemble",
     core3dWire: "Wireframe", core3dReset: "Reset",
+    stageInstallLbl: "Install these skills",
+    catFeaturedLbl: "Featured visual demos",
+    catSpecsLbl: "Specialist skills",
     toolsCountTpl: (n) => n ? n + (n === 1 ? " tool" : " tools") : "Reference kit",
     installTitle: "Install ARSENAL", targetLabel: "Target", tabSingle: "Single skill",
     gitReq: "Git required · Free and open source", copyInstall: "Copy install",
@@ -182,6 +185,9 @@ const I18N = {
     core3dHint: "Geser putar · Ketuk node",
     core3dExplode: "Pecah", core3dAssemble: "Rakit",
     core3dWire: "Wireframe", core3dReset: "Reset",
+    stageInstallLbl: "Install skill klip ini",
+    catFeaturedLbl: "Demo visual pilihan",
+    catSpecsLbl: "Skill spesialis",
     toolsCountTpl: (n) => n ? n + " alat" : "Kit referensi",
     installTitle: "Install ARSENAL", targetLabel: "Agent", tabSingle: "1 skill",
     gitReq: "Perlu Git · Gratis dan open source", copyInstall: "Salin perintah",
@@ -311,7 +317,6 @@ const FINDER_GROUPS = [
   {
     id: "ops",
     icon: "shield",
-    wide: true,
     skills: ["AEGIS", "PILOT", "SWEEP", "WARP", "RAZOR", "STACK", "NOVA"],
     en: { title: "Security, PC cleanup, and token saving", desc: "SAST/CI checks, workspace handoffs, disk cleanup, low-latency RDP, lean tokens, free OSS picks, and cloud GPU planning." },
     id: { title: "Keamanan, PC, dan hemat token", desc: "Audit keamanan/CI, rapikan repo, bersihkan disk PC, optimasi RDP, hemat token, alternatif OSS gratis, dan rencana GPU cloud." },
@@ -661,6 +666,7 @@ function initCore3D() {
     core3d = mountArsenal3D(wrap, {
       theme: state.theme,
       skills: state.skills,
+      pinsContainer: $("core3d-pins"),
       audioPlaying: !audio.paused && !!audio.src,
       exploded: state.core3dExploded,
       wireframe: state.core3dWire,
@@ -1302,6 +1308,10 @@ function renderCommands() {
   if (mission) {
     $("combo-command").textContent = buildCommand(activeShell(), mission.skills.join(","));
   }
+  const clip = state.showcase[state.clipIndex];
+  if (clip && $("stage-install-cmd")) {
+    $("stage-install-cmd").textContent = buildCommand(activeShell(), clip.skills.join(","));
+  }
 }
 
 async function copyText(text, button) {
@@ -1415,6 +1425,7 @@ function showClip(index, autoplay) {
   const clip = state.showcase[state.clipIndex];
   const video = $("stage-video");
   const img = $("stage-image");
+  const playOverlay = $("stage-play-overlay");
   const theatre = document.querySelector(".theatre");
   const frame = document.querySelector(".stage-frame");
   const backdrop = $("stage-backdrop");
@@ -1442,15 +1453,20 @@ function showClip(index, autoplay) {
       video.src = clip.video;
       if (autoplay) video.load();
     }
-    if (autoplay) video.play().catch(() => {});
+    if (playOverlay) playOverlay.hidden = Boolean(autoplay);
+    if (autoplay) video.play().catch(() => { if (playOverlay) playOverlay.hidden = false; });
   } else {
     video.removeAttribute("src");
     video.hidden = true;
+    if (playOverlay) playOverlay.hidden = true;
     if (img) {
       img.hidden = false;
       img.src = clip.poster;
       img.alt = clip.title;
     }
+  }
+  if ($("stage-install-cmd")) {
+    $("stage-install-cmd").textContent = buildCommand(activeShell(), clip.skills.join(","));
   }
   $("stage-aspect").textContent = clip.aspect;
   $("stage-subtitle").textContent = clip.subtitle;
@@ -1724,6 +1740,84 @@ function renderDirectory(preFiltered) {
 }
 
 const REAL_VISUAL_SKILLS = new Set(["DIRECTOR", "SAMURAI", "ATELIER", "FORGE", "TITAN", "KAGAMI"]);
+const CAT_DOT_COLORS = {
+  "Video & Motion": "#ff7438",
+  "Audio & SFX": "#38bdf8",
+  "Content & Growth": "#a78bfa",
+  "Design & Web": "#f59e0b",
+  "3D, VRoid & CAD": "#2dd4bf",
+  "Robotics, CV & RE": "#4ade80",
+  "Cloud GPU": "#60a5fa",
+  "DevOps & Ops": "#f472b6",
+};
+
+function buildSkillCard(skill, dict, finderSet) {
+  const showMedia = REAL_VISUAL_SKILLS.has(skill.name);
+  const card = node("button", "", "card " + (showMedia ? "has-media" : "is-spec") + (finderSet && finderSet.has(skill.name) ? " is-highlighted" : ""));
+  card.type = "button";
+  card.setAttribute("aria-label", skill.name + " skill details");
+
+  if (showMedia) {
+    const media = node("span", "", "card-media");
+    const img = node("img");
+    img.width = 1280;
+    img.height = 640;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.src = skill.poster || skill.image;
+    media.append(img);
+
+    if (skill.video) {
+      const demoBadge = node("span", "", "demo-badge");
+      demoBadge.append(makeIcon("play", "ico ico-xs"), node("span", "Demo"));
+      media.append(demoBadge);
+      if (hoverFine) {
+        let preview = null;
+        card.addEventListener("pointerenter", () => {
+          if (!preview) {
+            preview = document.createElement("video");
+            preview.muted = true;
+            preview.loop = true;
+            preview.playsInline = true;
+            preview.src = skill.video;
+            preview.poster = skill.poster || skill.image;
+            media.insertBefore(preview, media.querySelector(".demo-badge"));
+          }
+          preview.play().catch(() => {});
+        });
+        card.addEventListener("pointerleave", () => {
+          if (preview) {
+            preview.pause();
+            preview.remove();
+            preview = null;
+          }
+        });
+      }
+    }
+    card.append(media);
+  }
+
+  const body = node("span", "", "card-copy");
+  const catRow = node("span", "", "card-cat");
+  const dot = node("span", "", "card-cat-dot");
+  dot.style.background = CAT_DOT_COLORS[skill.category] || "#ff7438";
+  catRow.append(dot, node("span", skill.category));
+  const title = node("span", "", "card-name");
+  title.append(node("span", skill.name), makeIcon("ext", "ico ico-sm"));
+  const localizedDesc = state.lang === "id" ? (DIR_SUMMARY_ID[skill.name] || skill.summary) : skill.summary;
+  const toolCount = (skill.tools || []).length;
+  const metaLabel = dict.toolsCountTpl(toolCount) + (skill.video ? " · Demo" : "");
+  body.append(
+    catRow,
+    title,
+    node("span", localizedDesc, "card-desc"),
+    node("span", metaLabel, "tags")
+  );
+  card.append(body);
+  card.addEventListener("click", () => openSkill(skill, card));
+  return card;
+}
 
 function renderCards() {
   const { matches, activeFinder, finderSet } = filteredSkills();
@@ -1740,69 +1834,24 @@ function renderCards() {
     }
   }
 
-  $("cards").replaceChildren(...matches.map((skill) => {
-    const showMedia = REAL_VISUAL_SKILLS.has(skill.name);
-    const card = node("button", "", "card " + (showMedia ? "has-media" : "is-spec") + (finderSet && finderSet.has(skill.name) ? " is-highlighted" : ""));
-    card.type = "button";
-    card.setAttribute("aria-label", skill.name + " skill details");
+  const featured = matches.filter((sk) => REAL_VISUAL_SKILLS.has(sk.name));
+  const specs = matches.filter((sk) => !REAL_VISUAL_SKILLS.has(sk.name));
+  const blocks = [];
 
-    if (showMedia) {
-      const media = node("span", "", "card-media");
-      const img = node("img");
-      img.width = 1280;
-      img.height = 640;
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.src = skill.poster || skill.image;
-      media.append(img);
+  if (featured.length) {
+    if (specs.length) blocks.push(node("p", dict.catFeaturedLbl, "cards-group-label"));
+    const grid = node("div", "", "cards-grid cards-featured");
+    grid.replaceChildren(...featured.map((sk) => buildSkillCard(sk, dict, finderSet)));
+    blocks.push(grid);
+  }
+  if (specs.length) {
+    if (featured.length) blocks.push(node("p", dict.catSpecsLbl, "cards-group-label"));
+    const grid = node("div", "", "cards-grid cards-specs");
+    grid.replaceChildren(...specs.map((sk) => buildSkillCard(sk, dict, finderSet)));
+    blocks.push(grid);
+  }
 
-      if (skill.video) {
-        const demoBadge = node("span", "", "demo-badge");
-        demoBadge.append(makeIcon("play", "ico ico-xs"), node("span", "Demo"));
-        media.append(demoBadge);
-        if (hoverFine) {
-          let preview = null;
-          card.addEventListener("pointerenter", () => {
-            if (!preview) {
-              preview = document.createElement("video");
-              preview.muted = true;
-              preview.loop = true;
-              preview.playsInline = true;
-              preview.src = skill.video;
-              preview.poster = skill.poster || skill.image;
-              media.insertBefore(preview, media.querySelector(".demo-badge"));
-            }
-            preview.play().catch(() => {});
-          });
-          card.addEventListener("pointerleave", () => {
-            if (preview) {
-              preview.pause();
-              preview.remove();
-              preview = null;
-            }
-          });
-        }
-      }
-      card.append(media);
-    }
-
-    const body = node("span", "", "card-copy");
-    const title = node("span", "", "card-name");
-    title.append(node("span", skill.name), makeIcon("ext", "ico ico-sm"));
-    const localizedDesc = state.lang === "id" ? (DIR_SUMMARY_ID[skill.name] || skill.summary) : skill.summary;
-    const toolCount = (skill.tools || []).length;
-    const metaLabel = dict.toolsCountTpl(toolCount) + (skill.video ? " · Demo" : "");
-    body.append(
-      node("span", skill.category, "card-cat"),
-      title,
-      node("span", localizedDesc, "card-desc"),
-      node("span", metaLabel, "tags")
-    );
-    card.append(body);
-    card.addEventListener("click", () => openSkill(skill, card));
-    return card;
-  }));
+  $("cards").replaceChildren(...blocks);
 
   renderDirectory(matches);
   syncCatalogView();
@@ -1904,6 +1953,20 @@ document.addEventListener("keydown", (e) => {
 wireCopy($("copy-install"), $("command"));
 wireCopy($("copy-detail"), $("detail-command"));
 wireCopy($("copy-stage-prompt"), $("stage-prompt"));
+wireCopy($("copy-stage-install"), $("stage-install-cmd"));
+$("stage-play-overlay")?.addEventListener("click", () => {
+  const vid = $("stage-video");
+  if (!vid || !vid.getAttribute("src")) return;
+  vid.load();
+  vid.play().catch(() => {});
+});
+$("stage-video")?.addEventListener("play", () => {
+  if ($("stage-play-overlay")) $("stage-play-overlay").hidden = true;
+});
+$("stage-video")?.addEventListener("pause", () => {
+  const clip = state.showcase[state.clipIndex];
+  if ($("stage-play-overlay") && clip?.video) $("stage-play-overlay").hidden = false;
+});
 wireCopy($("copy-detail-prompt"), $("detail-prompt"));
 wireCopy($("copy-detail-template"), $("detail-template-code"));
 wireCopy($("copy-combo-prompt"), $("combo-prompt"));

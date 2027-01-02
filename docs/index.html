@@ -69,12 +69,15 @@
         </button>
         <a class="btn btn-quiet" href="#install-bench" data-i18n="ctaInstall">Install</a>
       </div>
-      <dl class="stats" aria-label="Suite highlights">
-        <div><dt data-i18n="statFlagships">Flagships</dt><dd id="stat-flagships" data-count="25">25</dd></div>
-        <div><dt data-i18n="statDemos">Demos</dt><dd id="stat-demos">15</dd></div>
-        <div><dt data-i18n="statTracks">Tracks</dt><dd id="stat-tracks" data-count="37">37</dd></div>
-        <div><dt data-i18n="statLicense">License</dt><dd>MIT</dd></div>
-      </dl>
+      <p class="hero-meta-line">
+        <span><strong id="stat-flagships" data-count="25">25</strong> <span data-i18n="statFlagships">flagships</span></span>
+        <span aria-hidden="true">·</span>
+        <span><strong id="stat-demos">15</strong> <span data-i18n="statDemos">demos</span></span>
+        <span aria-hidden="true">·</span>
+        <span><strong id="stat-tracks" data-count="37">37</strong> <span data-i18n="statTracks">tracks</span></span>
+        <span aria-hidden="true">·</span>
+        <span><strong>MIT</strong></span>
+      </p>
     </div>
 
     <section id="core3d-wrap" class="core3d-stage reveal" aria-label="Interactive 3D ARSENAL Core">
@@ -83,6 +86,7 @@
         <button id="core3d-hud" class="core3d-hud" type="button" hidden></button>
       </div>
       <canvas id="core3d-canvas" aria-label="Interactive 3D ARSENAL skill core"></canvas>
+      <div id="core3d-pins" class="core3d-pins" aria-label="Quick 3D skill pins"></div>
       <div class="core3d-bottom">
         <span class="core3d-hint" data-i18n="core3dHint">Drag to orbit · Tap a node</span>
         <div class="core3d-actions">
@@ -124,10 +128,9 @@
     </section>
   </section>
 
-  <section id="showcase" class="sec showcase reveal" aria-labelledby="showcase-title">
+  <section id="showcase" class="sec sec-well showcase reveal" aria-labelledby="showcase-title">
     <div class="section-head">
       <div>
-        <p class="label" data-i18n="showLabel">Real outputs</p>
         <h2 id="showcase-title" data-i18n="showTitle">See it in action</h2>
       </div>
       <div class="stage-nav">
@@ -146,10 +149,13 @@
         <div id="stage-backdrop" class="stage-backdrop" aria-hidden="true"></div>
         <video id="stage-video" muted loop playsinline controls preload="none"></video>
         <img id="stage-image" width="960" height="540" alt="" hidden>
+        <button id="stage-play-overlay" class="stage-play-overlay" type="button" aria-label="Play demo video">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .79.87 1.27 1.54.84l10.67-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14Z"/></svg>
+        </button>
         <span id="stage-aspect" class="stage-badge">9:16</span>
       </div>
       <div class="stage-meta">
-        <p class="label" id="stage-subtitle">3D differential swerve + multi-skill reel</p>
+        <p class="stage-sub" id="stage-subtitle">3D differential swerve + multi-skill reel</p>
         <h3 id="stage-title">ARSENAL Suite Promo</h3>
 
         <dl class="io-list">
@@ -169,6 +175,14 @@
           </div>
           <p id="stage-prompt"></p>
         </div>
+
+        <div class="stage-install">
+          <div class="prompt-head">
+            <span class="mini-label" data-i18n="stageInstallLbl">Install these skills</span>
+            <button id="copy-stage-install" class="btn primary tiny-btn" type="button" data-i18n="copyCombo">Copy combo</button>
+          </div>
+          <pre><code id="stage-install-cmd"></code></pre>
+        </div>
       </div>
     </div>
 
@@ -178,7 +192,6 @@
   <section id="sound" class="sec sound-lounge reveal" aria-labelledby="sound-title">
     <div class="section-head">
       <div>
-        <p class="label" data-i18n="soundLabel">Original audio lab</p>
         <h2 id="sound-title" data-i18n="soundTitle">Listen while you explore</h2>
       </div>
       <p class="hint" data-i18n="soundHint">Scroll sideways to browse, tap any track to play, or open the full queue.</p>
@@ -205,10 +218,9 @@
     <div id="track-grid" class="track-rail" role="list" aria-label="Audio tracks"></div>
   </section>
 
-  <section id="finder" class="sec finder-sec reveal" aria-labelledby="finder-title">
+  <section id="finder" class="sec sec-well finder-sec reveal" aria-labelledby="finder-title">
     <div class="section-head">
       <div>
-        <p class="label" data-i18n="finderLabel">Quick skill finder</p>
         <h2 id="finder-title" data-i18n="finderTitle">What do you want to make?</h2>
       </div>
       <p class="hint" data-i18n="finderHint">Type what you need or pick a goal below to find matching skills instantly.</p>
@@ -228,7 +240,6 @@
   <section id="builder" class="sec builder reveal" aria-labelledby="builder-title">
     <div class="section-head">
       <div>
-        <p class="label" data-i18n="buildLabel">Workflow combos</p>
         <h2 id="builder-title" data-i18n="buildTitle">Start from a workflow combo</h2>
       </div>
       <p class="hint" data-i18n="buildHint">Pick a pipeline to get the ordered skill list, prompt, and install command.</p>
@@ -265,7 +276,6 @@
   <section id="catalog" class="sec catalog reveal" aria-labelledby="catalog-title">
     <div class="section-head">
       <div>
-        <p class="label" data-i18n="catLabel">The catalog</p>
         <h2 id="catalog-title" data-i18n="catTitle">Explore all 25 skills</h2>
       </div>
       <div class="catalog-controls">
@@ -294,7 +304,6 @@
   </section>
 
   <section id="start" class="sec quick reveal" aria-labelledby="start-title">
-    <p class="label" data-i18n="startLabel">Quick start</p>
     <h2 id="start-title" data-i18n="startTitle">From install to first output</h2>
     <ol>
       <li><strong data-i18n="s1Title">Install</strong><p data-i18n="s1Body">Pick your agent and shell above (or grab a workflow combo), then run the command in your terminal.</p></li>
@@ -307,7 +316,6 @@
   <section id="comments" class="sec comments-sec reveal" aria-labelledby="comments-title">
     <div class="section-head">
       <div>
-        <p class="label" data-i18n="comLabel">Community comments</p>
         <h2 id="comments-title" data-i18n="comTitle">Leave a comment or skill review</h2>
       </div>
       <p class="hint" data-i18n="comHint">Comment on the overall showcase or pick any specific skill below.</p>
@@ -352,9 +360,8 @@
     </div>
   </section>
 
-  <section id="support-hub" class="sec support-hub reveal" aria-labelledby="support-title">
+  <section id="support-hub" class="sec sec-well support-hub reveal" aria-labelledby="support-title">
     <div class="support-head">
-      <p class="label" data-i18n="supLabel">Support the project</p>
       <h2 id="support-title" data-i18n="supTitle">Built from scratch. Free forever.</h2>
       <p class="support-note" data-i18n="supNote">Building, testing, documenting, and maintaining 25 local-first AI agent skills takes real time and hardware. Everything stays free under the MIT license. If ARSENAL saves you time, a small coffee helps fund updates. Feedback and a GitHub Star help just as much.</p>
     </div>
@@ -362,7 +369,7 @@
     <div class="support-layout">
       <div class="qris-inline">
         <button class="qris-inline-img" type="button" data-open-qris aria-label="Zoom QRIS image">
-          <img src="assets/qris-detronics.png" alt="QRIS DETRONICS ID - ELECTRONICS NMID ID1026581652942" width="728" height="1024" loading="lazy">
+          <img src="assets/qris-detronics.png" alt="QRIS DETRONICS ID - ELECTRONICS NMID ID1026581652942" width="728" height="1024">
         </button>
         <div class="qris-inline-copy">
           <span class="sup-badge sup-badge-accent" data-i18n="supQrisBadge">Indonesia · 0% fee</span>
@@ -388,7 +395,7 @@
       <div class="support-grid">
         <a class="support-card" href="https://sociabuzz.com/triwahyu45/tribe" target="_blank" rel="noopener">
           <div class="sup-head-row">
-            <span class="sup-logo"><img src="assets/brands/sociabuzz.png" alt="SociaBuzz logo" width="32" height="32" loading="lazy"></span>
+            <span class="sup-logo"><img src="assets/brands/sociabuzz.png" alt="SociaBuzz logo" width="32" height="32"></span>
             <div class="sup-head-copy">
               <strong>SociaBuzz TRIBE</strong>
               <span class="sup-badge" data-i18n="supGlobalBadge">Global · Recommended</span>
@@ -400,7 +407,7 @@
 
         <a class="support-card" href="https://trakteer.id/triwahyu45" target="_blank" rel="noopener">
           <div class="sup-head-row">
-            <span class="sup-logo"><img src="assets/brands/trakteer.png" alt="Trakteer logo" width="32" height="32" loading="lazy"></span>
+            <span class="sup-logo"><img src="assets/brands/trakteer.png" alt="Trakteer logo" width="32" height="32"></span>
             <div class="sup-head-copy">
               <strong>Trakteer</strong>
               <span class="sup-badge" data-i18n="supIdBadge">Indonesia</span>
@@ -412,7 +419,7 @@
 
         <a class="support-card" href="https://saweria.co/triwahyu45" target="_blank" rel="noopener">
           <div class="sup-head-row">
-            <span class="sup-logo"><img src="assets/brands/saweria.png" alt="Saweria logo" width="32" height="32" loading="lazy"></span>
+            <span class="sup-logo"><img src="assets/brands/saweria.png" alt="Saweria logo" width="32" height="32"></span>
             <div class="sup-head-copy">
               <strong>Saweria</strong>
               <span class="sup-badge" data-i18n="supIdBadge2">Indonesia</span>
@@ -439,7 +446,6 @@
   <section id="opensource" class="sec oss-sec reveal" aria-labelledby="oss-title">
     <div class="section-head">
       <div>
-        <p class="label" data-i18n="ossLabel">Powered by open source</p>
         <h2 id="oss-title" data-i18n="ossTitle">Built on amazing open-source tools</h2>
       </div>
       <p class="hint" data-i18n="ossHint">Every external CLI, engine, and library credited here stays with its own repo and license.</p>
