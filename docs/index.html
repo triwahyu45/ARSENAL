@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,10 +20,10 @@
 (() => {
   try {
     const saved = localStorage.getItem("arsenal_theme");
-    const theme = saved === "dark" || saved === "light" ? saved : "light";
+    const theme = saved === "dark" || saved === "light" ? saved : "dark";
     document.documentElement.dataset.theme = theme;
   } catch {
-    document.documentElement.dataset.theme = "light";
+    document.documentElement.dataset.theme = "dark";
   }
 })();
 </script>
@@ -50,6 +50,7 @@
       <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language"></button>
     </nav>
   </div>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 </header>
 
 <main id="top" class="shell">
@@ -66,6 +67,7 @@
           <svg class="ico ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72c0 .79.87 1.27 1.54.84l10.67-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14Z"/></svg>
           <span>Play soundtrack</span>
         </button>
+        <a class="btn btn-quiet" href="#install-bench" data-i18n="ctaInstall">Install</a>
       </div>
       <dl class="stats" aria-label="Suite highlights">
         <div><dt data-i18n="statFlagships">Flagships</dt><dd id="stat-flagships" data-count="25">25</dd></div>
@@ -75,7 +77,25 @@
       </dl>
     </div>
 
-    <section class="terminal reveal" aria-labelledby="install-title">
+    <section id="core3d-wrap" class="core3d-stage reveal" aria-label="Interactive 3D ARSENAL Core">
+      <div class="core3d-top">
+        <span id="core3d-badge" class="core3d-badge">3D CORE · 25 NODES</span>
+        <button id="core3d-hud" class="core3d-hud" type="button" hidden></button>
+      </div>
+      <canvas id="core3d-canvas" aria-label="Interactive 3D ARSENAL skill core"></canvas>
+      <div class="core3d-bottom">
+        <span class="core3d-hint" data-i18n="core3dHint">Drag to orbit · Tap a node</span>
+        <div class="core3d-actions">
+          <button id="core3d-explode" class="core3d-btn" type="button" aria-pressed="false" data-i18n="core3dExplode">Explode</button>
+          <button id="core3d-wire" class="core3d-btn" type="button" aria-pressed="false" data-i18n="core3dWire">Wireframe</button>
+          <button id="core3d-reset" class="core3d-btn" type="button" data-i18n="core3dReset">Reset</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section id="install-bench" class="sec install-band reveal" aria-labelledby="install-title">
+    <section class="terminal" aria-labelledby="install-title">
       <div class="terminal-top">
         <h2 id="install-title" data-i18n="installTitle">Install ARSENAL</h2>
         <label class="inline-field"><span data-i18n="targetLabel">Target</span>
@@ -121,9 +141,10 @@
       </div>
     </div>
 
-    <div class="theatre">
-      <div class="stage-frame">
-        <video id="stage-video" muted loop playsinline controls preload="metadata"></video>
+    <div class="theatre is-vertical">
+      <div class="stage-frame is-vertical">
+        <div id="stage-backdrop" class="stage-backdrop" aria-hidden="true"></div>
+        <video id="stage-video" muted loop playsinline controls preload="none"></video>
         <img id="stage-image" width="960" height="540" alt="" hidden>
         <span id="stage-aspect" class="stage-badge">9:16</span>
       </div>
@@ -509,7 +530,7 @@
 <button id="audio-cue" class="audio-cue" type="button" hidden></button>
 
 <aside id="audio-dock" class="audio-dock" aria-label="ARSENAL soundtrack player">
-  <audio id="bg-audio" src="audio/gundul_pacul.mp3" preload="metadata"></audio>
+  <audio id="bg-audio" src="audio/gundul_pacul.mp3" preload="none"></audio>
   <button id="dock-prev" class="dock-icon dock-nav" type="button" aria-label="Previous track">
     <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20" fill="currentColor" stroke="none"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
   </button>
@@ -572,7 +593,7 @@
     <h2 id="detail-title"></h2>
     <div class="detail-media" id="detail-media">
       <img id="detail-image" width="1280" height="640" alt="" hidden>
-      <video id="detail-video" muted loop playsinline controls preload="metadata" hidden></video>
+      <video id="detail-video" muted loop playsinline controls preload="none" hidden></video>
     </div>
     <p id="detail-description"></p>
 

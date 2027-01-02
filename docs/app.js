@@ -83,6 +83,10 @@ const I18N = {
     tapQueue: "· List", queueEmpty: "No songs match your search.",
     viewCards: "Cards", viewList: "List",
     themeToDark: "Switch to dark theme", themeToLight: "Switch to light theme",
+    ctaInstall: "Install",
+    core3dHint: "Drag to orbit · Tap a node",
+    core3dExplode: "Explode", core3dAssemble: "Assemble",
+    core3dWire: "Wireframe", core3dReset: "Reset",
     toolsCountTpl: (n) => n ? n + (n === 1 ? " tool" : " tools") : "Reference kit",
     installTitle: "Install ARSENAL", targetLabel: "Target", tabSingle: "Single skill",
     gitReq: "Git required · Free and open source", copyInstall: "Copy install",
@@ -174,6 +178,10 @@ const I18N = {
     tapQueue: "· Daftar", queueEmpty: "Lagu tidak ditemukan.",
     viewCards: "Kartu", viewList: "Daftar",
     themeToDark: "Ganti ke tema gelap", themeToLight: "Ganti ke tema terang",
+    ctaInstall: "Install",
+    core3dHint: "Geser putar · Ketuk node",
+    core3dExplode: "Pecah", core3dAssemble: "Rakit",
+    core3dWire: "Wireframe", core3dReset: "Reset",
     toolsCountTpl: (n) => n ? n + " alat" : "Kit referensi",
     installTitle: "Install ARSENAL", targetLabel: "Agent", tabSingle: "1 skill",
     gitReq: "Perlu Git · Gratis dan open source", copyInstall: "Salin perintah",
@@ -585,6 +593,7 @@ function applyLang(lang) {
     if (item.dataset.cat === "All") item.textContent = state.lang === "id" ? "Semua" : "All";
   }
   syncThemeUI();
+  syncCore3dButtons();
   syncAudioUI();
   if (state.tracks.length) {
     renderTracks();
@@ -608,6 +617,143 @@ function applyLang(lang) {
   try { localStorage.setItem("arsenal_lang", state.lang); } catch {}
 }
 
+function loadPref(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : v;
+  } catch {
+    return fallback;
+  }
+}
+
+function savePref(key, value) {
+  try {
+    localStorage.setItem(key, String(value));
+  } catch {}
+}
+
+function syncCore3dButtons() {
+  const dict = I18N[state.lang];
+  const expBtn = $("core3d-explode");
+  if (expBtn) {
+    expBtn.setAttribute("aria-pressed", String(state.core3dExploded));
+    expBtn.textContent = state.core3dExploded ? dict.core3dAssemble : dict.core3dExplode;
+  }
+  const wireBtn = $("core3d-wire");
+  if (wireBtn) {
+    wireBtn.setAttribute("aria-pressed", String(state.core3dWire));
+  }
+}
+
+function syncCore3dBadge(mode, count) {
+  const badge = $("core3d-badge");
+  if (!badge) return;
+  const n = count || state.skills.length || 25;
+  badge.textContent = (mode === "webgl" ? "3D WEBGL" : "3D LITE") + " · " + n + " NODES";
+}
+
+function initCore3D() {
+  const wrap = $("core3d-wrap");
+  if (!wrap || core3d) return;
+  const hud = $("core3d-hud");
+  let activeHudSkill = null;
+  import("./core3d.js").then(({ mountArsenal3D }) => {
+    core3d = mountArsenal3D(wrap, {
+      theme: state.theme,
+      skills: state.skills,
+      audioPlaying: !audio.paused && !!audio.src,
+      exploded: state.core3dExploded,
+      wireframe: state.core3dWire,
+      reducedMotion: REDUCED,
+      onModeChange: syncCore3dBadge,
+      onSelectSkill: (name) => {
+        const sk = skillByName(name);
+        if (sk) openSkill(sk, $("core3d-wrap"));
+      },
+      onHoverSkill: (sk) => {
+        activeHudSkill = sk;
+        if (!hud) return;
+        if (!sk) {
+          hud.hidden = true;
+          return;
+        }
+        hud.hidden = false;
+        hud.textContent = sk.name + " · " + (sk.category || "Flagship");
+      },
+    });
+    hud?.addEventListener("click", () => {
+      if (activeHudSkill) openSkill(skillByName(activeHudSkill.name) || activeHudSkill, hud);
+    });
+  }).catch(() => {});
+}
+
+function initScrollAndTiltMotion() {
+  const bar = $("scroll-progress");
+  if (bar) {
+    let ticking = false;
+    const updateBar = () => {
+      ticking = false;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.max(0, Math.min(1, window.scrollY / max));
+      bar.style.setProperty("--scroll-p", p.toFixed(4));
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateBar);
+      }
+    }, { passive: true });
+    updateBar();
+  }
+
+  if (hoverFine && !REDUCED) {
+    const bindZone = (sel) => {
+      const zone = document.querySelector(sel);
+      if (!zone) return;
+      let lastCard = null;
+      zone.addEventListener("pointermove", (e) => {
+        const card = e.target.closest(".card, .finder-card, .support-card, .terminal");
+        if (!card) return;
+        if (lastCard && lastCard !== card) {
+          lastCard.style.removeProperty("--rx");
+          lastCard.style.removeProperty("--ry");
+        }
+        lastCard = card;
+        const r = card.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const px = e.clientX - r.left;
+        const py = e.clientY - r.top;
+        card.style.setProperty("--mx", px.toFixed(0) + "px");
+        card.style.setProperty("--my", py.toFixed(0) + "px");
+        if (card.matches(".card, .finder-card")) {
+          const rx = ((py / r.height - 0.5) * -4.2).toFixed(2);
+          const ry = ((px / r.width - 0.5) * 4.2).toFixed(2);
+          card.style.setProperty("--rx", rx + "deg");
+          card.style.setProperty("--ry", ry + "deg");
+        }
+      }, { passive: true });
+      zone.addEventListener("pointerleave", () => {
+        if (lastCard) {
+          lastCard.style.removeProperty("--rx");
+          lastCard.style.removeProperty("--ry");
+          lastCard = null;
+        }
+      }, { passive: true });
+    };
+    bindZone("#cards");
+    bindZone("#finder-grid");
+    bindZone(".support-grid");
+    bindZone("#install-bench");
+  }
+}
+
+let core3d = null;
+
+const savedView = loadPref("arsenal_catalog_view", "");
+const savedMode = loadPref("arsenal_install_mode", "windows");
+const savedTarget = loadPref("arsenal_target", "antigravity");
+const savedSingleShell = loadPref("arsenal_single_shell", "windows");
+
 const state = {
   lang: "en",
   skills: [],
@@ -629,13 +775,19 @@ const state = {
   trackLoading: false,
   trackIndex: 0,
   clipIndex: 0,
-  missionId: "video",
+  missionId: loadPref("arsenal_mission", "video"),
   category: "All",
   finderId: null,
   demoOnly: false,
-  catalogView: window.matchMedia("(max-width: 640px)").matches ? "list" : "cards",
-  theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
-  mode: "windows",
+  catalogView: savedView === "cards" || savedView === "list"
+    ? savedView
+    : (window.matchMedia("(max-width: 640px)").matches ? "list" : "cards"),
+  theme: document.documentElement.dataset.theme === "light" ? "light" : "dark",
+  mode: ["windows", "unix", "single"].includes(savedMode) ? savedMode : "windows",
+  target: ["antigravity", "opencode", "claude", "codex"].includes(savedTarget) ? savedTarget : "antigravity",
+  singleShell: savedSingleShell === "unix" ? "unix" : "windows",
+  core3dExploded: loadPref("arsenal_3d_exploded", "0") === "1",
+  core3dWire: loadPref("arsenal_3d_wire", "0") === "1",
   detail: null,
 };
 
@@ -650,14 +802,15 @@ function syncThemeUI() {
 }
 
 function applyTheme(theme) {
-  state.theme = theme === "dark" ? "dark" : "light";
+  state.theme = theme === "light" ? "light" : "dark";
   document.documentElement.dataset.theme = state.theme;
   // Keep category filter pill label localized ("All" -> "Semua" in ID mode)
   for (const item of filters.children) {
     if (item.dataset.cat === "All") item.textContent = state.lang === "id" ? "Semua" : "All";
   }
   syncThemeUI();
-  try { localStorage.setItem("arsenal_theme", state.theme); } catch {}
+  core3d?.setTheme(state.theme);
+  savePref("arsenal_theme", state.theme);
 }
 
 function syncCatalogView() {
@@ -826,6 +979,7 @@ function syncAudioUI() {
     $("dock-time").textContent = fmtTime(audio.currentTime) + " / " + (isFinite(audio.duration) ? fmtTime(audio.duration) : tr.duration);
   }
   $("dock-viz").classList.toggle("anim", playing && !loading && audio.readyState >= 2);
+  core3d?.setAudioPlaying(playing);
 
   for (const card of $("track-grid").children) {
     const isCurrent = Number(card.dataset.idx) === state.trackIndex;
@@ -923,7 +1077,10 @@ function playTrack(index, toggleIfSame = false, fromAuto = false) {
     syncAudioUI();
     return;
   }
-  if (!fromAuto) userPaused = false;
+  if (!fromAuto) {
+    userPaused = false;
+    savePref("arsenal_track", state.tracks[nextIdx].id);
+  }
   state.trackIndex = nextIdx;
   state.trackLoading = true;
   const tr = state.tracks[state.trackIndex];
@@ -1258,14 +1415,32 @@ function showClip(index, autoplay) {
   const clip = state.showcase[state.clipIndex];
   const video = $("stage-video");
   const img = $("stage-image");
+  const theatre = document.querySelector(".theatre");
+  const frame = document.querySelector(".stage-frame");
+  const backdrop = $("stage-backdrop");
+  const asp = String(clip.aspect || "16:9");
+  const layoutCls = asp === "9:16" ? "is-vertical" : (asp === "4:5" ? "is-portrait" : "is-landscape");
+  for (const el of [theatre, frame]) {
+    if (!el) continue;
+    el.classList.remove("is-vertical", "is-portrait", "is-landscape");
+    el.classList.add(layoutCls);
+  }
+  if (frame) {
+    frame.classList.add("is-switching");
+    setTimeout(() => frame.classList.remove("is-switching"), 180);
+  }
+  if (backdrop && clip.poster) {
+    backdrop.style.backgroundImage = `url("${clip.poster}")`;
+  }
   video.pause();
+  video.preload = "none";
   if (clip.video) {
     if (img) img.hidden = true;
     video.hidden = false;
     video.poster = clip.poster;
     if (video.getAttribute("src") !== clip.video) {
       video.src = clip.video;
-      video.load();
+      if (autoplay) video.load();
     }
     if (autoplay) video.play().catch(() => {});
   } else {
@@ -1288,6 +1463,7 @@ function showClip(index, autoplay) {
   for (const item of $("playlist").children) {
     item.setAttribute("aria-pressed", String(Number(item.dataset.idx) === state.clipIndex));
   }
+  if (autoplay) savePref("arsenal_clip", clip.id);
 }
 
 function renderPlaylist() {
@@ -1329,6 +1505,7 @@ function renderMissions() {
     btn.setAttribute("aria-pressed", String(m.id === state.missionId));
     btn.addEventListener("click", () => {
       state.missionId = m.id;
+      savePref("arsenal_mission", m.id);
       for (const el of $("mission-tabs").children) {
         el.setAttribute("aria-pressed", String(el === btn));
       }
@@ -1656,8 +1833,10 @@ $("finder-clear")?.addEventListener("click", () => {
 });
 
 for (const tab of document.querySelectorAll("[data-mode]")) {
+  tab.setAttribute("aria-pressed", String(tab.dataset.mode === state.mode));
   tab.addEventListener("click", () => {
     state.mode = tab.dataset.mode;
+    savePref("arsenal_install_mode", state.mode);
     for (const item of document.querySelectorAll("[data-mode]")) {
       item.setAttribute("aria-pressed", String(item === tab));
     }
@@ -1674,7 +1853,11 @@ $("demo-only").addEventListener("click", () => {
   scheduleScrollReveal();
 });
 for (const id of ["target", "single-skill", "single-shell", "detail-shell"]) {
-  $(id).addEventListener("change", renderCommands);
+  $(id).addEventListener("change", () => {
+    if (id === "target") savePref("arsenal_target", $("target").value);
+    if (id === "single-shell") savePref("arsenal_single_shell", $("single-shell").value);
+    renderCommands();
+  });
 }
 $("finder-query")?.addEventListener("input", () => {
   renderFinderSuggest();
@@ -1727,8 +1910,28 @@ wireCopy($("copy-combo-prompt"), $("combo-prompt"));
 wireCopy($("copy-combo-install"), $("combo-command"));
 $("lang-toggle").addEventListener("click", () => applyLang(state.lang === "id" ? "en" : "id"));
 $("theme-toggle")?.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
-$("view-cards")?.addEventListener("click", () => { state.catalogView = "cards"; syncCatalogView(); });
-$("view-list")?.addEventListener("click", () => { state.catalogView = "list"; syncCatalogView(); });
+$("view-cards")?.addEventListener("click", () => { state.catalogView = "cards"; savePref("arsenal_catalog_view", "cards"); syncCatalogView(); });
+$("view-list")?.addEventListener("click", () => { state.catalogView = "list"; savePref("arsenal_catalog_view", "list"); syncCatalogView(); });
+$("core3d-explode")?.addEventListener("click", () => {
+  state.core3dExploded = !state.core3dExploded;
+  savePref("arsenal_3d_exploded", state.core3dExploded ? "1" : "0");
+  core3d?.setExploded(state.core3dExploded);
+  syncCore3dButtons();
+});
+$("core3d-wire")?.addEventListener("click", () => {
+  state.core3dWire = !state.core3dWire;
+  savePref("arsenal_3d_wire", state.core3dWire ? "1" : "0");
+  core3d?.setWireframe(state.core3dWire);
+  syncCore3dButtons();
+});
+$("core3d-reset")?.addEventListener("click", () => {
+  state.core3dExploded = false;
+  state.core3dWire = false;
+  savePref("arsenal_3d_exploded", "0");
+  savePref("arsenal_3d_wire", "0");
+  core3d?.resetView();
+  syncCore3dButtons();
+});
 
 /* COMMUNITY & PER-SKILL COMMENTS (GITHUB ISSUES + LOCAL PREVIEW) */
 let ghComments = [];
@@ -1849,12 +2052,16 @@ qrisDialog?.addEventListener("click", (e) => {
 $("qris-copy-nmid")?.addEventListener("click", () => copyText("ID1026581652942", $("qris-copy-nmid")));
 $("qris-inline-copy")?.addEventListener("click", () => copyText("ID1026581652942", $("qris-inline-copy")));
 
+$("target").value = state.target;
+$("single-shell").value = state.singleShell;
 applyLang(detectLang());
+syncCore3dButtons();
 renderFinder();
 renderFinderSuggest();
 initMotion();
+initScrollAndTiltMotion();
+initCore3D();
 renderCommands();
-playTrack(0, false, true);
 
 Promise.all([
   fetch("skills-data.json").then((r) => { if (!r.ok) throw new Error("skills"); return r.json(); }),
@@ -1864,19 +2071,26 @@ Promise.all([
   state.showcase = extra.showcase || [];
   state.missions = extra.missions || [];
   state.tracks = extra.tracks || [];
+  const savedMission = state.missions.find((m) => m.id === state.missionId);
+  if (!savedMission && state.missions.length) state.missionId = state.missions[0].id;
+  const savedTrackId = loadPref("arsenal_track", "");
+  const savedTrackIdx = state.tracks.findIndex((t) => t.id === savedTrackId);
+  if (savedTrackIdx >= 0) {
+    state.trackIndex = savedTrackIdx;
+    audio.src = state.tracks[savedTrackIdx].src;
+  }
+  const savedClipId = loadPref("arsenal_clip", "");
+  const savedClipIdx = state.showcase.findIndex((c) => c.id === savedClipId);
   $("single-skill").replaceChildren(...skills.map((s) => node("option", s.name)));
   animateCount($("stat-flagships"), state.skills.length);
   animateCount($("stat-demos"), state.showcase.length);
   animateCount($("stat-tracks"), state.tracks.length);
   renderCommands();
   renderTracks();
-  if (!userPaused && audio.paused && !audio.dataset.trackId) {
-    playTrack(0, false, true);
-  } else {
-    syncAudioUI();
-  }
+  syncAudioUI();
   renderPlaylist();
-  showClip(0, false);
+  showClip(savedClipIdx >= 0 ? savedClipIdx : 0, false);
+  core3d?.setSkills(state.skills);
   renderFinder();
   renderFinderSuggest();
   renderFinderResults();
