@@ -26,6 +26,8 @@ const ICON_DEFS = {
   shield: { paths: [{ d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" }] },
   file: { paths: [{ d: "M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2Z" }, { d: "M14 2v6h6" }] },
   gamepad: { paths: [{ tag: "rect", x: "2", y: "6", width: "20", height: "12", rx: "4" }, { d: "M7 10v4M5 12h4M16 11h.01M18 13h.01" }] },
+  sun: { paths: [{ tag: "circle", cx: "12", cy: "12", r: "4" }, { d: "M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" }] },
+  moon: { paths: [{ d: "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" }] },
 };
 
 function makeIcon(name, sizeClass = "ico") {
@@ -78,7 +80,10 @@ const I18N = {
     stripPriv: "Zero telemetry",
     tfAll: "All (37)", tfDaerah: "Regional (31)", tfBand: "Full band (6)",
     openQueue: "All 37", queueTitle: "Song list (37)", searchTracks: "Search song title...",
-    tapQueue: "· Tap for list · swipe to skip", queueEmpty: "No songs match your search.",
+    tapQueue: "· List", queueEmpty: "No songs match your search.",
+    viewCards: "Cards", viewList: "List",
+    themeToDark: "Switch to dark theme", themeToLight: "Switch to light theme",
+    toolsCountTpl: (n) => n ? n + (n === 1 ? " tool" : " tools") : "Reference kit",
     installTitle: "Install ARSENAL", targetLabel: "Target", tabSingle: "Single skill",
     gitReq: "Git required · Free and open source", copyInstall: "Copy install",
     soundLabel: "Original audio lab", soundTitle: "Listen while you explore",
@@ -134,7 +139,7 @@ const I18N = {
     finderEmptyTpl: (q) => "No exact match for \"" + q + "\". Try: game, video, 3D, robot, PDF, clean PC.",
     finderMatchTpl: (n, q) => n + " matching skill" + (n === 1 ? "" : "s") + " for \"" + q + "\"",
     finderFilterBtn: "Filter in catalog",
-    finderClear: "Show all 24",
+    finderClear: "Show all 25",
     finderActiveTpl: (label, n) => "Showing " + n + " skills for: " + label,
     dirLabel: "Complete index",
     dirTitle: "All 25 skills by category",
@@ -166,7 +171,10 @@ const I18N = {
     stripPriv: "Nol telemetri",
     tfAll: "Semua (37)", tfDaerah: "Lagu daerah (31)", tfBand: "Musik band (6)",
     openQueue: "Semua 37", queueTitle: "Daftar lagu (37)", searchTracks: "Cari judul lagu...",
-    tapQueue: "· Ketuk buat daftar · geser buat ganti", queueEmpty: "Lagu tidak ditemukan.",
+    tapQueue: "· Daftar", queueEmpty: "Lagu tidak ditemukan.",
+    viewCards: "Kartu", viewList: "Daftar",
+    themeToDark: "Ganti ke tema gelap", themeToLight: "Ganti ke tema terang",
+    toolsCountTpl: (n) => n ? n + " alat" : "Kit referensi",
     installTitle: "Install ARSENAL", targetLabel: "Agent", tabSingle: "1 skill",
     gitReq: "Perlu Git · Gratis dan open source", copyInstall: "Salin perintah",
     soundLabel: "Lab audio asli", soundTitle: "Dengerin musik sambil eksplor",
@@ -222,7 +230,7 @@ const I18N = {
     finderEmptyTpl: (q) => "Belum ada yang pas untuk \"" + q + "\". Coba: game, video, 3D, robot, PDF, laptop lag.",
     finderMatchTpl: (n, q) => n + " skill cocok untuk \"" + q + "\"",
     finderFilterBtn: "Lihat di katalog",
-    finderClear: "Tampilkan semua 24",
+    finderClear: "Tampilkan semua 25",
     finderActiveTpl: (label, n) => "Menampilkan " + n + " skill untuk: " + label,
     dirLabel: "Indeks lengkap",
     dirTitle: "Daftar 25 skill per kategori",
@@ -570,8 +578,13 @@ function applyLang(lang) {
   if ($("queue-search")) $("queue-search").placeholder = dict.searchTracks;
   if ($("comment-author")) $("comment-author").placeholder = dict.comNamePlaceholder;
   if ($("comment-text")) $("comment-text").placeholder = dict.comTextPlaceholder;
-  if ($("audio-cue")) setIconLabel($("audio-cue"), "music", dict.audioCue, "ico ico-sm");
+  if ($("audio-cue")) $("audio-cue").hidden = true;
   renderLangToggle(state.lang);
+  // Keep category filter pill label localized ("All" -> "Semua" in ID mode)
+  for (const item of filters.children) {
+    if (item.dataset.cat === "All") item.textContent = state.lang === "id" ? "Semua" : "All";
+  }
+  syncThemeUI();
   syncAudioUI();
   if (state.tracks.length) {
     renderTracks();
@@ -620,9 +633,42 @@ const state = {
   category: "All",
   finderId: null,
   demoOnly: false,
+  catalogView: window.matchMedia("(max-width: 640px)").matches ? "list" : "cards",
+  theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
   mode: "windows",
   detail: null,
 };
+
+function syncThemeUI() {
+  const btn = $("theme-toggle");
+  if (!btn) return;
+  const isDark = state.theme === "dark";
+  setBtnIcon(btn, isDark ? "sun" : "moon", "ico ico-sm");
+  const label = isDark ? I18N[state.lang].themeToLight : I18N[state.lang].themeToDark;
+  btn.setAttribute("aria-label", label);
+  btn.title = label;
+}
+
+function applyTheme(theme) {
+  state.theme = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = state.theme;
+  // Keep category filter pill label localized ("All" -> "Semua" in ID mode)
+  for (const item of filters.children) {
+    if (item.dataset.cat === "All") item.textContent = state.lang === "id" ? "Semua" : "All";
+  }
+  syncThemeUI();
+  try { localStorage.setItem("arsenal_theme", state.theme); } catch {}
+}
+
+function syncCatalogView() {
+  const cardsEl = $("cards");
+  const dirEl = $("directory-grid");
+  const isList = state.catalogView === "list";
+  if (cardsEl) cardsEl.hidden = isList;
+  if (dirEl) dirEl.hidden = !isList;
+  $("view-cards")?.setAttribute("aria-pressed", String(!isList));
+  $("view-list")?.setAttribute("aria-pressed", String(isList));
+}
 
 const filters = $("filters");
 const dialog = $("detail");
@@ -840,11 +886,7 @@ function hideCue() {
 }
 
 function showCue() {
-  const cue = $("audio-cue");
-  if (cue && !userPaused && audio.paused) {
-    setIconLabel(cue, "music", I18N[state.lang].audioCue, "ico ico-sm");
-    cue.hidden = false;
-  }
+  /* Disabled floating banner so content on mobile/desktop is never obscured */
 }
 
 function ensureUnlockListeners() {
@@ -1388,8 +1430,10 @@ function renderFinderResults() {
     state.finderId = null;
     state.category = "All";
     $("search").value = raw;
+    for (const item of filters.children) {
+      item.setAttribute("aria-pressed", String(item.textContent === "All"));
+    }
     renderFinder();
-    renderFilters();
     renderCards();
     $("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -1441,13 +1485,35 @@ function renderFinder() {
   }));
 }
 
-function renderDirectory() {
+function filteredSkills() {
+  const rawQuery = $("search").value.trim();
+  const activeFinder = state.finderId ? FINDER_GROUPS.find((g) => g.id === state.finderId) : null;
+  const finderSet = activeFinder ? new Set(activeFinder.skills) : null;
+  const rankedSet = rawQuery ? new Map(rankSkillsByQuery(rawQuery).map((s, i) => [s.name, i])) : null;
+
+  const matches = state.skills.filter((skill) => {
+    if (finderSet && !finderSet.has(skill.name)) return false;
+    if (state.demoOnly && !skill.video) return false;
+    if (state.category !== "All" && skill.category !== state.category) return false;
+    if (!rawQuery) return true;
+    const haystack = [skill.name, skill.category, skill.description, skill.prompt || "", ...(skill.tools || []), SKILL_INTENTS[skill.name] || ""].join(" ").toLowerCase();
+    const terms = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
+    return (rankedSet && rankedSet.has(skill.name)) || terms.every((t) => haystack.includes(t));
+  });
+  if (rankedSet) {
+    matches.sort((a, b) => (rankedSet.get(a.name) ?? 999) - (rankedSet.get(b.name) ?? 999));
+  }
+  return { matches, activeFinder, finderSet };
+}
+
+function renderDirectory(preFiltered) {
   const grid = $("directory-grid");
   if (!grid || !state.skills.length) return;
   const dict = I18N[state.lang];
+  const pool = preFiltered || filteredSkills().matches;
   const groups = categories.slice(1).map((cat) => ({
     cat,
-    items: state.skills.filter((s) => s.category === cat),
+    items: pool.filter((s) => s.category === cat),
   })).filter((g) => g.items.length > 0);
 
   grid.replaceChildren(...groups.map(({ cat, items }) => {
@@ -1480,30 +1546,17 @@ function renderDirectory() {
   tagStaggerTargets();
 }
 
-function renderCards() {
-  const rawQuery = $("search").value.trim();
-  const activeFinder = state.finderId ? FINDER_GROUPS.find((g) => g.id === state.finderId) : null;
-  const finderSet = activeFinder ? new Set(activeFinder.skills) : null;
-  const rankedSet = rawQuery ? new Map(rankSkillsByQuery(rawQuery).map((s, i) => [s.name, i])) : null;
+const REAL_VISUAL_SKILLS = new Set(["DIRECTOR", "SAMURAI", "ATELIER", "FORGE", "TITAN", "KAGAMI"]);
 
-  const matches = state.skills.filter((skill) => {
-    if (finderSet && !finderSet.has(skill.name)) return false;
-    if (state.demoOnly && !skill.video) return false;
-    if (state.category !== "All" && skill.category !== state.category) return false;
-    if (!rawQuery) return true;
-    const haystack = [skill.name, skill.category, skill.description, skill.prompt || "", ...(skill.tools || []), SKILL_INTENTS[skill.name] || ""].join(" ").toLowerCase();
-    const terms = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
-    return (rankedSet && rankedSet.has(skill.name)) || terms.every((t) => haystack.includes(t));
-  });
-  if (rankedSet) {
-    matches.sort((a, b) => (rankedSet.get(a.name) ?? 999) - (rankedSet.get(b.name) ?? 999));
-  }
+function renderCards() {
+  const { matches, activeFinder, finderSet } = filteredSkills();
+  const dict = I18N[state.lang];
 
   const bar = $("finder-active-bar");
   if (bar) {
     if (activeFinder) {
       const fLabel = (activeFinder[state.lang] || activeFinder.en).title;
-      $("finder-active-text").textContent = I18N[state.lang].finderActiveTpl(fLabel, matches.length);
+      $("finder-active-text").textContent = dict.finderActiveTpl(fLabel, matches.length);
       bar.hidden = false;
     } else {
       bar.hidden = true;
@@ -1511,68 +1564,78 @@ function renderCards() {
   }
 
   $("cards").replaceChildren(...matches.map((skill) => {
-    const card = node("button", "", "card" + (finderSet && finderSet.has(skill.name) ? " is-highlighted" : ""));
+    const showMedia = REAL_VISUAL_SKILLS.has(skill.name);
+    const card = node("button", "", "card " + (showMedia ? "has-media" : "is-spec") + (finderSet && finderSet.has(skill.name) ? " is-highlighted" : ""));
     card.type = "button";
     card.setAttribute("aria-label", skill.name + " skill details");
 
-    const media = node("span", "", "card-media");
-    const img = node("img");
-    img.width = 1280;
-    img.height = 640;
-    img.alt = "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.src = skill.image;
-    media.append(img);
+    if (showMedia) {
+      const media = node("span", "", "card-media");
+      const img = node("img");
+      img.width = 1280;
+      img.height = 640;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.src = skill.poster || skill.image;
+      media.append(img);
 
-    if (skill.video) {
-      const demoBadge = node("span", "", "demo-badge");
-      demoBadge.append(makeIcon("play", "ico ico-xs"), node("span", "Demo"));
-      media.append(demoBadge);
-      if (hoverFine) {
-        let preview = null;
-        card.addEventListener("pointerenter", () => {
-          if (!preview) {
-            preview = document.createElement("video");
-            preview.muted = true;
-            preview.loop = true;
-            preview.playsInline = true;
-            preview.src = skill.video;
-            preview.poster = skill.poster || skill.image;
-            media.insertBefore(preview, media.querySelector(".demo-badge"));
-          }
-          preview.play().catch(() => {});
-        });
-        card.addEventListener("pointerleave", () => {
-          if (preview) {
-            preview.pause();
-            preview.remove();
-            preview = null;
-          }
-        });
+      if (skill.video) {
+        const demoBadge = node("span", "", "demo-badge");
+        demoBadge.append(makeIcon("play", "ico ico-xs"), node("span", "Demo"));
+        media.append(demoBadge);
+        if (hoverFine) {
+          let preview = null;
+          card.addEventListener("pointerenter", () => {
+            if (!preview) {
+              preview = document.createElement("video");
+              preview.muted = true;
+              preview.loop = true;
+              preview.playsInline = true;
+              preview.src = skill.video;
+              preview.poster = skill.poster || skill.image;
+              media.insertBefore(preview, media.querySelector(".demo-badge"));
+            }
+            preview.play().catch(() => {});
+          });
+          card.addEventListener("pointerleave", () => {
+            if (preview) {
+              preview.pause();
+              preview.remove();
+              preview = null;
+            }
+          });
+        }
       }
+      card.append(media);
     }
 
     const body = node("span", "", "card-copy");
     const title = node("span", "", "card-name");
     title.append(node("span", skill.name), makeIcon("ext", "ico ico-sm"));
+    const localizedDesc = state.lang === "id" ? (DIR_SUMMARY_ID[skill.name] || skill.summary) : skill.summary;
+    const toolCount = (skill.tools || []).length;
+    const metaLabel = dict.toolsCountTpl(toolCount) + (skill.video ? " · Demo" : "");
     body.append(
       node("span", skill.category, "card-cat"),
       title,
-      node("span", skill.summary, "card-desc"),
-      node("span", skill.tags.join(" · "), "tags")
+      node("span", localizedDesc, "card-desc"),
+      node("span", metaLabel, "tags")
     );
-    card.append(media, body);
+    card.append(body);
     card.addEventListener("click", () => openSkill(skill, card));
     return card;
   }));
 
-  $("count").textContent = I18N[state.lang].countTpl(matches.length, state.skills.length, state.demoOnly);
+  renderDirectory(matches);
+  syncCatalogView();
+  $("count").textContent = dict.countTpl(matches.length, state.skills.length, state.demoOnly);
 }
 
 for (const category of categories) {
   const button = node("button", category);
   button.type = "button";
+  button.dataset.cat = category;
   button.setAttribute("aria-pressed", String(category === "All"));
   button.addEventListener("click", () => {
     state.finderId = null;
@@ -1663,6 +1726,9 @@ wireCopy($("copy-detail-template"), $("detail-template-code"));
 wireCopy($("copy-combo-prompt"), $("combo-prompt"));
 wireCopy($("copy-combo-install"), $("combo-command"));
 $("lang-toggle").addEventListener("click", () => applyLang(state.lang === "id" ? "en" : "id"));
+$("theme-toggle")?.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+$("view-cards")?.addEventListener("click", () => { state.catalogView = "cards"; syncCatalogView(); });
+$("view-list")?.addEventListener("click", () => { state.catalogView = "list"; syncCatalogView(); });
 
 /* COMMUNITY & PER-SKILL COMMENTS (GITHUB ISSUES + LOCAL PREVIEW) */
 let ghComments = [];
@@ -1714,7 +1780,9 @@ function populateCommentTargets() {
 }
 function renderCommentsFeed() {
   const flt = $("comment-filter")?.value || "ALL";
-  renderCommentNodes($("comment-feed"), buildCommentItems(flt));
+  const items = buildCommentItems(flt);
+  $("comments-layout")?.classList.toggle("is-empty", items.length === 0);
+  renderCommentNodes($("comment-feed"), items);
 }
 function renderSkillComments(skillName) {
   renderCommentNodes($("detail-comment-list"), buildCommentItems(skillName));
